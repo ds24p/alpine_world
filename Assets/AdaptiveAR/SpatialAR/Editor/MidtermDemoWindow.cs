@@ -1,0 +1,162 @@
+using System;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using AdaptiveAR.Spatial;
+
+namespace AdaptiveAR.SpatialEditor
+{
+    [InitializeOnLoad]
+    public sealed class MidtermDemoWindow : EditorWindow
+    {
+        public const string AssetPath = "Assets/HDRPStudy/MidtermDemoScenario.asset";
+        const string PendingKey = "MidtermDemo.Pending", ReenterKey = "MidtermDemo.Reenter";
+        static double prepareAt;
+        static bool SafeProject => AssetDatabase.AssetPathToGUID(AssetPath) == "45ee52d04b49de847b08bd327bae256c";
+
+        static MidtermDemoWindow()
+        {
+            if (!SafeProject) return;
+            EditorApplication.playModeStateChanged += StateChanged;
+            EditorApplication.update += Tick;
+        }
+
+        [MenuItem("Adaptive AR/Midterm Demo/Open controls")]
+        public static void Open()
+        {
+            if (!SafeProject) return;
+            var window = GetWindow<MidtermDemoWindow>("Midterm Demo");
+            window.minSize = new Vector2(420, 350);
+            window.Show();
+        }
+
+        void OnGUI()
+        {
+            GUILayout.Label("December 8 · Midterm demo", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Manual density demonstration. The check-in asks for perceived fatigue. Context diagnostics are available in the Developer Scenario Tester.", MessageType.Info);
+            var scenario = AssetDatabase.LoadAssetAtPath<MidtermDemoScenario>(AssetPath);
+            EditorGUILayout.ObjectField("Scenario", scenario, typeof(MidtermDemoScenario), false);
+            int selected = SessionState.GetString("MidtermDemo.Destination", "hut-d") == "hut-d" ? 0 : 1;
+            int next = EditorGUILayout.Popup("Destination", selected, new[] {
+                "Woodland hut site · validated 128 m demo", "Viewpoint 10 · optional longer destination" });
+            if (next != selected) SessionState.SetString("MidtermDemo.Destination", next == 0 ? "hut-d" : "view-10");
+            GUILayout.Label("Destination selection applies on restart.", EditorStyles.miniLabel);
+            if (scenario) GUILayout.Label("Junction: " + scenario.junctionId);
+            using (new EditorGUI.DisabledScope(!SafeProject || !scenario || EditorApplication.isCompiling))
+            {
+                if (GUILayout.Button("Start / restart demo · F8", GUILayout.Height(32))) Restart();
+            }
+            var nav = UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();
+            if (EditorApplication.isPlaying && nav)
+            {
+                var density = nav.GetComponent<InformationDensityController>();
+                GUILayout.Label(density.mode + " · L" + density.Level + " · " + nav.ContextName);
+                GUILayout.BeginHorizontal();
+                for (int i = 1; i <= 5; i++) if (GUILayout.Button("L" + i)) SetLevel(i);
+                GUILayout.EndHorizontal();
+            }
+            if (GUILayout.Button("Show Game View · maximize")) ShowGameView();
+            GUILayout.Label("WASD · mouse look · wheel L1–L5\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
+            GUILayout.Label("Developer-only controls. Existing navigation, movement and event logging are used.", EditorStyles.miniLabel);
+        }
+
+        public static void SetLevel(int level)
+        {
+            var nav = UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();
+            if (!EditorApplication.isPlaying || !nav) return;
+            nav.log.DeveloperEventScope = true;
+            var density = nav.GetComponent<InformationDensityController>();
+            density.mode = HikingExperimentMode.Manual;
+            density.SetDeveloperLevel(level);
+            nav.log.Record("MIDTERM_DEMO_DENSITY", "Explicit presenter control L" + level);
+        }
+
+        [MenuItem("Adaptive AR/Midterm Demo/Start or restart _F8")]
+        public static void Restart()
+        {
+            if (!SafeProject || EditorApplication.isCompiling) return;
+            var scenario = AssetDatabase.LoadAssetAtPath<MidtermDemoScenario>(AssetPath);
+            if (!scenario || UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != scenario.scenePath)
+            {
+                Debug.LogWarning("Open the saved AlpineHikingWorld scene in Experiment before starting Midterm Demo.");
+                return;
+            }
+            SessionState.SetBool(PendingKey, true);
+            if (EditorApplication.isPlaying)
+            {
+                SessionState.SetBool(ReenterKey, true);
+                EditorApplication.isPlaying = false;
+            }
+            else EditorApplication.isPlaying = true;
+        }
+
+        static void StateChanged(PlayModeStateChange state)
+        {
+            if (state == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(ReenterKey, false))
+            {
+                SessionState.SetBool(ReenterKey, false);
+                EditorApplication.delayCall += () => EditorApplication.isPlaying = true;
+            }
+            if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(PendingKey, false))
+                prepareAt = EditorApplication.timeSinceStartup + 1;
+        }
+
+        static void Tick()
+        {
+            if (prepareAt <= 0 || !EditorApplication.isPlaying || EditorApplication.isCompiling || EditorApplication.timeSinceStartup < prepareAt) return;
+            prepareAt = 0;
+            SessionState.SetBool(PendingKey, false);
+            try { Prepare(); }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
+        static void Prepare()
+        {
+            var scenario = AssetDatabase.LoadAssetAtPath<MidtermDemoScenario>(AssetPath);
+            var nav = UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();
+            nav.log.DeveloperEventScope = true;
+            nav.destinationId = SessionState.GetString("MidtermDemo.Destination", scenario.destinationId);
+            nav.checkInEnabled = false;
+            nav.context.preferredJunctionId = scenario.junctionId;
+            nav.context.preferredIncomingEdgeId = scenario.incomingEdgeId;
+            nav.context.restrictToPreferredJunction = true;
+            var density = nav.GetComponent<InformationDensityController>();
+            density.mode = HikingExperimentMode.Manual;
+            density.SetDeveloperLevel(scenario.initialDensity);
+            nav.motor.GetComponent<TrailMovementConstraint>().constraintEnabled = true;
+            var edge = nav.Router.edges[scenario.incomingEdgeId];
+            float arc = edge.to == scenario.junctionId ? edge.Length - scenario.startDistanceFromJunction : scenario.startDistanceFromJunction;
+            HikingScenarioTester.Place(nav, edge, arc);
+            HikingScenarioTester.Aim(nav, scenario.startLookTarget);
+            var treatment = nav.gameObject.AddComponent<MidtermDemoPresentation>();
+            treatment.information = density.presentation;
+            treatment.AddExistingRock();
+            nav.ResetForDeveloper();
+            // The initial questionnaire may already have rendered before this explicit demo setup.
+            // Refresh its existing modal transition so it describes Manual mode and clears old ratings.
+            var ui = nav.GetComponent<HikingScenarioInterface>();
+            typeof(HikingScenarioInterface).GetField("lastModal", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(ui, false);
+            nav.log.Record("MIDTERM_DEMO_DESTINATION_SELECTED", nav.destinationId);
+            nav.log.Record("MIDTERM_DEMO_RESET", "Fixed pose; existing routes; manual density; developer-only corridor filter");
+            foreach (var tester in Resources.FindObjectsOfTypeAll<HikingScenarioTester>()) tester.Close();
+            foreach (var controls in Resources.FindObjectsOfTypeAll<MidtermDemoWindow>()) controls.Close();
+            EditorWindow.GetWindow(Type.GetType("UnityEditor.GameView,UnityEditor")).Focus();
+            MidtermDemoPresentation.WriteDiagnostic("Prepared.txt", "Position=" + nav.motor.transform.position + "\nCamera=" + Camera.main.transform.rotation + "\nDestination=" + nav.destinationId + "\nMode=" + density.mode + " L" + density.Level);
+        }
+
+        static void ShowGameView()
+        {
+            EditorApplication.delayCall += () => {
+            foreach (var tester in Resources.FindObjectsOfTypeAll<HikingScenarioTester>()) tester.Close();
+            foreach (var controls in Resources.FindObjectsOfTypeAll<MidtermDemoWindow>()) controls.Close();
+            var game = EditorWindow.GetWindow(Type.GetType("UnityEditor.GameView,UnityEditor"));
+            game.maximized = true;
+            object zoom = game.GetType().GetField("m_ZoomArea", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(game);
+            var scale = zoom?.GetType().GetProperty("scale", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            if (scale?.CanWrite == true && scale.PropertyType == typeof(Vector2)) scale.SetValue(zoom, Vector2.one);
+            game.Focus();
+            };
+        }
+    }
+}

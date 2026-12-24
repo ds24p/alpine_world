@@ -120293,7 +120293,7 @@ MonoBehaviour:
     supportFraction: 0.37037036
     slope: 7.8429008
     burial: 0.02
-    position: {x: 1891.9142, y: 135.22551, z: 993.3495}
+    position: {x: 1891.9142, y: 135.17574, z: 993.3495}
     rotation: {x: -0.052472197, y: 0.31633887, z: -0.04385996, w: 0.946178}
   - prototype: 9
     tile: 4
@@ -120423,7 +120423,7 @@ MonoBehaviour:
     supportFraction: 0.9736842
     slope: 7.9741015
     burial: 0.02
-    position: {x: 1909.6819, y: 134.72754, z: 999.9268}
+    position: {x: 1909.6819, y: 134.67065, z: 999.9268}
     rotation: {x: -0.03255798, y: 0.39652073, z: -0.061437305, w: 0.9153889}
   - prototype: 8
     tile: 4
@@ -120618,7 +120618,7 @@ MonoBehaviour:
     supportFraction: 0.9166667
     slope: 11.900557
     burial: 0.02
-    position: {x: 1907.7166, y: 133.76161, z: 1025.9188}
+    position: {x: 1907.7166, y: 133.70558, z: 1025.9188}
     rotation: {x: -0.057677917, y: 0.22725339, z: 0.08613806, w: -0.9683023}
   - prototype: 12
     tile: 5

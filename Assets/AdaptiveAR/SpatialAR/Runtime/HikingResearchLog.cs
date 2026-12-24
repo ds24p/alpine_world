@@ -6,11 +6,12 @@ namespace AdaptiveAR.Spatial
 {
     [Serializable]public sealed class HikingResearchEvent
     {
-        public int schemaVersion=2;public string sessionId,timestamp,eventType,scenarioId,destinationId,context,junctionId,edgeId,reason,mode,changeSource;
+        public int schemaVersion=3;public string sessionId,timestamp,eventType,scenarioId,destinationId,context,junctionId,edgeId,reason,mode,changeSource;
         public bool developerTriggered,manualOverrideActive;public float manualOverrideRemainingSeconds;
         public PresentedInformationSnapshot presentedInformation;
         public string targetedLandmarkId,targetCategory,dataProvenance,accessType;
-        public int mood,fatigue,previousDensity,density;public bool overridesAutomatic;public float remainingMeters;public string[] routeEdges;
+        public string trailContext, physicalActivity; public bool hasPerceivedFatigue;
+        public int fatigue,previousDensity,density;public bool overridesAutomatic;public float remainingMeters;public string[] routeEdges;
         public float nearestCorridorDistance,offTrailDurationSeconds;public bool offTrailWarningDisplayed;
         public int candidateDensity,sessionPreferenceOffset,acceptedCorrectionCount;public float sessionPreferenceEstimate;public string adaptationExplanation,adaptationContext;
     }
@@ -27,7 +28,7 @@ namespace AdaptiveAR.Spatial
         {
             if(SessionId==null)return;var e=Build(type,reason,edge,previous,correction);e.presentedInformation=density&&density.presentation?density.presentation.CaptureSnapshot():null;Write(e);
         }
-        HikingResearchEvent Build(string type,string reason,string edge,int previous,bool correction)=>new HikingResearchEvent{sessionId=SessionId,timestamp=DateTime.UtcNow.ToString("o"),eventType=type,scenarioId=navigation?navigation.scenarioId:null,destinationId=navigation?navigation.destinationId:null,context=navigation?navigation.ContextName:null,junctionId=navigation&&navigation.context.Current!=null?navigation.context.Current.id:null,edgeId=edge,reason=reason,mood=navigation?navigation.Mood:0,fatigue=navigation?navigation.Fatigue:0,density=density?density.Level:0,previousDensity=previous,overridesAutomatic=correction,mode=density?density.mode.ToString():null,remainingMeters=navigation?navigation.RemainingMeters:0,routeEdges=navigation?.PlannedRoute?.edges.ToArray(),developerTriggered=DeveloperEventScope,manualOverrideActive=density&&density.OverrideActive,manualOverrideRemainingSeconds=density?Mathf.Max(0,density.OverrideUntil-Time.unscaledTime):0};
+        HikingResearchEvent Build(string type,string reason,string edge,int previous,bool correction)=>new HikingResearchEvent{sessionId=SessionId,timestamp=DateTime.UtcNow.ToString("o"),eventType=type,scenarioId=navigation?navigation.scenarioId:null,destinationId=navigation?navigation.destinationId:null,context=navigation?navigation.ContextName:null,junctionId=navigation&&navigation.context.Current!=null?navigation.context.Current.id:null,edgeId=edge,reason=reason,trailContext=navigation?navigation.CurrentContext.TrailContext.ToString():null,physicalActivity=navigation?navigation.CurrentContext.PhysicalActivity.ToString():null,hasPerceivedFatigue=navigation&&navigation.PerceivedFatigue.HasValue,fatigue=navigation?(navigation.PerceivedFatigue??0):0,density=density?density.Level:0,previousDensity=previous,overridesAutomatic=correction,mode=density?density.mode.ToString():null,remainingMeters=navigation?navigation.RemainingMeters:0,routeEdges=navigation?.PlannedRoute?.edges.ToArray(),developerTriggered=DeveloperEventScope,manualOverrideActive=density&&density.OverrideActive,manualOverrideRemainingSeconds=density?Mathf.Max(0,density.OverrideUntil-Time.unscaledTime):0};
         public void RecordDensityChange(string type,string source,string reason,int previous,bool correction){if(SessionId==null)return;var e=Build(type,reason,null,previous,correction);e.changeSource=source;pendingDensity.Add(e);}
         public void RecordTrail(string type,float distance,float duration,bool warning,string edge){if(SessionId==null)return;var e=Build(type,"Completed corridor membership; straight-line return bearing is not a routed path",edge,0,false);e.nearestCorridorDistance=distance;e.offTrailDurationSeconds=duration;e.offTrailWarningDisplayed=warning;Write(e);}
         public void RecordOnDemand(string type,string id,string category,string provenance){if(SessionId==null)return;var e=Build(type,null,null,0,false);e.targetedLandmarkId=id;e.targetCategory=category;e.dataProvenance=provenance;e.accessType="on-demand";e.presentedInformation=density&&density.presentation?density.presentation.CaptureSnapshot():null;Write(e);}

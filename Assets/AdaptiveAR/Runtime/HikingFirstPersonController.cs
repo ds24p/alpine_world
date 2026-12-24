@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 namespace AdaptiveAR.Exploration
 {
+    public enum PhysicalActivity { StandingStill, Moving }
+
     /// <summary>Render-pipeline and environment independent, free walking with native capsule collision.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(CharacterController))]
     public sealed class HikingFirstPersonController : MonoBehaviour
@@ -25,6 +27,22 @@ namespace AdaptiveAR.Exploration
         public Vector3 GroundNormal { get; private set; } = Vector3.up;
         public float VerticalSpeed => verticalSpeed;
         public Vector3 PlanarVelocity => planarVelocity;
+
+        [Header("Physical activity (provisional)")]
+        [Min(.01f)] public float movingEnterSpeed = .20f;
+        [Min(0f)] public float movingExitSpeed = .10f;
+        [Min(.01f)] public float activitySmoothingSeconds = .12f;
+        [Min(0f)] public float activityHoldSeconds = .20f;
+        [Min(.01f)] public float externalDisplacementResetMeters = .50f;
+
+        public PhysicalActivity Activity { get; private set; }
+        public float MeasuredHorizontalSpeed { get; private set; }
+        public float SmoothedHorizontalSpeed { get; private set; }
+        public string LastActivityTransition { get; private set; } = "Standing still (initial)";
+        public float LastActivityTransitionTime { get; private set; }
+        Vector3 lastMeasuredPosition;
+        bool hasMeasuredPosition;
+        float pendingActivitySeconds;
 
         CharacterController body;
         InputActionAsset instance;
@@ -50,6 +68,7 @@ namespace AdaptiveAR.Exploration
             pitch = Mathf.DeltaAngle(0, cameraRoot.localEulerAngles.x);
             planarVelocity = Vector3.zero;
             verticalSpeed = 0;
+            ResetActivity("Motor enabled");
             if (lockCursorOnEnable) CaptureCursor();
         }
 
@@ -58,17 +77,22 @@ namespace AdaptiveAR.Exploration
             if (instance) { instance.Disable(); Destroy(instance); }
             instance = null;
             planarVelocity = Vector3.zero;
+            ResetActivity("Motor disabled");
             ReleaseCursor();
         }
 
         void OnApplicationFocus(bool focused)
         {
-            if (!focused) { planarVelocity = Vector3.zero; ReleaseCursor(); }
+            if (!focused) { planarVelocity = Vector3.zero; ResetActivity("Focus lost"); ReleaseCursor(); }
         }
 
         void Update()
         {
-            if (!body.enabled || !instance) return;
+            if (!body.enabled || !instance)
+            {
+                ResetActivity("Movement unavailable");
+                return;
+            }
             float dt = Mathf.Min(Time.deltaTime, .05f);
             if (!(cursorInputOwner && cursorInputOwner.isActiveAndEnabled) && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ReleaseCursor();
             else if (Cursor.lockState != CursorLockMode.Locked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) CaptureCursor();
@@ -96,7 +120,18 @@ namespace AdaptiveAR.Exploration
             Vector3 horizontal = planarVelocity * dt;
             if(horizontalMovementConstraint && horizontalMovementConstraint.isActiveAndEnabled && horizontalMovementConstraint is IHorizontalMovementConstraint constraint)
                 horizontal = constraint.Constrain(transform.position,horizontal,body.radius);
+            Vector3 beforeMove = transform.position;
+            bool externallyMoved = hasMeasuredPosition &&
+                (beforeMove - lastMeasuredPosition).sqrMagnitude >= externalDisplacementResetMeters * externalDisplacementResetMeters;
             CollisionFlags flags = body.Move(horizontal + Vector3.up * verticalSpeed * dt);
+            if (!captured)
+                ResetActivity("Gameplay input suspended");
+            else if (externallyMoved)
+                ResetActivity("External reposition");
+            else
+                MeasureActivity(beforeMove, Time.deltaTime);
+            lastMeasuredPosition = transform.position;
+            hasMeasuredPosition = true;
             if ((flags & CollisionFlags.Above) != 0 && verticalSpeed > 0) verticalSpeed = 0;
             if ((flags & CollisionFlags.Below) != 0) { Grounded = true; verticalSpeed = -2f; }
         }
@@ -121,6 +156,47 @@ namespace AdaptiveAR.Exploration
 
         public void CaptureCursor() { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
         public void ReleaseCursor() { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
-        public void ResetMotion() { verticalSpeed = 0; planarVelocity = Vector3.zero; }
+        public void ResetMotion()
+        {
+            verticalSpeed = 0;
+            planarVelocity = Vector3.zero;
+            ResetActivity("Motion reset");
+        }
+
+        void MeasureActivity(Vector3 beforeMove, float seconds)
+        {
+            if (seconds <= 0f) return;
+            Vector3 displacement = transform.position - beforeMove;
+            displacement.y = 0f;
+            MeasuredHorizontalSpeed = displacement.magnitude / seconds;
+            float smoothing = 1f - Mathf.Exp(-seconds / Mathf.Max(.01f, activitySmoothingSeconds));
+            SmoothedHorizontalSpeed = Mathf.Lerp(SmoothedHorizontalSpeed, MeasuredHorizontalSpeed, smoothing);
+
+            float exitSpeed = Mathf.Clamp(movingExitSpeed, 0f, movingEnterSpeed);
+            bool change = Activity == PhysicalActivity.Moving
+                ? SmoothedHorizontalSpeed <= exitSpeed
+                : SmoothedHorizontalSpeed >= movingEnterSpeed;
+            pendingActivitySeconds = change ? pendingActivitySeconds + seconds : 0f;
+            if (!change || pendingActivitySeconds < activityHoldSeconds) return;
+
+            SetActivity(Activity == PhysicalActivity.Moving ? PhysicalActivity.StandingStill : PhysicalActivity.Moving,
+                "Measured displacement");
+            pendingActivitySeconds = 0f;
+        }
+
+        void ResetActivity(string reason)
+        {
+            MeasuredHorizontalSpeed = SmoothedHorizontalSpeed = pendingActivitySeconds = 0f;
+            hasMeasuredPosition = false;
+            SetActivity(PhysicalActivity.StandingStill, reason);
+        }
+
+        void SetActivity(PhysicalActivity next, string reason)
+        {
+            if (Activity == next) return;
+            Activity = next;
+            LastActivityTransition = (next == PhysicalActivity.Moving ? "Moving" : "Standing still") + " (" + reason + ")";
+            LastActivityTransitionTime = Time.unscaledTime;
+        }
     }
 }

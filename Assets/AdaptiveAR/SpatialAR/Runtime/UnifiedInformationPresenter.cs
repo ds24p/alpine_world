@@ -10,7 +10,7 @@ namespace AdaptiveAR.Spatial
         public InformationDensityController density;public DestinationNavigation navigation;public SpatialAnnotationPresenter routes;public Camera viewer;
         public EnvironmentInformationSource[] sources;public WeatherScenarioData weather;
         public bool terrainOcclusion=true;public int maximumWorldAnnotations=7,maximumPeakAnnotations=6,maximumNatureAnnotations=4;
-        public float approachSuppressionDistance=45,minimumDistance=6,labelTextPixels=15,maximumLabelWidthPixels=220;
+        public float minimumDistance=6,labelTextPixels=15,maximumLabelWidthPixels=220;
         public IReadOnlyList<InformationExposure> Exposures=>exposures;
         public string PresentationContext{get;private set;}
         int essentialRectangles;readonly List<InformationExposure> exposures=new List<InformationExposure>();readonly List<Rect> occupied=new List<Rect>();readonly List<Item> items=new List<Item>();readonly Vector3[] corners=new Vector3[4];readonly RaycastHit[] hits=new RaycastHit[16];
@@ -31,7 +31,7 @@ namespace AdaptiveAR.Spatial
             var panel=MinimalARWidgets.Panel(name,parent,new Vector2(460,220),new Color(.025f,.075f,.08f,.10f),out var background);background.raycastTarget=false;
             text=MinimalARWidgets.Text("Information",panel,new Vector2(436,208),Vector2.zero,30,new Color(.96f,.99f,.98f),TextAnchor.UpperLeft);var shadow=text.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(.01f,.025f,.03f,.85f);shadow.effectDistance=new Vector2(1,-1);panel.gameObject.SetActive(false);return panel;
         }
-        public string ContextNow()=>!navigation.Started?"PRE_HIKE":navigation.ModalOpen?"CHECK_IN":navigation.OffTrail?"OFF_TRAIL":navigation.Completed?"ARRIVAL":navigation.ComparisonOpen?"ROUTE_COMPARISON":navigation.context.Current!=null?"JUNCTION_DECISION":navigation.DistanceToNextJunction<=approachSuppressionDistance?"JUNCTION_APPROACH":"CALM_WALKING";
+        public string ContextNow()=>!navigation.Started?"PRE_HIKE":navigation.ModalOpen?"CHECK_IN":navigation.OffTrail?"OFF_TRAIL":navigation.Completed?"ARRIVAL":navigation.ComparisonOpen?"ROUTE_COMPARISON":navigation.context.Current!=null?"JUNCTION_DECISION":navigation.CurrentContext.TrailContext==TrailContext.Junction?"JUNCTION_APPROACH":"CALM_WALKING";
         float nextRefresh;int lastLevel=-1;string lastContext;
         void LateUpdate(){string context=ContextNow();if(Time.unscaledTime>=nextRefresh||lastLevel!=density.Level||lastContext!=context){lastLevel=density.Level;lastContext=context;nextRefresh=Time.unscaledTime+.08f;RefreshPresentation();}}
         public void RefreshPresentation()
@@ -109,7 +109,7 @@ namespace AdaptiveAR.Spatial
             var chosen=new Rect(best.x-width*.5f,best.y,width,height);if(!condensed&&density.Level>3&&(TrailOverlap(chosen)>0||occupied.Any(r=>r.Overlaps(chosen))))return LayoutPeak(item,true);
             panel.position=viewer.ScreenToWorldPoint(new Vector3(best.x,best.y,depth));
             target.background.color=new Color(.025f,.075f,.08f,.66f);
-            target.hint.text=condensed&&density.Level>3?"E · Full summit details":"E · Summit details";
+            target.hint.text="";
             if(!item.leader){item.leader=MinimalARWidgets.Rect("Summit association",panel,Vector2.one,Vector2.zero);item.leader.anchorMin=item.leader.anchorMax=panel.pivot;var image=item.leader.gameObject.AddComponent<Image>();image.color=new Color(.65f,.92f,.86f,.55f);image.raycastTarget=false;item.leader.SetAsFirstSibling();}
             Vector3 source=panel.InverseTransformPoint(viewer.ScreenToWorldPoint(new Vector3(anchor.x,anchor.y,depth)));Vector2 end=new Vector2(0,0),start=new Vector2(source.x,source.y),line=end-start;item.leader.anchoredPosition=(start+end)*.5f;item.leader.sizeDelta=new Vector2(line.magnitude,2);item.leader.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(line.y,line.x)*Mathf.Rad2Deg);item.leader.gameObject.SetActive(line.magnitude>8);return condensed;
         }

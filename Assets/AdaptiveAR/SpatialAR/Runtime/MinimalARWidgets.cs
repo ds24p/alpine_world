@@ -35,6 +35,6 @@ namespace AdaptiveAR.Spatial
         public string suppressionReason;
         public readonly Vector3[] arrowPositions=new Vector3[5];
         public void SetTarget(bool target,float opacity)
-        {background.color=new Color(.025f,.075f,.08f,Mathf.Clamp01(Mathf.Max(.72f,opacity)+(target ? .10f : 0)));hint.text=target?"E · Details":"";}
+        {background.color=new Color(.025f,.075f,.08f,Mathf.Clamp01(Mathf.Max(.72f,opacity)+(target ? .10f : 0)));hint.text="";}
     }
 }

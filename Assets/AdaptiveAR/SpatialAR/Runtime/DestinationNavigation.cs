@@ -6,6 +6,22 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 namespace AdaptiveAR.Spatial
 {
+    public enum TrailContext { NonJunction, Junction }
+
+    public readonly struct AdaptiveContextSnapshot
+    {
+        public TrailContext TrailContext { get; }
+        public PhysicalActivity PhysicalActivity { get; }
+        public int? PerceivedFatigue { get; }
+
+        public AdaptiveContextSnapshot(TrailContext trailContext, PhysicalActivity physicalActivity, int? perceivedFatigue)
+        {
+            TrailContext = trailContext;
+            PhysicalActivity = physicalActivity;
+            PerceivedFatigue = perceivedFatigue;
+        }
+    }
+
     [DefaultExecutionOrder(20)]public sealed class DestinationNavigation:MonoBehaviour
     {
         public HikingRoutingSource source;public JunctionContextDetector context;public HikingFirstPersonController motor;public RouteDetailCard details;public HikingResearchLog log;
@@ -14,10 +30,10 @@ namespace AdaptiveAR.Spatial
         public Vector3 checkInPosition;public bool checkInEnabled=true;
         public bool routeAssistanceEnabled=true;public float minimumAlternativeSavingMeters=25;public int maximumCheckInPrompts=2;
         public bool Started{get;private set;}public bool Completed{get;private set;}public bool ModalOpen{get;private set;}public bool ComparisonOpen{get;private set;}
-        public int Mood{get;private set;}public int Fatigue{get;private set;}public HikingRoute PlannedRoute{get;private set;}public HikingRoute ShorterAlternative{get;private set;}
+        public int? PerceivedFatigue{get;private set;}public HikingRoute PlannedRoute{get;private set;}public HikingRoute ShorterAlternative{get;private set;}
         HikingRouter router;public HikingRouter Router{get{if(router==null&&source)router=new HikingRouter(source);return router;}private set{router=value;}}public string DestinationName=>Router!=null&&Router.nodes.TryGetValue(destinationId,out var n)?n.name:"Destination unavailable";
         public string NearestEdgeId{get;private set;}public float RemainingMeters{get;private set;}public float DistanceToNextJunction{get;private set;}=float.PositiveInfinity;
-        public string NextJunctionId{get;private set;}public string RecommendedEdgeId{get;private set;}public string ContextName=>!Started?"PRE_HIKE":OffTrail?"OFF_TRAIL":Completed?"DESTINATION_REACHED":ComparisonOpen?"ROUTE_COMPARISON":context.Current!=null?"ROUTE_DECISION":DistanceToNextJunction<=35?"JUNCTION_APPROACH":"CALM_TRAIL";
+        public string NextJunctionId{get;private set;}public string RecommendedEdgeId{get;private set;}public string ContextName=>!Started?"PRE_HIKE":OffTrail?"OFF_TRAIL":Completed?"DESTINATION_REACHED":ComparisonOpen?"ROUTE_COMPARISON":context.Current!=null?"ROUTE_DECISION":CurrentContext.TrailContext==TrailContext.Junction?"JUNCTION_APPROACH":"CALM_TRAIL";
         public string Notice{get;private set;}public float NoticeUntil{get;private set;}
         public bool OffPlannedRoute=>lastDeviation!=null;
         public OffTrailMonitor TrailState=>GetComponent<OffTrailMonitor>();
@@ -27,21 +43,29 @@ namespace AdaptiveAR.Spatial
         public static float PartialAscent(HikingRouteEdge edge,float arc,bool forward)
         {float gain=0,run=0;for(int i=1;i<edge.points.Count;i++){float length=Vector3.Distance(edge.points[i-1],edge.points[i]);float fraction=length<.0001f?0:forward?Mathf.Clamp01((run+length-arc)/length):Mathf.Clamp01((arc-run)/length);gain+=Mathf.Max(0,(edge.points[i].y-edge.points[i-1].y)*(forward?1:-1))*fraction;run+=length;}return gain;}
         public event Action RouteChanged;
+        [Min(0f)] public float junctionApproachEnterMeters = 35f;
+        [Min(0f)] public float junctionApproachExitMeters = 45f;
+        public AdaptiveContextSnapshot CurrentContext => new AdaptiveContextSnapshot(trailContext, motor.Activity, PerceivedFatigue);
+        public string LastTrailContextTransition { get; private set; } = "Non-junction (initial)";
+        public float LastTrailContextTransitionTime { get; private set; }
+        TrailContext trailContext;
+        bool approachingJunction;
+
         public string CheckInState{get;private set;}="Waiting";
         float nextProjection,nextCheckIn;string lastNearest,lastChoice,lastDeviation;bool wasCardOpen;int checkInPrompts;
         readonly HashSet<string> challenged=new HashSet<string>();
         void Awake(){Router=new HikingRouter(source);}
         void Start(){log.Begin();log.Record("STUDY_DISCLOSURE",HikingScenarioInterface.StudyDisclosure);OpenQuestionnaire(false);context.Entered+=Entered;context.Exited+=Exited;}
         void OnDestroy(){context.Entered-=Entered;context.Exited-=Exited;}
-        void Entered(){log.Record("JUNCTION_ENTER");EvaluateProgress();if(Fatigue>=4&&PlannedRoute!=null){int i=PlannedRoute.nodes.IndexOf(context.Current.id);if(i>=0&&i<PlannedRoute.edges.Count)OfferAlternative(PlannedRoute.edges[i]);}RouteChanged?.Invoke();}
-        void Exited(){log.Record("JUNCTION_EXIT");ComparisonOpen=false;ShorterAlternative=null;RouteChanged?.Invoke();}
+        void Entered(){EvaluateProgress();log.Record("JUNCTION_ENTER");RouteChanged?.Invoke();}
+        void Exited(){ComparisonOpen=false;ShorterAlternative=null;EvaluateProgress();log.Record("JUNCTION_EXIT");RouteChanged?.Invoke();}
         public void OpenQuestionnaire(bool checkIn)
         {if(checkIn&&!CanCheckIn())return;ModalOpen=true;if(checkIn){CheckInState="Open";checkInPrompts++;log.Record("CHECK_IN_PROMPT");}details.Close();motor.enabled=false;motor.ReleaseCursor();}
-        public bool SubmitRatings(int mood,int fatigue)
+        public bool SubmitFatigue(int fatigue)
         {
-            if(mood<1||mood>5||fatigue<1||fatigue>5)return false;
+            if(fatigue<1||fatigue>5)return false;
             if(!Started&&!PlanFromPosition())return false;
-            bool initial=!Started;Mood=mood;Fatigue=fatigue;Started=true;ModalOpen=false;if(!initial)CheckInState="Submitted";log.Record(initial?"INITIAL_SELF_REPORT":"UPDATED_SELF_REPORT","Separate self-reported mood and physical fatigue; not cognitive load");motor.enabled=true;motor.CaptureCursor();RouteChanged?.Invoke();return true;
+            bool initial=!Started;PerceivedFatigue=fatigue;Started=true;ModalOpen=false;UpdateTrailContext();if(!initial)CheckInState="Submitted";log.Record(initial?"INITIAL_SELF_REPORT":"UPDATED_SELF_REPORT","Explicit perceived fatigue self-report");motor.enabled=true;motor.CaptureCursor();RouteChanged?.Invoke();return true;
         }
         public void PostponeCheckIn(){if(!Started||!ModalOpen)return;ModalOpen=false;CheckInState="Postponed";nextCheckIn=Time.unscaledTime+checkInCooldownSeconds;log.Record("CHECK_IN_POSTPONED");motor.enabled=true;motor.CaptureCursor();}
         public bool CanCheckIn()=>Started&&!Completed&&!ModalOpen&&context.Current==null&&DistanceToNextJunction>junctionExclusionMeters&&!details.IsOpen&&!ComparisonOpen&&Time.unscaledTime>=nextCheckIn&&Router.nodes.Values.Where(n=>n.kind=="Junction").All(n=>Vector3.Distance(n.position,motor.transform.position)>junctionExclusionMeters);
@@ -61,6 +85,27 @@ namespace AdaptiveAR.Spatial
             if(wasCardOpen!=details.IsOpen){log.Record(details.EnvironmentId!=null?"ON_DEMAND_PRESENTATION_OPEN":details.IsOpen?"DETAIL_CARD_OPEN":"DETAIL_CARD_CLOSE",null,details.Selected?.edgeId);wasCardOpen=details.IsOpen;}
         }
         public void EvaluateProgress()
+        {
+            EvaluateRouteProgress();
+            UpdateTrailContext();
+        }
+
+        void UpdateTrailContext()
+        {
+            float approachLimit = approachingJunction
+                ? Mathf.Max(junctionApproachEnterMeters, junctionApproachExitMeters)
+                : junctionApproachEnterMeters;
+            approachingJunction = Started && !OffTrail && !Completed && DistanceToNextJunction <= approachLimit;
+            bool activeJunction = Started && context.Current != null;
+            var next = approachingJunction || activeJunction ? TrailContext.Junction : TrailContext.NonJunction;
+            if (trailContext == next) return;
+            trailContext = next;
+            LastTrailContextTransition = next == TrailContext.NonJunction ? "Non-junction" :
+                activeJunction ? "Junction (active decision)" : "Junction (route approach)";
+            LastTrailContextTransitionTime = Time.unscaledTime;
+        }
+
+        void EvaluateRouteProgress()
         {
             if(OffTrail){DistanceToNextJunction=float.PositiveInfinity;NextJunctionId=null;RecommendedEdgeId=null;return;}
             if(PlannedRoute==null)return;ProjectNearest(out var e,out float arc,out float lateral);if(e==null)return;NearestEdgeId=e.id;
@@ -100,7 +145,7 @@ namespace AdaptiveAR.Spatial
         public void DetailRecentered(){log.Record("DETAIL_CARD_RECENTER");}
         public void Notify(string message){Notice=message;NoticeUntil=Time.unscaledTime+4;}
         #if UNITY_EDITOR
-        public void ResetForDeveloper(){log.DeveloperEventScope=true;log.Record("DEVELOPER_RESET");Started=Completed=ComparisonOpen=false;ModalOpen=false;Mood=Fatigue=0;PlannedRoute=null;ShorterAlternative=null;CheckInState="Waiting";checkInPrompts=0;nextCheckIn=0;challenged.Clear();lastNearest=lastChoice=lastDeviation=null;details.Close();OpenQuestionnaire(false);}
+        public void ResetForDeveloper(){log.DeveloperEventScope=true;log.Record("DEVELOPER_RESET");Started=Completed=ComparisonOpen=false;ModalOpen=false;PerceivedFatigue=null;PlannedRoute=null;DistanceToNextJunction=float.PositiveInfinity;UpdateTrailContext();ShorterAlternative=null;CheckInState="Waiting";checkInPrompts=0;nextCheckIn=0;challenged.Clear();lastNearest=lastChoice=lastDeviation=null;details.Close();OpenQuestionnaire(false);}
         public void SetDeveloperRoute(HikingRoute route){if(!Router.Validate(route))throw new InvalidOperationException("Invalid developer path");PlannedRoute=route;Completed=false;ShorterAlternative=null;ComparisonOpen=false;details.Close();RouteChanged?.Invoke();}
         #endif
     }

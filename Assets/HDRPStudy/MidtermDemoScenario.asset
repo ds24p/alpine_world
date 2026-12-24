@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d12580b55ab79d04a9e15aa93d63ab40, type: 3}
+  m_Name: MidtermDemoScenario
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::AdaptiveAR.SpatialEditor.MidtermDemoScenario
+  scenePath: Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+  junctionId: merge-64255
+  incomingEdgeId: trail-48825-64255-3483988E
+  destinationId: hut-d
+  startDistanceFromJunction: 100
+  pitchDegrees: 1
+  initialDensity: 2
+  startPosition: {x: 979.0864, y: 171.25764, z: 892.1664}
+  startLookTarget: {x: 993.94916, y: 174.24757, z: 902.2161}
+  routeEdges:
+  - trail-48825-64255-3483988E
+  - trail-62718-64255-6E917D32
+  instructions: "F8 restart. Choose mood/fatigue; Begin hike. Manual wheel L1\u2013L5.
+    Follow trail100m to junction, turn onto hut branch, arrive28m later. E details;
+    H weather. No full combined adaptation is demonstrated."

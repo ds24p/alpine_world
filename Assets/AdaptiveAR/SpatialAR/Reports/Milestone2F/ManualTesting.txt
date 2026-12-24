@@ -1,0 +1,70 @@
+MILESTONE 2F — MANUAL REVIEW
+
+1. Open Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+   in Unity 6000.3.3f1. Enter Play, complete the initial mood/fatigue questionnaire,
+   click Game View to capture the cursor, and use WASD/free mouse look. Speed is 8 m/s.
+   New scenery is drawn in Play by TrailSceneryRenderer, not thousands of full prefabs.
+
+2. Walk beyond the starting/check-in section and use different route branches.
+   Review both sides of trails. Expect forest-weighted conifer/pine sections, open
+   grass/heather areas, rockier high/slope sections and blended transitions. Category
+   labels are artistic distribution labels, not ecological classifications.
+   All 127 completed segments were processed; the coverage JSON lists each one.
+
+3. Inspect the 2E sample around the check-in trail and large rocks on moderate slopes.
+   Move around a rock and inspect the base from uphill, downhill and both sides.
+   Some underside curvature is expected; the rock must not be suspended as a whole.
+   Sample-Before.png / Sample-After.png use the same camera pose. The old 24 objects
+   are retained and repaired, with 4.5 cm supporting-contact tolerance and shallow burial.
+   Private small-plant material variants suppress vertex wind to keep roots stable.
+
+4. Confirm trunks/large rocks stop the capsule while grass and shrubs remain passable.
+   Leave a trail, wait for the compact warning, then return: warning must dismiss.
+   Check destination/route retention and the straight-line/not-a-route bearing qualifier.
+   New colliders must not alter HikingNetwork membership. Steep terrain and lake safety
+   are not inferred by the decoration system.
+
+5. At a junction, verify signs, route alternatives and AR annotations remain readable.
+   The scatter keeps heavy objects outside 18 m (trees) / 12 m (rocks) of junctions,
+   with additional sign and actual-width corridor clearance. The audit has 18,525
+   capsule samples and no new-scenery blockers. Try several secondary trails as well.
+
+6. Open Adaptive AR > Developer Scenario Tester. In Manual, scroll density through
+   Levels 1–5 after returning focus to Game View. In Automatic, scroll is intentionally
+   rejected. In UserCorrectableAutomatic, corrections create the existing timed override.
+   Review summit labels/occlusion, E details, H weather, check-ins and adaptation demos.
+   Restart Play before participant research; development scenarios/logs are not participant data.
+
+7. In Edit Mode, choose Adaptive AR > Milestone 2F > Select density configuration.
+   Settings.asset exposes seed, global/category densities, spacing, slopes, contact
+   tolerance, burial depths, minimum clearance, placement distances and draw distances.
+   Keep defaults for the validated environment. To rebuild after a density change,
+   choose Adaptive AR > Milestone 2F > Rebuild baked network scenery.
+   Keep the required scene open. Do not edit Packages, ProjectSettings or TerrainData.
+   The rebuild replaces only the generated 2F layer and baked data; source assets and
+   the repaired 2E sample remain. A repeated unchanged bake should match PlacementDigest.txt
+   after running the audit; the delivered identical-repeat proof is in DeterminismValidation.txt.
+
+8. For rendering inspection, review several populated tiles and both dense/open regions.
+   Culling is spatial/chunk-based, using source LOD meshes. Camera movement should not
+   reveal large floating objects or collider walls in the marked walking corridor.
+   Tiny alpha-cutout plant edges and LOD changes warrant additional close visual review.
+
+9. Read DecorationCoverage.json before claiming coverage. The 94 m longest physical
+   gap has lake/slope exclusions; two additional long gaps have unsuitable slopes.
+   Tile 12 has no completed-trail samples and is intentionally not populated by this
+   trail-based system. Processing 100% of segments does not mean every metre got an object.
+
+10. Read both performance files for exact GPU, resolution, sample locations, frame
+    percentiles, draw counts and memory estimates. Editor/background measurements are
+    not standalone or whole-world worst-case guarantees. Re-test a participant build
+    on the actual study machine and display resolution before the study.
+
+Artifacts: Report.txt, Gallery.html, DecorationCoverage.json,
+GroundContactValidation.json, Phase1-Grounding.json, NavigationValidation.txt,
+BaselineRegression.txt, Phase6.txt, Phase5.txt, PerformanceValidation.txt,
+Performance-1600x1000.txt, Preservation.json and DeterminismValidation.txt.
+Backup: Milestone2FBackup/. All earlier milestone backups are retained.
+
+Temporary 2F probes and request controls are archived in Milestone2FReviewArchive/. Editor polling and automatic review callbacks were removed. Opening
+the scene or pressing Play will not automatically run capture/test jobs.

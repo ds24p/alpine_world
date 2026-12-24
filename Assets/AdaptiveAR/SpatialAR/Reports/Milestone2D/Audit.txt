@@ -1,0 +1,3 @@
+Tester exists in Development/HikingScenarioTester.cs as an editor-only floating EditorWindow. Menu registration retained; visibility/discoverability improved with Window menu alias, focus, larger minimum size and Play-state instructions.
+Removed repeated simulation qualifiers from ambient strings; disclosure and provenance retained.
+Reused existing landmarks, weather configuration, graph and constraint hook. No world regeneration.

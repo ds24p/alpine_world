@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 2621c99b6a414c75be1c2be9b2403cb7
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Shared/Shaders/Fur/FurCard_BIRP.shader
+  uploadId: 1056538

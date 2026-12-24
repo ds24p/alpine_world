@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 720478725eff4674bba54b793c010034
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Animals/Goat/Animations/Attack_2.anim
+  uploadId: 1056538

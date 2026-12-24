@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: fd10ce9accdf4e38b42b91da486bdad4
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Demo/Runtime/FarmShowcase.cs
+  uploadId: 1056538

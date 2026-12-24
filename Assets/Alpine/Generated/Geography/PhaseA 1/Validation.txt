@@ -1,0 +1,7 @@
+PASS | 2000 x 2000 m; height 49,7–626,8 m; 10 landmarks
+Lake A: enclosed footprint 22137 m2; depth 18,0 m
+Lake B: enclosed footprint 27988 m2; depth 18,0 m
+Lake C: enclosed footprint 32448 m2; depth 24,0 m
+Hut A site: center slope 0,00 deg
+Hut B site: center slope 0,00 deg
+Hut C site: center slope 0,00 deg

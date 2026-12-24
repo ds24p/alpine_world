@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1dc51c4fe58e44edbcf0ff48c3b4a445
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Animals/Goat/Animations/Jump.anim
+  uploadId: 1056538

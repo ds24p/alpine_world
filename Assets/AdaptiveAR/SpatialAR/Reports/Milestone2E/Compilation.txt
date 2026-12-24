@@ -1,0 +1,24 @@
+Unity 6000.3.3f1 clean script compilation; evidence from Editor.log
+Assets\AdaptiveAR\SpatialAR\Runtime\HeadDirectedTargeting.cs(16,161): warning CS0219: The variable 'any' is assigned but its value is never used
+*** Tundra build success (108.21 seconds - 0:01:48), 757 items updated, 898 evaluated
+Assets\AdaptiveAR\SpatialAR\Runtime\HeadDirectedTargeting.cs(16,161): warning CS0219: The variable 'any' is assigned but its value is never used
+Reloading assemblies after finishing script compilation.AdaptiveAR.Spatial.dll: errors=0; warnings=1
+Assets\AdaptiveAR\SpatialAR\Runtime\HeadDirectedTargeting.cs(16,161): warning CS0219: The variable 'any' is assigned but its value is never used
+AdaptiveAR.Spatial.dll: errors=0; warnings=1
+Assets\AdaptiveAR\SpatialAR\Runtime\HeadDirectedTargeting.cs(16,161): warning CS0219: The variable 'any' is assigned but its value is never used
+Assembly-CSharp-Editor.dll: errors=0; warnings=0
+
+Assembly-CSharp.dll: errors=0; warnings=0
+
+Assembly-CSharp-Editor.dll: errors=0; warnings=0
+
+Assembly-CSharp-Editor.dll: errors=0; warnings=0
+
+Assembly-CSharp-Editor.dll: errors=0; warnings=0
+
+Assembly-CSharp.dll: errors=0; warnings=0
+
+Assembly-CSharp-Editor.dll: errors=0; warnings=0
+
+Assembly-CSharp.dll: errors=0; warnings=0
+

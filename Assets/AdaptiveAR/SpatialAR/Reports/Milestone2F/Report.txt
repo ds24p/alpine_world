@@ -1,0 +1,247 @@
+MILESTONE 2F — NETWORK-WIDE TRAILSIDE SCENERY
+Unity 6000.3.3f1, existing URP project. Final review 6 December 2026 (Europe/Berlin).
+
+DELIVERY
+Updated scene:
+Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+Backup created before implementation: Milestone2FBackup/. Earlier backups remain.
+New scene layer: "Milestone 2F — Network scenery".
+Configuration: Assets/AdaptiveAR/SpatialAR/TrailScenery/Settings.asset.
+Baked records: Assets/AdaptiveAR/SpatialAR/TrailScenery/NetworkScenery.asset.
+
+COVERAGE RESULTS
+Every one of the 127 completed walking segments was processed using its actual graph
+polyline and HikingNetwork completion/width metadata. Total length is 36,922.46 m.
+Every segment received at least one owned placement: 127/127, 100% processing and
+100% segment-level decoration. This does not mean every metre accepted an object.
+
+The final bake contains 20,049 logical instances, in addition to the retained 2E sample:
+  Trees: 3,807
+  Shrubs/heather/ferns: 3,653
+  Grass: 11,051
+  Rocks: 1,538
+Pattern labels: Forest 5,920; Meadow 3,851; Rocky 2,391; Transition 7,887.
+Scenery occurs on both sides across primary routes, alternatives and secondary trails.
+Per-segment left/right counts and individual exclusions are in DecorationCoverage.json.
+
+Tile distribution (tiles sorted by world X, then Z):
+  0:194   1:1257  2:18    3:231
+  4:2147  5:3023  6:2731  7:2078
+  8:118   9:2542  10:1704 11:1423
+  12:0    13:654  14:1294 15:635
+Tile 12 has no completed-trail samples in the 2 m network audit and no placements.
+All 16 terrain tiles are preserved; the task covers the network, not every square metre.
+
+EMPTY INTERVALS AND HONEST COVERAGE
+The longest physical interval without a scenery centre within the 34 m neighbourhood
+is 94 m on trail-48825-64255-3483988E, arc 48–142 m. Candidate checks there found 74
+lake exclusions and 14 slope-limit failures, with no suitable low-vegetation candidates.
+Two further gaps over 20 m are 88 m on trail-210532-233075-319426B8 (arc 1170–1258)
+and 32 m on trail-214185-233075-2CD54496 (arc 240–272). Their tested candidates also
+exceeded the low-vegetation slope limit. These areas were deliberately not populated
+with floating, submerged or unstable objects to manufacture continuous coverage.
+
+The physical-gap metric samples the polyline every 2 m and considers logical scenery
+from any neighbouring segment within farTrailDistance + 2 m (width allowance). It is
+spatial coverage, not a visibility guarantee. The JSON separately retains intervals
+between objects owned by each segment, which can be longer where another nearby
+segment supplies scenery. Counts are actual accepted placements, not attempted ones.
+
+REUSED ASSETS
+Only already-present TerrainDemoScene_URP prefabs were used:
+  Trees/Conifer/Conifer; Trees/Pines/Pine_A/Pine_A; Trees/Pines/Pine_B/Pine_B
+  Details/Bush_A; Details/Shrub; Details/Heather_A; Details/Fern_A
+  Details/Grass_A; Details/Grass_B; Details/Grass_C
+  Rocks/Rock_A_01; Rocks/Rock_B_01; Rocks/Rock_C_01; Rocks/Rock_D
+Fourteen prototypes reuse their meshes and material textures. Source material files
+are not converted or edited. Private instancing-enabled material variants live beside
+the new data asset. Source-pack LOD meshes are extracted from their existing LODGroups.
+Conifers are varied in scale to include smaller trees; rocks range from small stones
+to boulders, with nearby groups in rocky areas. No new asset download is required.
+
+DETERMINISTIC DISTRIBUTION
+The builder sorts every completed segment by stable ID, follows its full actual
+polyline at approximately 9 m intervals, and uses seeded position/yaw/scale jitter.
+Seed 2061205 and the current settings reproduce the bake. A second complete bake
+produced the identical ordered-placement digest recorded in DeterminismValidation.txt.
+
+Density varies smoothly using sampled terrain height, slope, location and two scales
+of deterministic Perlin noise. Blended forest/meadow/rock weights drive category
+probabilities. Extra tree samples fade in continuously in forest-weighted areas.
+Pattern labels are reporting labels; probabilities are blended rather than hard biome
+boundaries. This is authored landscape art direction, not a validated ecological model.
+Positions vary in distance from the trail and along its tangent; category spacing and
+canopy/rock footprint separation prevent straight rows and intersecting large objects.
+Sparse suitable locations get a low-vegetation fallback. Unsuitable locations remain
+rejected and counted. No placement is restricted to the start, J01 or check-in area.
+
+MESH-BASED TERRAIN CONTACT
+The old 2E placement method used world Renderer.bounds, including an artificial pivot
+point. Several sample rocks consequently had measured underside gaps of 24–30 cm.
+That method is replaced for placement by transformed LOD0 mesh vertices, including
+child-mesh transforms. Mesh height, root offset and footprint are derived from geometry.
+Renderer/world bounding boxes are used only for conservative rendering culling.
+
+The contact solver selects a lower-envelope grid of actual mesh vertices (up to 9×9
+cells). Tree profiles use the lowest trunk/base band; rock profiles cover the underside;
+plants use their low mesh band. Every retained contact vertex is rotated/scaled and
+sampled against the actual existing terrain underneath it. Placement height is the
+highest terrain-to-underside offset minus shallow burial, so a centre-pivot mesh cannot
+simply be placed at terrain height and left suspended. Larger footprints use multiple
+terrain samples, not a single central ray.
+
+Explicit contact tolerance is 0.045 m (4.5 cm), measured as the minimum signed
+mesh-profile-vertex height minus terrain height at that same horizontal location.
+Positive means above terrain; negative means burial. A valid supported object must
+have minimum gap <= tolerance. Maximum penetration must remain within its configured
+burial plus tolerance. Median underside clearance must be <=0.20 m and at least 12%
+of sampled underside patches must be within contact tolerance; unstable/irregular
+placements are rejected. This tests supporting patches, not a claim that the entire
+surface of a curved boulder is flush with the ground.
+
+Tree root burial is 4 cm; low vegetation uses 2 cm. Generated rock burial is sampled
+from 4–16 cm. Large boulders (height >=1.8 m) are limited to 20-degree slopes. Smaller
+rocks allow up to 42 degrees, trees 27, shrubs 39, and grass 43. Rocks/plants align to
+the sampled normal; trees remain upright. The final support rule was tightened after
+visual review rejected an uphill-touching/downhill-overhanging boulder.
+
+All 24 existing sample objects were re-grounded; the sample rocks use 9 cm burial.
+The two existing scenic detail-card anchors were moved with their associated objects.
+The original sample objects are retained. The final contact report includes those
+24 separately remeasured objects, not just newly generated ones.
+
+Phase 1 passed 44 checks, including 20 rotated/scaled slope cases and deliberately
+lifted negative controls that the gap measurement detects. It passed before large-
+scale placement was allowed. GroundContactValidation.json independently reevaluates
+all 20,049 baked transforms: zero floating profiles, zero excessive-burial failures,
+zero outside-terrain placements, zero lake exclusions violated and zero large-rock
+slope violations. Maximum measured burial is approximately 0.160 m.
+
+RENDERED SMALL-VEGETATION CONTACT
+The pack's TerrainGrass vertex wind can move rendered blades away from static baked
+contact. Six private small-vegetation material variants therefore use zero Wind_Intensity,
+Wind_Blast and Wind_Ripples amplitudes. The same private variants are assigned only
+to the placed sample plants. Downloaded originals and tree materials are retained.
+This stabilizes rendered contact without changing weather study data or its provenance.
+
+CLEARANCE, WATER AND RESEARCH USABILITY
+A spatial index covers ALL completed trail polylines. Each placement reserves its
+scaled footprint, slope-tilt allowance, actual trail half-width and 1.2 m extra clearance.
+Existing sample objects participate in spacing checks. Large trees and rocks do not
+overlap one another's reserved footprints. Junction exclusion radii are 18 m for trees,
+12 m for rocks and 4 m for low vegetation. Sign exclusion radii are 9, 5 and 2 m.
+Existing lake ellipses receive a 3 m buffer. Footprints outside valid terrain are rejected.
+
+The network-wide audit tested 18,525 capsule positions at 2 m intervals and found no
+new-scenery collider blocking the trail. It also found zero footprint-clearance,
+junction-protection or sign-protection failures. These checks cover scenery obstruction;
+they do not reclassify the preserved trail terrain as safe mountain travel.
+
+Trees use static trunk capsule proxies. Rocks >=0.7 m use static coarse source-mesh
+colliders. Small rocks, grass and shrubs have no new colliders. There are 5,053 new
+static collision proxies, spatially distributed across the world, not rigidbodies or
+per-frame physics objects. OffTrailMonitor still uses HikingNetwork corridor metadata,
+so decorative geometry cannot redefine trail membership. Core controls, route selection,
+AR interfaces, five-hour weather, adaptation and JSONL architecture are unchanged.
+
+PERFORMANCE DESIGN AND MEASUREMENTS
+The solution is baked data plus GPU-instanced rendering and static collision proxies.
+It does not instantiate 20,049 full prefab hierarchies. Terrain detail systems were not
+used because they would modify the protected TerrainData. There is no runtime placement
+or complex streaming system. Matrices are cached into 64 m spatial batches, split at
+the instancing API's 1023-instance limit, with conservative per-batch frustum bounds.
+
+Source LOD meshes switch at approximately 55/160 m. Nominal category culling distances
+are trees 700 m, rocks 350 m, shrubs 180 m, grass 95 m, with conservative chunk allowance.
+Low-plant shadows and distant shadows are omitted. Only the original scene/sample has
+Renderer components; the new logical scenery is submitted directly in instanced batches.
+The configuration exposes global/category density, spacing, slope limits, seed, contact
+tolerance, burial range, trail clearance, placement distance and culling distances.
+
+PerformanceValidation.txt contains 15 representative populated-tile Play-mode samples,
+including frame mean/median/p95, FPS, visible/submitted instances, draw calls, renderer
+and collider counts, and Unity profiler memory metrics. Performance-1600x1000.txt adds
+three actual camera-output samples at screenshot resolution. The measurement machine
+is an NVIDIA GeForce RTX 5060 Laptop GPU running Direct3D12 with instancing supported.
+VSync and target-frame-rate project settings were not changed.
+
+The initial foreground 1600×1000 pass measured approximately 93–115 FPS at its three
+forest/meadow/rocky poses (mean 8.73–10.80 ms, p95 15.82–19.87 ms). Final capture-pass
+measurements, including the final private-material settings and any Editor background
+execution, are retained separately in the performance files. Read their recorded
+resolution and sample context before comparison. Baseline samples used different poses
+and cache conditions; memory/FPS differences are not a controlled optimization result.
+
+These are Editor Play-loop wall-clock measurements, not isolated GPU timings or a
+whole-world worst-case/standalone-player benchmark. Memory estimates include Editor
+and loaded assets; allocated/reserved/managed/texture estimates overlap and must not
+be summed. Shader import/cache warm-up is not claimed as steady-state frame performance.
+
+PRESERVATION AND REGRESSION RESULTS
+Preservation.json compares the pre-2F scene and asset hashes. All 16 Terrain and
+TerrainCollider components, TerrainData/baseline environment assets, RenderSettings,
+Light, camera, CharacterController, controller/spawn configuration, HikingNetwork,
+TrailGraph, ExpandedWorld, destination navigation, density controller, weather view,
+movement constraint and routing adapter remain unchanged. Walking speed remains 8 m/s.
+All 126 baseline environment assets match, all 762 preexisting AdaptiveAR files match,
+and all 28 checked Packages/ProjectSettings files match the backup.
+
+Intentional existing scene changes are sample grounding, the corresponding scenic
+anchor heights, sample small-plant material overrides and the additive scene root.
+The new data, renderer, material variants and collision hierarchy are separate assets.
+No terrain regeneration, topology edits, source-pack conversion or asset deletion occurred.
+
+BaselineRegression.txt records 110 passing checks before placement. Phase6.txt records
+the isolated final combined regression: 110 assertions, zero failures, including grounded
+W input, density gestures/modes, summit visibility and occlusion, trail warning/return,
+route alternatives, questionnaire/check-in/arrival, details and weather. Phase5.txt records
+16 passing adaptation checks. An overlapping screenshot/test run was rejected and rerun
+in isolation; the review harness prevented simultaneous probes and is now archived. Compilation.txt
+contains the assembly compilation evidence. All review research events are developer scoped.
+
+VISUAL EVIDENCE AND REVIEW LIMITS
+Gallery.html links genuine Unity Play-mode images: forest, meadow, rocky trail, mountain
+panorama, junction route choices, identical-pose sample before/after, sloped-boulder
+contact and several terrain tiles. Captures read actual rendered camera output; no
+mockup, image generation or retouching substitutes for the scene. Clear views are selected
+from real trail positions, with an off-trail close-up used for the contact detail.
+
+Coverage processing is exhaustive for the 127 completed segments. Numerical contact
+checks cover all baked profiles, while visual inspection and frame-time measurements
+are sampled. Not every mesh triangle, LOD transition, windless alpha-cutout edge, viewpoint
+or future density configuration has been visually inspected. Some steep/lakeside gaps
+remain intentionally undecorated. Scenery is trail-side, not blanket vegetation over all
+16 km². The preserved terrain still has its original coarse/steep areas and world edges.
+Standalone builds, other GPUs, full-HD/4K worst cases, participant usability and scientific
+vegetation ecology remain unverified. Keep these limits when presenting the prototype.
+
+MANUAL REBUILD AND REVIEW
+See ManualTesting.txt. Use Adaptive AR > Milestone 2F > Select density configuration,
+then Rebuild baked network scenery in Edit Mode with the specified scene open. The
+ordered digest and reports permit checking a repeat bake. Rebuild replaces only the
+new 2F layer/data; it preserves and reuses the repaired original 2E sample. Do not edit
+thousands of records manually. Temporary review requests are disabled at handoff.
+
+FINALIZATION — 6 DECEMBER 2026
+Resumed only the outstanding shader, visual evidence, documentation and handoff work.
+No network rebake or repeat performance/research run was needed. Terrain, navigation,
+adaptation, information density and render-pipeline assets were preserved.
+All six private small-vegetation variants have zero Wind_Intensity, Wind_Blast and
+Wind_Ripples amplitudes. Fresh forest, meadow, rocky and sample-after captures were
+reviewed: natural spacing and scale variation, clear trails and grounded rocks. Curved
+rock undersides can have local gaps; the supporting footprint rests on the slope.
+The saved scene was explicitly reopened and run in Unity 6000.3.3f1 Play Mode:
+16 terrain tiles, 20,049 logical instances, actual questionnaire ratings submitted,
+navigation started, walking speed 8 and PC_RPAsset retained. FinalPlayModeCheck.txt
+records the passing check. The final view submitted 114 instances in 35 instanced draws.
+Final preservation passed: 126 baseline assets, 762 pre-existing AdaptiveAR files,
+28 Packages/ProjectSettings files and all protected scene components unchanged.
+Temporary 2F review probes, their metadata and the request-control session are archived
+outside Assets in Milestone2FReviewArchive/. The editor polling and automatic compilation
+callbacks were removed; manual configuration/rebuild menu commands remain. Unity
+successfully recompiled the cleaned editor code. The scene was left out of Play Mode.
+Gallery.html contains 13 genuine captures. Earlier completed grounding, performance and
+research regression evidence is retained, with its original dates and measurement limits.
+No unresolved supporting-contact failures were found. Remaining limits are the intentional
+94 m unsuitable lake/slope gap, sampled visual inspection and unverified standalone or
+hardware worst-case performance. The preserved coarse terrain remains unchanged.

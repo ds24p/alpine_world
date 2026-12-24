@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ec56d21e805149ec8d5528d7c137428e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Demo/Materials/Built-in/Champagne metal.mat
+  uploadId: 1056538

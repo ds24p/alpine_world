@@ -1,0 +1,1 @@
+6 private TerrainGrass material variants use zero vertex-wind amplitudes so baked mesh contact remains stable. Source pack materials untouched. Applied the same private variants to 2E sample small vegetation instances.

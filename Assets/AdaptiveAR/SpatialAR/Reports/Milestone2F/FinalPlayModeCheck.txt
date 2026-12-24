@@ -1,0 +1,12 @@
+Scene: Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+Unity: 6000.3.3f1
+Terrain tiles: 16
+Logical scenery: 20049
+Submitted instances in final view: 114
+Instanced draw calls: 35
+Vegetation variants: 6; zero wind amplitudes: True
+Walking speed: 8
+Navigation started: True
+Pipeline: PC_RPAsset
+PASS Saved scene reopened, entered Play, submitted actual ratings, and rendered forest/meadow/rocky captures.
+Review date: 2026-12-06 Europe/Berlin

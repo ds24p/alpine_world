@@ -1,0 +1,20 @@
+[
+  {
+    "Component": "Alpine.PhaseB.HikingNetwork",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Alpine.TrailGraph",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Alpine.Expansion.ExpandedWorld",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  }
+]

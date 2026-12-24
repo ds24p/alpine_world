@@ -1,0 +1,21 @@
+PASS Five authored hours
+PASS Hour temperature condition 1
+PASS Hour temperature condition 2
+PASS Hour temperature condition 3
+PASS Hour temperature condition 4
+PASS Hour temperature condition 5
+PASS Density hourly columns 1
+PASS Current weather density 1
+PASS Density hourly columns 2
+PASS Current weather density 2
+PASS Density hourly columns 3
+PASS Current weather density 3
+PASS Density hourly columns 4
+PASS Current weather density 4
+PASS Density hourly columns 5
+PASS Current weather density 5
+PASS H uses existing weather inspection
+PASS Full outlook on demand at Level 1
+PASS One-time introduction simulation disclosure
+PASS Weather provenance logged
+Assertions: 20; failures: 0

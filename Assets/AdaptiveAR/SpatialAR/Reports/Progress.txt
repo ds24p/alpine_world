@@ -1,0 +1,40 @@
+PASS Current walking speed preserved
+PASS Spawn 15–25m along incoming trail
+PASS Spawn uses correct incoming edge
+PASS No context at initial 22m approach
+PASS Mouse look remains functional
+PASS Actual WASD approach moves player
+PASS Gravity and terrain collision work with AR enabled and cursor released
+PASS Selected real junction activates
+PASS Incoming direction excluded
+PASS Only one activation on approach
+PASS Activation obeys configured network-distance threshold
+  Measured activation arc distance: 19,876 m (configured 20 m)
+PASS Active context update events fire
+PASS Existing junction semantic context exposed read-only
+PASS All actual outgoing branches represented
+PASS Polyline anchor trail-39751-59200-7833FAD9
+PASS Resolved surface + configured vertical offset trail-39751-59200-7833FAD9
+PASS Readable bearing glyph present trail-39751-59200-7833FAD9
+PASS Arrow is above trail, never ground-projected trail-39751-59200-7833FAD9
+PASS Arrow follows actual outgoing tangent trail-39751-59200-7833FAD9
+  trail-39751-59200-7833FAD9 | Woodland hut site | anchor (1947.44, 112.22, 603.46) | Existing TrailGraph edge trail-39751-59200-7833FAD9; existing NavigationBoard sign-junction-01-hut-d
+PASS Polyline anchor trail-39751-73634-60866A26
+PASS Resolved surface + configured vertical offset trail-39751-73634-60866A26
+PASS Readable bearing glyph present trail-39751-73634-60866A26
+PASS Arrow is above trail, never ground-projected trail-39751-73634-60866A26
+PASS Arrow follows actual outgoing tangent trail-39751-73634-60866A26
+  trail-39751-73634-60866A26 | Hut A site | anchor (1953.13, 112.38, 607.55) | Existing TrailGraph edge trail-39751-73634-60866A26; existing NavigationBoard sign-junction-01-hut-a
+PASS World anchors stable during head rotation
+PASS Head-directed targeting identifies the correct edge
+PASS Target receives E-details hint
+PASS E opens only the targeted route card
+PASS Card mode suppresses spatial targeting
+PASS Escape closes details first
+PASS Closing details does not release cursor
+PASS Escape without card releases cursor
+PASS Activation hysteresis prevents duplicate enter events
+PASS Leaving junction exits context
+PASS Exit hides all spatial labels
+PASS Re-entry produces one new context
+PASS Label pool reused without duplicate instances

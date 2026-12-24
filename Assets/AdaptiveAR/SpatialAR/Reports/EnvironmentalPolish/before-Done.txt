@@ -1,0 +1,1 @@
+PASS 8 identical-pose camera captures; Unity 6000.3.3f1

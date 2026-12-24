@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2a2de47cb8c745a2b1d9266cd4f21288
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Prefabs/HDRP/Mobile/Goat_Black_White.prefab
+  uploadId: 1056538

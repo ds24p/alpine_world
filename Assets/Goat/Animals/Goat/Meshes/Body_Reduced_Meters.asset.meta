@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fbba5fde0efe44d7a22056599cfe14f9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4300000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Animals/Goat/Meshes/Body_Reduced_Meters.asset
+  uploadId: 1056538

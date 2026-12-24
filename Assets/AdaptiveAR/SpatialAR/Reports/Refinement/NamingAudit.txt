@@ -1,0 +1,3 @@
+trail-14620-39751-20725D39 | Southern valley entrance | This trail segment | Existing TrailGraph edge trail-14620-39751-20725D39
+trail-39751-59200-7833FAD9 | Woodland hut site | To destination | Existing TrailGraph edge trail-39751-59200-7833FAD9; existing NavigationBoard sign-junction-01-hut-d
+trail-39751-73634-60866A26 | Hut A site | To destination | Existing TrailGraph edge trail-39751-73634-60866A26; existing NavigationBoard sign-junction-01-hut-a

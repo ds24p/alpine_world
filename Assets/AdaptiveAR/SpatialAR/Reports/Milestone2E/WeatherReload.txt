@@ -1,0 +1,1 @@
+PASS Actual editor script reload: five weather columns rebuilt without missing references

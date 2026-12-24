@@ -1,0 +1,9 @@
+Scene: Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+Backup: Assets/AdaptiveAR/Backups/AlpineHikingWorld-BeforeController-20261203-143426.unity
+Player / CameraRoot / MainCamera
+Feet spawn: (1994.6620, 84.7938, 226.7578)
+Yaw: 326,3089
+Existing trail ID: trail-14620-39751-20725D39
+Capsule: h1.8 radius.32 centerY.9 slope38 step.25 skin.035; eye1.7m
+Gameplay cameras: 1
+Enabled legacy controllers: 0

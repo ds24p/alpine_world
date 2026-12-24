@@ -1,0 +1,452 @@
+{
+    "tolerance": 0.04500000178813934,
+    "method": "Transformed LOD0 mesh lower-envelope vertices, 9x9 grid; multiple terrain samples. Min gap <= tolerance; controlled shallow burial and support fraction.",
+    "passed": true,
+    "checks": [
+        {
+            "name": "2E Trees/Conifer/Conifer 0",
+            "category": "Tree",
+            "samples": 14,
+            "beforeMinimum": -0.0341949462890625,
+            "afterMinimum": -0.02500152587890625,
+            "median": -0.01123809814453125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 1",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": -0.0088653564453125,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.00223541259765625,
+            "support": 0.6774193644523621,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 2",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": -0.00170135498046875,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.02120208740234375,
+            "support": 0.9210526347160339,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_B_01 3",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.26275634765625,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.0902252197265625,
+            "support": 0.29032257199287417,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 4",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.01721954345703125,
+            "afterMinimum": -0.02500152587890625,
+            "median": -0.00514984130859375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 5",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.08219146728515625,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.014129638671875,
+            "support": 0.8947368264198303,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_C_01 6",
+            "category": "Rock",
+            "samples": 57,
+            "beforeMinimum": 0.261810302734375,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.10760498046875,
+            "support": 0.3333333432674408,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 7",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.01146697998046875,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.01325225830078125,
+            "support": 0.5483871102333069,
+            "passed": true
+        },
+        {
+            "name": "2E Trees/Conifer/Conifer 8",
+            "category": "Tree",
+            "samples": 14,
+            "beforeMinimum": -0.026702880859375,
+            "afterMinimum": -0.02500152587890625,
+            "median": -0.01804351806640625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_A_01 9",
+            "category": "Rock",
+            "samples": 61,
+            "beforeMinimum": 0.0435333251953125,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.1261138916015625,
+            "support": 0.1803278625011444,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 10",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": -0.02500152587890625,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0076141357421875,
+            "support": 0.6129032373428345,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 11",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": -0.00506591796875,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.03116607666015625,
+            "support": 0.5789473652839661,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_B_01 12",
+            "category": "Rock",
+            "samples": 61,
+            "beforeMinimum": 0.23956298828125,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.0206756591796875,
+            "support": 0.868852436542511,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 13",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.00499725341796875,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.00323486328125,
+            "support": 0.774193525314331,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 14",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": -0.00577545166015625,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0185394287109375,
+            "support": 0.9736841917037964,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_C_01 15",
+            "category": "Rock",
+            "samples": 58,
+            "beforeMinimum": 0.29581451416015627,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.0949859619140625,
+            "support": 0.24137930572032929,
+            "passed": true
+        },
+        {
+            "name": "2E Trees/Conifer/Conifer 16",
+            "category": "Tree",
+            "samples": 14,
+            "beforeMinimum": -0.03028106689453125,
+            "afterMinimum": -0.02500152587890625,
+            "median": -0.01560211181640625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 17",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": -0.012603759765625,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0081787109375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_A_01 18",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.04354095458984375,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.1295623779296875,
+            "support": 0.20967741310596467,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 19",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.052215576171875,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0223388671875,
+            "support": 0.5483871102333069,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 20",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.00079345703125,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.000640869140625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_B_01 21",
+            "category": "Rock",
+            "samples": 60,
+            "beforeMinimum": -0.092498779296875,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.0911712646484375,
+            "support": 0.3166666626930237,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 22",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.01616668701171875,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.007781982421875,
+            "support": 0.6129032373428345,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 23",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.03680419921875,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.02608489990234375,
+            "support": 0.8684210777282715,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 3 0",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.0334320068359375,
+            "support": 0.9838709831237793,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 3 1",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.00203704833984375,
+            "support": 0.8548387289047241,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 3 2",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.03150177001953125,
+            "support": 0.6290322542190552,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_C_01 6 0",
+            "category": "Rock",
+            "samples": 58,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.0586395263671875,
+            "support": 0.9482758641242981,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_C_01 6 1",
+            "category": "Rock",
+            "samples": 58,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.0266876220703125,
+            "support": 0.7758620977401733,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_C_01 6 2",
+            "category": "Rock",
+            "samples": 58,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.005462646484375,
+            "support": 0.6724137663841248,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_A_01 9 0",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.05145263671875,
+            "support": 0.4677419364452362,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_A_01 9 1",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.119354248046875,
+            "support": 0.20967741310596467,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_A_01 9 2",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.17362213134765626,
+            "support": 0.12903225421905518,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 12 0",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.05777740478515625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 12 1",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.048004150390625,
+            "support": 0.9838709831237793,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 12 2",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.03932952880859375,
+            "support": 0.9838709831237793,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_C_01 15 0",
+            "category": "Rock",
+            "samples": 58,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.04567718505859375,
+            "support": 0.8620689511299133,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_C_01 15 1",
+            "category": "Rock",
+            "samples": 58,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.00606536865234375,
+            "support": 0.7241379022598267,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_C_01 15 2",
+            "category": "Rock",
+            "samples": 58,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.01915740966796875,
+            "support": 0.6724137663841248,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_A_01 18 0",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.07244110107421875,
+            "support": 0.3709677457809448,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_A_01 18 1",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.15714263916015626,
+            "support": 0.16129031777381898,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 21 0",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.05463409423828125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 21 1",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.02611541748046875,
+            "support": 0.9677419066429138,
+            "passed": true
+        },
+        {
+            "name": "Rotated/scaled slope case 2E Rocks/Rock_B_01 21 2",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.00012969970703125,
+            "support": 0.8387096524238586,
+            "passed": true
+        }
+    ],
+    "instances": 0,
+    "floating": 0,
+    "excessiveBurial": 0,
+    "worstPositiveGap": 0.0,
+    "deepestBurial": 0.0
+}

@@ -1,0 +1,11 @@
+id,name,kind,east_m,north_m,terrain_y_m,altitude_m,planned_water_y_m
+valley,Valley entrance,ValleyEntrance,1000.0,160.0,63.1,1483.1,0.0
+lake-a,Lake A,LakeBasin,660.0,680.0,86.0,1506.0,104.0
+lake-b,Lake B,LakeBasin,1420.0,1020.0,118.9,1538.9,136.9
+lake-c,Lake C,LakeBasin,940.0,1540.0,137.3,1557.3,161.3
+summit-a,Summit A,Summit,285.2,703.1,484.9,1904.9,0.0
+summit-b,Summit B,Summit,1695.3,1615.2,555.6,1975.6,0.0
+summit-c,Summit C,Summit,453.1,1718.8,626.8,2046.8,0.0
+hut-a,Hut A site,HutSite,1360.0,500.0,91.4,1511.4,0.0
+hut-b,Hut B site,HutSite,600.0,1040.0,201.8,1621.8,0.0
+hut-c,Hut C site,HutSite,1520.0,1340.0,153.8,1573.8,0.0

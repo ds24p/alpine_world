@@ -1,0 +1,10 @@
+Scene: Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+Backup: Assets/AdaptiveAR/Backups/AlpineHikingWorld-Before2A1-20261203-161922.unity
+Walking speed: 8
+Configured junction: junction-01
+Incoming edge: trail-14620-39751-20725D39
+Source graph and network references valid: True
+INCOMING trail-14620-39751-20725D39 | name=Trail A | destination= | sign metrics=False | Existing TrailGraph edge trail-14620-39751-20725D39
+OUTGOING trail-39751-59200-7833FAD9 | name=Woodland hut site | destination=hut-d | sign metrics=True | Existing TrailGraph edge trail-39751-59200-7833FAD9; existing NavigationBoard sign-junction-01-hut-d
+OUTGOING trail-39751-73634-60866A26 | name=Hut A site | destination=hut-a | sign metrics=True | Existing TrailGraph edge trail-39751-73634-60866A26; existing NavigationBoard sign-junction-01-hut-a
+Sizing diagnosis: radial distance is used where projected depth/quad bounds are required; smoothing allows transient clamp violations on approach/resolution changes. Detail card is parented to Camera and remains head-locked.

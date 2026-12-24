@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: b2d1b77c99e540e598a9d0e24af2cf80
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Demo/Scenes/GoatDemo_Built-in.unity
+  uploadId: 1056538

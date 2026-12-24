@@ -1,0 +1,45 @@
+FAIL
+Terrain: 16 tiles; 4000 x 4000 m; height 63,07..970,29 m
+Seams: 12312 samples; max mismatch 0,000000 m; max adjacent finite-difference slope change 11,28 deg (natural curvature, not a shared-edge height crack)
+Landmarks: 6 lakes, 6 huts, 8 summits, 24 junctions, 10 viewpoints, 16 wildlife areas, 4 passes, 3 cascade candidates
+lake-a: area 25490 m2; floor 86,0 m; water 104,0 m; enclosed; approach 78 m from center
+lake-b: area 32169 m2; floor 118,9 m; water 136,9 m; enclosed; approach 82 m from center
+lake-c: area 36430 m2; floor 137,3 m; water 161,3 m; enclosed; approach 85 m from center
+lake-d: area 56915 m2; floor 134,9 m; water 147,9 m; enclosed; approach 79 m from center
+lake-e: area 52719 m2; floor 174,5 m; water 196,5 m; enclosed; approach 93 m from center
+lake-f: area 9586 m2; floor 360,0 m; water 375,0 m; enclosed; approach 50 m from center
+hut-a: slope 0,00 deg, 20m footprint max 0,00 deg; approach offset 0,6 m
+hut-b: slope 0,00 deg, 20m footprint max 1,16 deg; approach offset 1,8 m
+hut-c: slope 0,00 deg, 20m footprint max 0,38 deg; approach offset 5,1 m
+hut-d: slope 0,00 deg, 20m footprint max 0,00 deg; approach offset 3,6 m
+hut-e: slope 0,00 deg, 20m footprint max 0,23 deg; approach offset 1,6 m
+hut-f: slope 0,00 deg, 20m footprint max 0,29 deg; approach offset 1,3 m
+summit-a: elevation 485,0 m; approximate topographic prominence 129,4 m (7.8m analysis grid); approach offset 0,0 m
+summit-b: elevation 555,6 m; approximate topographic prominence 239,1 m (7.8m analysis grid); approach offset 0,0 m
+summit-c: elevation 626,8 m; approximate topographic prominence 335,1 m (7.8m analysis grid); approach offset 0,0 m
+summit-d: elevation 832,7 m; approximate topographic prominence 243,7 m (7.8m analysis grid); approach offset 0,0 m
+summit-e: elevation 970,3 m; approximate topographic prominence 906,3 m (7.8m analysis grid); approach offset 0,0 m
+summit-f: elevation 963,2 m; approximate topographic prominence 265,7 m (7.8m analysis grid); approach offset 0,0 m
+summit-g: elevation 884,5 m; approximate topographic prominence 247,0 m (7.8m analysis grid); approach offset 0,0 m
+summit-h: elevation 895,0 m; approximate topographic prominence 539,4 m (7.8m analysis grid); approach offset 0,0 m
+Planning corridors: 55; tile crossings 173; max sampled longitudinal grade 26,61 deg; max underlying terrain slope 54,79 deg; water intersections 0
+Corridors are sampled centerline feasibility only, not a walkable finished trail. Cross-slope earthworks, path width, switchback geometry and detailed trail carving remain unvalidated.
+drainage-1: 28 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-2: 41 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-3: 30 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-4: 33 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-5: 32 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-6: 12 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+ERROR: Unreachable planned destination: summit-a
+ERROR: Unreachable planned destination: summit-b
+ERROR: Unreachable planned destination: summit-c
+ERROR: Unreachable planned destination: summit-d
+ERROR: Unreachable planned destination: summit-e
+ERROR: Unreachable planned destination: summit-f
+ERROR: Unreachable planned destination: summit-g
+ERROR: Unreachable planned destination: summit-h
+ERROR: Unreachable planned destination: view-09
+
+Determinism: 0 differing samples / 4198401; SHA256 E3587D532360BF6866BC39C947DEA011913E6272E12AF122C1B2F2C24A747D03
+Timing: heightfield 28.73s; planning 7.07s; generation/save/validation 42.63s; repeated heightfield check 28.68s
+Memory: baseline managed 789.5 MiB, observed-stage managed maximum 870.5 MiB; baseline Unity allocated 442.1 MiB, observed-stage Unity maximum 1460.1 MiB. These are stage samples, not OS high-water or streaming budgets.

@@ -1,0 +1,126 @@
+{
+  "backup": "EnvironmentalPolishBackup-20261206-131543",
+  "scene": "Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity",
+  "components": [
+    {
+      "name": "Alpine.HikingSignpost",
+      "count": 203,
+      "unchanged": true
+    },
+    {
+      "name": "Alpine.PhaseB.HikingNetwork",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Alpine.TrailGraph",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Alpine.Expansion.ExpandedWorld",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Exploration.HikingFirstPersonController",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Exploration.GroundedPlayerSpawn",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Exploration.HikingSpawnPoint",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Spatial.DestinationNavigation",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Spatial.InformationDensityController",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Spatial.UnifiedInformationPresenter",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Spatial.SpatialAnnotationPresenter",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Spatial.SpatialAnnotationPlacement",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Spatial.OffTrailMonitor",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Spatial.TrailMovementConstraint",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.Spatial.WeatherOutlookView",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "AdaptiveAR.AlpineAdapter.AlpineRoutingAdapter",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Unity class 218",
+      "count": 16,
+      "unchanged": true
+    },
+    {
+      "name": "Unity class 154",
+      "count": 16,
+      "unchanged": true
+    },
+    {
+      "name": "Unity class 104",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Unity class 108",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Unity class 20",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Unity class 143",
+      "count": 1,
+      "unchanged": true
+    }
+  ],
+  "filesChecked": 3232,
+  "intentionalPresentationChanges": [
+    "Assets/AdaptiveAR/SpatialAR/Runtime/EnvironmentalGazeTargeting.cs",
+    "Assets/AdaptiveAR/SpatialAR/Runtime/MinimalARWidgets.cs",
+    "Assets/AdaptiveAR/SpatialAR/Runtime/SpatialAnnotationPlacement.cs",
+    "Assets/AdaptiveAR/SpatialAR/Runtime/SpatialAnnotationPresenter.cs",
+    "Assets/AdaptiveAR/SpatialAR/Runtime/UnifiedInformationPresenter.cs"
+  ],
+  "unexpectedChanges": [],
+  "passed": true
+}

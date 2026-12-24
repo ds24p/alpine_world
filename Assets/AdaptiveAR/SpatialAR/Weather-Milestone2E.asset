@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a98f01a7a24021c45838ae6d5bddae4b, type: 3}
+  m_Name: Weather-Milestone2E
+  m_EditorClassIdentifier: AdaptiveAR.Spatial::AdaptiveAR.Spatial.WeatherScenarioData
+  scenarioId: alpine-five-hour-study-2e
+  temperatureAvailable: 1
+  conditionAvailable: 1
+  windAvailable: 1
+  visibilityAvailable: 1
+  temperatureCelsius: 12
+  windKilometresPerHour: 8
+  visibilityKilometres: 12
+  condition: Clear
+  windDirectionAvailable: 0
+  windDirection: 
+  additionalInformation: 
+  safetyWarning: 
+  upcomingHours:
+  - hoursAhead: 1
+    temperatureCelsius: 13
+    condition: 0
+  - hoursAhead: 2
+    temperatureCelsius: 14
+    condition: 1
+  - hoursAhead: 3
+    temperatureCelsius: 13
+    condition: 2
+  - hoursAhead: 4
+    temperatureCelsius: 11
+    condition: 3
+  - hoursAhead: 5
+    temperatureCelsius: 10
+    condition: 3

@@ -1,0 +1,4 @@
+Completed segments=127; sampled capsules=18525; scenery blockers=0
+Sign attachment failures=0; direction failures=0
+Terrain/routing unchanged; test covers additive scenery collisions, not a new route feasibility bake.
+PASS

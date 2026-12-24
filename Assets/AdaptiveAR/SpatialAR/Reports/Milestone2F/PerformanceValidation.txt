@@ -1,0 +1,20 @@
+Representative Editor Play-mode measurements; not a whole-world or standalone-player benchmark.
+Unity 6000.3.3f1; GPU NVIDIA GeForce RTX 5060 Laptop GPU; graphics Direct3D12; instancing=True
+Render resolution 939 x 470; vSync=0; targetFrameRate=-1
+Scene renderers=2332; colliders=5081; logical 2F instances=20049
+(1171.34, 227.69, 1519.81) edge=trail-98649-100186-5B953D87 frames=448 mean=4,49 ms median=3,80 p95=9,37 FPS=222,9 submittedInstances=15 drawCalls=3
+(990.91, 215.39, 1789.36) edge=trail-100186-118105-388464A2 frames=327 mean=6,12 ms median=5,13 p95=11,68 FPS=163,5 submittedInstances=320 drawCalls=142
+(2016.94, 105.18, 1565.79) edge=trail-103367-110550-4C9E008D frames=271 mean=7,41 ms median=6,24 p95=12,79 FPS=134,9 submittedInstances=885 drawCalls=381
+(3330.32, 218.29, 1692.47) edge=trail-113800-115328-1CFBB81D frames=257 mean=7,79 ms median=6,32 p95=14,64 FPS=128,4 submittedInstances=569 drawCalls=368
+(3164.50, 229.72, 2000.62) edge=trail-115328-143044-4A224840 frames=304 mean=6,59 ms median=5,56 p95=12,39 FPS=151,8 submittedInstances=402 drawCalls=208
+(1087.83, 214.91, 2011.98) edge=trail-118105-141223-4F218792 frames=315 mean=6,35 ms median=5,43 p95=12,01 FPS=157,4 submittedInstances=218 drawCalls=158
+(2077.27, 128.91, 2008.49) edge=trail-129028-143947-21912871 frames=298 mean=6,77 ms median=5,57 p95=12,35 FPS=147,7 submittedInstances=425 drawCalls=270
+(1988.76, 84.96, 217.83) edge=trail-14620-39751-20725D39 frames=256 mean=7,82 ms median=6,50 p95=14,61 FPS=127,9 submittedInstances=494 drawCalls=280
+(2008.02, 83.75, 225.45) edge=trail-14620-39751-20725D39 frames=254 mean=7,89 ms median=6,61 p95=13,98 FPS=126,7 submittedInstances=486 drawCalls=279
+(992.27, 249.51, 2529.75) edge=trail-165827-179688-465046E1 frames=296 mean=6,77 ms median=5,81 p95=12,57 FPS=147,7 submittedInstances=427 drawCalls=270
+(3648.46, 572.31, 3000.84) edge=trail-186672-207215-299566BA frames=335 mean=5,98 ms median=4,40 p95=12,22 FPS=167,3 submittedInstances=57 drawCalls=26
+(1106.80, 291.65, 3005.92) edge=trail-192005-208925-5097B3F6 frames=350 mean=5,72 ms median=4,84 p95=11,53 FPS=174,9 submittedInstances=202 drawCalls=113
+(997.03, 304.44, 3131.42) edge=trail-192005-208925-5097B3F6 frames=288 mean=6,95 ms median=5,73 p95=13,15 FPS=143,8 submittedInstances=314 drawCalls=170
+(2993.84, 279.91, 3004.21) edge=trail-192259-199901-154BF7B2 frames=279 mean=7,17 ms median=5,86 p95=13,81 FPS=139,5 submittedInstances=338 drawCalls=221
+(687.17, 164.43, 707.99) edge=trail-48309-48825-7A59C96B frames=243 mean=8,26 ms median=6,37 p95=18,94 FPS=121,0 submittedInstances=408 drawCalls=257
+Allocated=903 MiB; reserved=1411 MiB; managed=744 MiB; textures=979 MiB

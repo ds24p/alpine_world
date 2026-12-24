@@ -1,0 +1,1 @@
+3168 static collision proxies; no colliders for grass/shrubs or rocks under 0.7 m

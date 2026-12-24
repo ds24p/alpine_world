@@ -1,0 +1,194 @@
+{
+  "Terrain": {
+    "count": 16,
+    "unchanged": true
+  },
+  "TerrainCollider": {
+    "count": 16,
+    "unchanged": true
+  },
+  "RenderSettings": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Light": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Camera": {
+    "count": 1,
+    "unchanged": true
+  },
+  "CharacterController": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Alpine.PhaseB.HikingNetwork": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Alpine.TrailGraph": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Alpine.Expansion.ExpandedWorld": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Exploration.HikingFirstPersonController": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Exploration.GroundedPlayerSpawn": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Exploration.HikingSpawnPoint": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Spatial.DestinationNavigation": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Spatial.InformationDensityController": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Spatial.UnifiedInformationPresenter": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Spatial.OffTrailMonitor": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Spatial.TrailMovementConstraint": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Spatial.WeatherOutlookView": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.AlpineAdapter.AlpineRoutingAdapter": {
+    "count": 1,
+    "unchanged": true
+  },
+  "changedSceneDocuments": [
+    {
+      "id": "97213289",
+      "class": "--- !u!1001 &97213289"
+    },
+    {
+      "id": "319687470",
+      "class": "--- !u!1001 &319687470"
+    },
+    {
+      "id": "340061869",
+      "class": "--- !u!1001 &340061869"
+    },
+    {
+      "id": "365739001",
+      "class": "--- !u!1001 &365739001"
+    },
+    {
+      "id": "447578341",
+      "class": "--- !u!1001 &447578341"
+    },
+    {
+      "id": "489655963",
+      "class": "--- !u!1001 &489655963"
+    },
+    {
+      "id": "546088980",
+      "class": "--- !u!1001 &546088980"
+    },
+    {
+      "id": "665351167",
+      "class": "--- !u!1001 &665351167"
+    },
+    {
+      "id": "674023641",
+      "class": "--- !u!1001 &674023641"
+    },
+    {
+      "id": "721708421",
+      "class": "--- !u!1001 &721708421"
+    },
+    {
+      "id": "853253852",
+      "class": "--- !u!1001 &853253852"
+    },
+    {
+      "id": "900541645",
+      "class": "--- !u!1001 &900541645"
+    },
+    {
+      "id": "943805161",
+      "class": "--- !u!1001 &943805161"
+    },
+    {
+      "id": "999933336",
+      "class": "--- !u!1001 &999933336"
+    },
+    {
+      "id": "1016098829",
+      "class": "--- !u!1001 &1016098829"
+    },
+    {
+      "id": "1131493102",
+      "class": "--- !u!1001 &1131493102"
+    },
+    {
+      "id": "1135526660",
+      "class": "--- !u!1001 &1135526660"
+    },
+    {
+      "id": "1192961698",
+      "class": "--- !u!1001 &1192961698"
+    },
+    {
+      "id": "1215235878",
+      "class": "--- !u!1001 &1215235878"
+    },
+    {
+      "id": "1451762932",
+      "class": "AdaptiveAR.Spatial::AdaptiveAR.Spatial.AuthoredNatureLandmarks"
+    },
+    {
+      "id": "1683409512",
+      "class": "--- !u!1001 &1683409512"
+    },
+    {
+      "id": "1924400258",
+      "class": "--- !u!1001 &1924400258"
+    },
+    {
+      "id": "1926089752",
+      "class": "--- !u!1001 &1926089752"
+    },
+    {
+      "id": "2000684606",
+      "class": "--- !u!1001 &2000684606"
+    },
+    {
+      "id": "2040112003",
+      "class": "--- !u!1001 &2040112003"
+    },
+    {
+      "id": "9223372036854775807",
+      "class": "--- !u!1660057539 &9223372036854775807"
+    }
+  ],
+  "addedSceneDocuments": 17654,
+  "assetFilesChecked": 126,
+  "changedAssets": [],
+  "controllerSettingsPreserved": true,
+  "serializedWalkingSpeed": "8",
+  "preexistingAdaptiveARFilesChecked": 762,
+  "changedPreexistingAdaptiveARFiles": [],
+  "settingsFilesChecked": 28,
+  "changedSettings": [],
+  "allProtectedChecksPassed": true
+}

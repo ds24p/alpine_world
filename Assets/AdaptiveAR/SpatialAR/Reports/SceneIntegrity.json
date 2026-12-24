@@ -1,0 +1,56 @@
+[
+  {
+    "Component": "Alpine.PhaseB.HikingNetwork",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Alpine.TrailGraph",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Alpine.Expansion.ExpandedWorld",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Unity class 218",
+    "OriginalCount": 16,
+    "CurrentCount": 16,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Unity class 154",
+    "OriginalCount": 16,
+    "CurrentCount": 16,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Unity class 104",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Unity class 108",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Unity class 20",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  },
+  {
+    "Component": "Unity class 143",
+    "OriginalCount": 1,
+    "CurrentCount": 1,
+    "SerializedDataIdentical": true
+  }
+]

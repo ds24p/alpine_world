@@ -1,0 +1,1 @@
+{"name":"AdaptiveAR.Spatial","rootNamespace":"AdaptiveAR.Spatial","references":["Unity.InputSystem","UnityEngine.UI","AdaptiveAR.Exploration"],"autoReferenced":true}

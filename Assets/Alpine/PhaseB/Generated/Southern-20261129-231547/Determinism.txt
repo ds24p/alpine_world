@@ -1,0 +1,7 @@
+Rebuilt routing, graph compression, smoothing and carving from original saved Phase A geography.
+Expected geometry SHA256: 8D5305B32887FE3510FA04E4AB47AF1D95C401D8E7B4F8E19938B3C6BC805283
+Repeat: 8D5305B32887FE3510FA04E4AB47AF1D95C401D8E7B4F8E19938B3C6BC805283
+World heightfield bit-identical: True
+Stable node IDs/order: True
+All edge IDs and design points identical: True
+Visual variation uses stable string hash + configured seed; asset GUIDs deliberately excluded.

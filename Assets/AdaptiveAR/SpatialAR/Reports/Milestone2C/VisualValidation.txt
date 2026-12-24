@@ -1,0 +1,62 @@
+PASS Participant mode is default
+PASS Setup visible and walking gated
+PASS Ratings retained
+PASS Development speed preserved
+PASS Single shared density controller
+PASS Bound to real completed corridor
+PASS Grass exit blocked with capsule margin
+PASS Boundary preserves along-trail component
+PASS Actual constrained WASD forward
+PASS Backward walking
+PASS Gravity and terrain grounding
+PASS Mouse look remains free
+PASS Either real outgoing branch allowed
+PASS Either real outgoing branch allowed
+PASS No unsafe edge enters movement source
+PASS Long displacement cannot shortcut across grass
+PASS Cross-tile constrained movement
+PASS Shared level applied 1
+PASS Walking essential guidance 1
+PASS Weather field rules 1
+PASS World annotation budget 1
+PASS Optional world categories hidden
+PASS Shared level applied 2
+PASS Walking essential guidance 2
+PASS Weather field rules 2
+PASS World annotation budget 2
+PASS Shared level applied 3
+PASS Walking essential guidance 3
+PASS Weather field rules 3
+PASS World annotation budget 3
+PASS Shared level applied 4
+PASS Walking essential guidance 4
+PASS Weather field rules 4
+PASS World annotation budget 4
+PASS Shared level applied 5
+PASS Walking essential guidance 5
+PASS Weather field rules 5
+PASS World annotation budget 5
+PASS Peak elevation from actual terrain
+PASS Peaks progressively reveal verified fields
+PASS Nature tied to existing landmark
+PASS Unavailable weather distinguished from density
+PASS Configured safety warning survives minimal level
+PASS Junction context suppresses environment
+PASS Suppression preserves manual density
+PASS Environmental eligibility restored after junction
+PASS Visible peak labels rendered
+PASS Visible nature label rendered
+PASS Environmental labels do not overlap
+PASS Verified route alternative offered
+PASS Compare does not switch route
+PASS Keep route respected
+PASS Calm check-in visible
+PASS Updated separate self-reports
+PASS Developer deviation remains on corridor
+PASS Arrival scenario complete
+PASS Manual correction retained
+PASS Automatic shared adaptation after override/cooldown
+PASS Real scroll updates shared controller
+PASS Density logs include actual presentation
+PASS Developer events identified
+Failures: 0

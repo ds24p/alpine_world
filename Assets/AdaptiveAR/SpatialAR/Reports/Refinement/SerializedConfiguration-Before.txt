@@ -1,0 +1,83 @@
+--- !u!114 &1051717267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051717264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c44a8a45d685ecf4fa0f57a4a139649f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AdaptiveAR.Spatial::AdaptiveAR.Spatial.SpatialAnnotationPresenter
+  context: {fileID: 1051717270}
+  placement: {fileID: 1051717269}
+  viewer: {fileID: 1978856562}
+  details: {fileID: 1051717268}
+  lineMaterial: {fileID: 2100000, guid: e4aec85eb1ef90447a5206f13303d354, type: 2}
+  accent: {r: 0.43, g: 0.83, b: 0.76, a: 0.9}
+  opacity: 0.8
+  nominalWorldWidth: 2.2
+  minimumPixelWidth: 155
+  maximumPixelWidth: 210
+  maximumVisibilityDistance: 45
+  minimumVisibilityDistance: 2.5
+  maximumLayoutLift: 0.65
+  terrainOcclusion: 1
+
+--- !u!114 &1051717268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051717264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe8ffe85401f71543b5225ea61ad9be7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AdaptiveAR.Spatial::AdaptiveAR.Spatial.RouteDetailCard
+  viewer: {fileID: 1978856562}
+  accent: {r: 0.43, g: 0.83, b: 0.76, a: 1}
+  opacity: 0.88
+  cameraOffset: {x: 0.35, y: -0.16, z: 1.35}
+  widthMetres: 0.66
+
+--- !u!114 &1051717270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051717264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3d9b4b0f9037d443959471ca65ee31b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AdaptiveAR.Spatial::AdaptiveAR.Spatial.JunctionContextDetector
+  source: {fileID: 1051717271}
+  walker: {fileID: 945155980}
+  preferredJunctionId: junction-01
+  preferredIncomingEdgeId: trail-14620-39751-20725D39
+  restrictToPreferredJunction: 1
+  activationDistance: 20
+  exitDistance: 28
+  maximumTrailLateralDistance: 4
+  exitLateralDistance: 9
+  pollInterval: 0.08
+
+--- !u!114 &1051717271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051717264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da990683acfdd324199a51c651b67fbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdaptiveAR.AlpineAdapter.AlpineJunctionAdapter
+  graph: {fileID: 783894063}
+  network: {fileID: 783894064}
+

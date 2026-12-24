@@ -1,0 +1,25 @@
+PHASE B NATIVE TERRAIN VALIDATION — 2026-11-29T23:12:28.9089861Z
+Settings {"sourceScene":"Assets/Alpine/Expansion/Generated/World4km 4/ExpandedAlpineWorld.unity","seed":1420,"heightResolution":1025,"alphamapResolution":1024,"planningResolution":513,"easyDegrees":8.0,"moderateDegrees":12.0,"difficultDegrees":18.0,"gradeMargin":2.799999952316284,"minimumSwitchbackLeg":22.0,"detourFactor":2.75,"detourAllowance":250.0,"easyWalkingWidth":3.5,"moderateWalkingWidth":3.0,"difficultWalkingWidth":2.5,"easyVisualWidth":{"x":1.600000023841858,"y":2.200000047683716},"moderateVisualWidth":{"x":1.149999976158142,"y":1.75},"difficultVisualWidth":{"x":0.8500000238418579,"y":1.25},"easyCutFill":1.2999999523162842,"moderateCutFill":1.7999999523162842,"difficultCutFill":2.200000047683716,"landingCutFill":3.0,"shoulder":2.5,"markerSpacing":65.0,"walkingSpeed":2.200000047683716,"dirtLayer":{"instanceID":0},"gravelLayer":{"instanceID":0}}
+Unreachable major destinations: 
+trail-44768-53924-578CCFA3 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-44768-47858-3BFAFF8C acceptance limit=8 mismatch=0,02110291 accepted=True
+trail-47858-62718-08547046 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-47858-59200-6335193B acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-53924-56494-16190F49 acceptance limit=8 mismatch=0,01921082 accepted=True
+trail-53924-77045-1DAFBFA5 acceptance limit=8 mismatch=0,0213623 accepted=False
+trail-56494-57523-412F30A7 acceptance limit=8 mismatch=0,01838684 accepted=True
+trail-56494-57523-76156BE8 acceptance limit=8 mismatch=0,01583862 accepted=True
+trail-57523-59583-236595A5 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-62718-75520-3A574B7E acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-75520-77045-01EAC5E6 acceptance limit=8 mismatch=0,02127075 accepted=True
+trail-75520-79124-27657FB3 acceptance limit=8 mismatch=0,0213623 accepted=True
+Nodes: 11; actual junctions: 5; edges: 12; cycle rank (if connected): 2
+Length km: 3,49
+Max full-width longitudinal grade: 11,966 deg; crossfall: 5,519 deg; design/native mismatch: 0,0214 m
+Cross-tile path crossings: 6; max shared-height mismatch: 0 m
+Trail paint sample: layers=8 weights=1,000/0,000/0,000/0,000/0,000/0,000/0,000/0,000 shader=Universal Render Pipeline/Terrain/Lit
+Sign calculation errors: 0; destinations without physical boards: 
+Route search reviews: 0
+Terrain/profile failed segments: 1
+REVIEW trail-53924-77045-1DAFBFA5: 11,97 longitudinal, 3,86 crossfall
+Result: INCOMPLETE — 1 acceptance failures

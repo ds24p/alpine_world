@@ -1,0 +1,17 @@
+PASS Calm neutral candidate and application
+PASS Fatigue changes candidate and application
+PASS Negative mood changes candidate
+PASS Positive mood changes candidate
+PASS Junction navigation minimum overrides optional reduction
+PASS Manual mode never applies automatic candidate
+PASS Automatic rejects correction without learning
+PASS Accepted correction activates real override
+PASS New check-in candidate does not break override
+PASS Automatic policy resumes after timed expiry
+PASS Three accepted same-direction corrections learn bounded preference
+PASS Preference influences later automatic decision
+PASS Bound-rejected scroll does not train preference
+PASS Off-trail context affects actual controller
+PASS Production timing restored
+PASS Research log contains real decisions and preference
+Assertions: 16; failures: 0

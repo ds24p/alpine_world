@@ -1,0 +1,17 @@
+{
+  "finalReviewDate": "2026-12-06",
+  "completedSegments": 127,
+  "processedSegments": 127,
+  "placements": 20049,
+  "groundContactPassed": true,
+  "repairedSampleObjects": 24,
+  "preservationPassed": true,
+  "playModePassed": true,
+  "previousResearchRegression": "Assertions: 110; failures: 0",
+  "previousAdaptationRegression": "Assertions: 16; failures: 0",
+  "measuredHighResolutionFps": {
+    "minimum": 127.7,
+    "maximum": 153.6
+  },
+  "galleryImages": 13
+}

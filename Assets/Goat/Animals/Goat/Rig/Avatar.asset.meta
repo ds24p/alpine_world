@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 62009d7b4ab34c4a9c31f71da4dcb6e9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9000000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Animals/Goat/Rig/Avatar.asset
+  uploadId: 1056538

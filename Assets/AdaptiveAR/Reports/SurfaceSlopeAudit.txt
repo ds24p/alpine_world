@@ -1,0 +1,3 @@
+READ-ONLY TRAIL SURFACE AUDIT: centerline and +/- capsule radius; TerrainData interpolated normals, not an exhaustive controller traversal.
+Samples checked: 216012; maximum interpolated normal angle: 16,384 degrees; samples over configured 38-degree limit: 0
+No terrain, trail, or collision geometry was modified by this audit. Actual runtime contact-normal and walking results are in RuntimeValidation.txt.

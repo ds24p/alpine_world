@@ -1,0 +1,41 @@
+using UnityEngine;
+namespace AdaptiveAR.Spatial
+{
+    /// <summary>Transient screen-aligned questionnaire only. Hiking annotations remain world-space.</summary>
+    public sealed class HikingScenarioInterface:MonoBehaviour
+    {
+        public DestinationNavigation navigation;public InformationDensityController density;
+        public int SelectedMood{get;private set;}public int SelectedFatigue{get;private set;}
+        bool lastModal;GUIStyle title,question,small,button,selected,notice;Texture2D surface;
+        readonly string[] moods={"Very negative","Negative","Neutral","Positive","Very positive"};
+        readonly string[] fatigue={"Not tired","Slightly tired","Moderately tired","Very tired","Extremely tired"};
+        void Prepare()
+        {
+            if(title!=null)return;title=new GUIStyle(GUI.skin.label){fontSize=24,wordWrap=true};title.normal.textColor=new Color(.94f,.99f,.98f);question=new GUIStyle(title){fontSize=18};small=new GUIStyle(question){fontSize=14};
+            button=new GUIStyle(GUI.skin.button){fontSize=14,wordWrap=true};selected=new GUIStyle(button);selected.normal.textColor=new Color(.5f,.95f,.89f);notice=new GUIStyle(small){alignment=TextAnchor.MiddleCenter};
+            surface=new Texture2D(1,1);surface.SetPixel(0,0,new Color(.025f,.075f,.08f,.94f));surface.Apply();
+        }
+        void LateUpdate(){if(navigation.ModalOpen&&!lastModal){SelectedMood=SelectedFatigue=0;}lastModal=navigation.ModalOpen;}
+        public void SetRatings(int mood,int tired){SelectedMood=Mathf.Clamp(mood,1,5);SelectedFatigue=Mathf.Clamp(tired,1,5);}
+        void OnGUI()
+        {
+            Prepare();float scale=Mathf.Min(Screen.width/960f,Screen.height/600f);var old=GUI.matrix;GUI.matrix=Matrix4x4.TRS(Vector3.zero,Quaternion.identity,Vector3.one*scale);float width=Screen.width/scale,height=Screen.height/scale;
+            if(navigation.ModalOpen)
+            {
+                Rect panel=new Rect((width-760)/2,(height-440)/2,760,440);GUI.DrawTexture(panel,surface);GUILayout.BeginArea(new Rect(panel.x+24,panel.y+18,712,408));
+                GUILayout.Label(navigation.Started?"Trail check-in":"Before your hike",title);GUILayout.Label("Destination · "+navigation.DestinationName,question);GUILayout.Space(18);
+                GUILayout.Label("How are you feeling right now?",question);GUILayout.BeginHorizontal();for(int i=1;i<=5;i++)if(GUILayout.Button(i+"\n"+moods[i-1],SelectedMood==i?selected:button,GUILayout.Height(52)))SelectedMood=i;GUILayout.EndHorizontal();GUILayout.Space(16);
+                GUILayout.Label("How physically tired do you feel?",question);GUILayout.BeginHorizontal();for(int i=1;i<=5;i++)if(GUILayout.Button(i+"\n"+fatigue[i-1],SelectedFatigue==i?selected:button,GUILayout.Height(52)))SelectedFatigue=i;GUILayout.EndHorizontal();GUILayout.Space(18);
+                GUILayout.Label("Self-reports are stored separately. Local research logging: "+(navigation.log.loggingEnabled?"on":"off")+".",small);GUILayout.BeginHorizontal();GUI.enabled=SelectedMood>0&&SelectedFatigue>0;if(GUILayout.Button(navigation.Started?"Submit check-in":"Begin hike",button,GUILayout.Height(36)))navigation.SubmitRatings(SelectedMood,SelectedFatigue);GUI.enabled=true;if(navigation.Started&&GUILayout.Button("Postpone",button,GUILayout.Height(36)))navigation.PostponeCheckIn();GUILayout.EndHorizontal();
+                if(Time.unscaledTime<navigation.NoticeUntil)GUILayout.Label(navigation.Notice,small);GUILayout.EndArea();
+            }
+            else
+            {
+                string text=Time.unscaledTime<density.FeedbackUntil?density.Feedback:Time.unscaledTime<navigation.NoticeUntil?navigation.Notice:null;
+                if(!string.IsNullOrEmpty(text)){Rect r=new Rect((width-640)/2,height-72,640,40);GUI.DrawTexture(r,surface);GUI.Label(r,text,notice);}
+            }
+            GUI.matrix=old;
+        }
+        void OnDestroy(){if(surface)Destroy(surface);}
+    }
+}

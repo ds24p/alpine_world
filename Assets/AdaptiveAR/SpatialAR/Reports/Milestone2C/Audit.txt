@@ -1,0 +1,5 @@
+Existing landmarks: 24; peaks 8; natural features 16
+Elevations are actual terrain heights relative to simulation origin, displayed as sim. height; no sea-level claim.
+Weather: explicit simulated study asset, clear 12C, wind 8km/h, visibility 12km; values remain fixed within session.
+Trail widths copied from completed WalkingSegment metadata. Incomplete segments remain excluded. Capsule radius subtracted.
+Source walking width min/max: 2,5 / 3,5

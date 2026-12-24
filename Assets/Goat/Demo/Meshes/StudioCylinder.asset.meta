@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f26d4025c0224c659e65b30f0d205e4a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4300000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Demo/Meshes/StudioCylinder.asset
+  uploadId: 1056538

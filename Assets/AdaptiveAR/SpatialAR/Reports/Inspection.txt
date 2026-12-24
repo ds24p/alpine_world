@@ -1,0 +1,8 @@
+Active scene: Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+Walking speed (preserve): 8
+Graph: 109 nodes, 138 edges
+First real junction along existing starting trail: junction-01 / J01
+Incoming: trail-14620-39751-20725D39
+Outgoing: trail-39751-59200-7833FAD9, trail-39751-73634-60866A26
+Arc distance: 21,99269 m; spawn (1946.19, 108.41, 580.76) yaw 18,43843
+Existing metadata used: NavigationBoard.firstEdge, junctionId, destinationId, distance, ascent, minutes, difficulty; TrailEdge.points/from/to/difficulty. No route search added.

@@ -1,0 +1,4 @@
+Completed-trail samples by tile: 0=358, 1=956, 2=2, 3=424, 4=1645, 5=2478, 6=2645, 7=2556, 8=17, 9=1898, 10=1426, 11=1444, 12=0, 13=551, 14=1249, 15=876
+Completed segments=127; capsule samples=18525; scenery-blocked samples=0
+Footprint clearance failures=0; junction protection failures=0; sign protection failures=0
+Membership detector uses completed polyline metadata; source and mode semantics unchanged. Capsule samples test the new scenery colliders, not slope feasibility or water safety.

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: caf0e6c408634145a1f7e282cb30c0fb
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Animals/Goat/Animations/Run_2.anim
+  uploadId: 1056538

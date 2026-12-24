@@ -1,0 +1,8 @@
+Active scene: Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+Portable runtime assembly loaded: AdaptiveAR.Exploration
+Motor enabled: True
+Capsule enabled: True
+Active gameplay cameras: 1
+MainCamera under CameraRoot: True
+Eye height: 1,7
+Input asset: Assets/InputSystem_Actions.inputactions

@@ -1,0 +1,63 @@
+PASS Setup and provenance introduction
+PASS Participant mode clean by default
+PASS Questionnaire retained
+PASS Speed and corridor hook retained
+PASS Remaining route metrics available
+PASS Remaining route distance distinct from straight-line
+PASS Partial forward ascent measured from remaining profile
+PASS Reverse ascent measured directionally
+PASS Constrained WASD retained
+PASS Free mouse look retained
+PASS Grounding retained
+PASS Shared density 1
+PASS No implementation qualifiers at level 1
+PASS Shared density 2
+PASS No implementation qualifiers at level 2
+PASS Shared density 3
+PASS No implementation qualifiers at level 3
+PASS Shared density 4
+PASS No implementation qualifiers at level 4
+PASS Shared density 5
+PASS No implementation qualifiers at level 5
+PASS Level 3 peak distance
+PASS Level 5 peak enrichment
+PASS Weather remains configured study data
+PASS Unconfigured weather extras omitted
+PASS Peak real annotation visible
+Peak diagnostic: cursor=Locked canInspect=True active=True rect=(x:690.00, y:447.49, width:220.00, height:104.64) target=summit-e expected=summit-e context=CALM_WALKING
+PASS Peak gaze target and hint
+PASS Peak E opens correct on-demand card
+PASS On demand does not change density
+PASS Environmental card remains world-stable
+PASS Escape closes environmental card before cursor
+PASS Nature real annotation visible
+Nature diagnostic: cursor=Locked canInspect=True active=True rect=(x:690.00, y:447.49, width:220.00, height:104.64) target=lake-a expected=lake-a context=CALM_WALKING
+PASS Nature gaze target and hint
+PASS Nature E opens correct on-demand card
+PASS On demand does not change density
+PASS Environmental card remains world-stable
+PASS Escape closes environmental card before cursor
+PASS Discoverable weather detail action
+PASS High-resolution wheel accumulates
+PASS One deliberate gesture increments one level
+PASS Burst does not skip multiple levels
+PASS Five-dot level confirmation
+PASS Manual confirmation expires
+PASS Automatic condition still rejects manual correction
+PASS Tester does not silently change mode
+PASS Navigation priority suppresses environmental targeting
+PASS Route E selection still has priority
+PASS Second Escape releases cursor
+PASS Verified route alternative retained
+PASS Viewing alternative never switches route
+PASS Check-in still testable
+PASS Tester reset works
+PASS Tester correction scenario
+PASS Override persists
+PASS Automatic adaptation retained
+PASS Automatic changes do not flash gesture confirmation
+PASS On-demand openings logged with target IDs and provenance
+PASS Gestures logged separately
+PASS Exposure provenance retained
+PASS Developer actions identified
+Failures: 0

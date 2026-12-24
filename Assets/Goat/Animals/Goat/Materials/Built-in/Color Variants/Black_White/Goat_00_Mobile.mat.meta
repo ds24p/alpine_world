@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a6ecbe0f4697455ba66387e3da817987
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Animals/Goat/Materials/Built-in/Color Variants/Black_White/Goat_00_Mobile.mat
+  uploadId: 1056538

@@ -1,0 +1,18 @@
+PHASE B NATIVE TERRAIN VALIDATION — 2026-11-29T23:04:08.3958157Z
+Unreachable major destinations: lake-d
+Nodes: 8; actual junctions: 2; edges: 6; cycle rank (if connected): -1
+Length km: 1,75
+Max full-width longitudinal grade: 9,318 deg; crossfall: 2,354 deg; design/native mismatch: 0,0214 m
+Cross-tile path crossings: 4; max shared-height mismatch: 0 m
+Sign calculation errors: 0; destinations without physical boards: lake-d
+Route search reviews: 2
+REVIEW junction-13__lake-d [Easy]: No water-safe terrain route at assigned 8° (search margin 2,8°)
+REVIEW lake-d__junction-14 [Easy]: No water-safe terrain route at assigned 8° (search margin 2,8°)
+Terrain/profile failed segments: 6
+REVIEW trail-44768-47858: 7,38 longitudinal, 1,12 crossfall
+REVIEW trail-47858-62718: 9,32 longitudinal, 2,35 crossfall
+REVIEW trail-47858-59200: 7,17 longitudinal, 2,35 crossfall
+REVIEW trail-62718-75520: 7,06 longitudinal, 1,11 crossfall
+REVIEW trail-75520-77045: 8,90 longitudinal, 1,10 crossfall
+REVIEW trail-75520-79124: 6,70 longitudinal, 1,44 crossfall
+Result: INCOMPLETE — 8 acceptance failures

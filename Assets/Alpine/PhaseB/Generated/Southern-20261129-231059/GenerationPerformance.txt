@@ -1,0 +1,8 @@
+Elapsed seconds: 14,95
+Observed 50ms sampled process working-set peak bytes: 0
+Observed process private-byte peak: 0
+Process lifetime peak working set (includes previous work): 0
+Heightmap resolution: 1025
+Alphamap resolution: 1024
+Tiles: 4
+Unity allocated bytes at completion: 714735081

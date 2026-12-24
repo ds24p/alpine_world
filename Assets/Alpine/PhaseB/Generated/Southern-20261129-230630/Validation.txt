@@ -1,0 +1,23 @@
+PHASE B NATIVE TERRAIN VALIDATION — 2026-11-29T23:06:53.4237616Z
+Settings {"sourceScene":"Assets/Alpine/Expansion/Generated/World4km 4/ExpandedAlpineWorld.unity","seed":1420,"heightResolution":1025,"alphamapResolution":1024,"planningResolution":513,"easyDegrees":8.0,"moderateDegrees":12.0,"difficultDegrees":18.0,"gradeMargin":2.799999952316284,"minimumSwitchbackLeg":22.0,"detourFactor":2.75,"detourAllowance":250.0,"easyWalkingWidth":3.5,"moderateWalkingWidth":3.0,"difficultWalkingWidth":2.5,"easyVisualWidth":{"x":1.600000023841858,"y":2.200000047683716},"moderateVisualWidth":{"x":1.149999976158142,"y":1.75},"difficultVisualWidth":{"x":0.8500000238418579,"y":1.25},"easyCutFill":1.2999999523162842,"moderateCutFill":1.7999999523162842,"difficultCutFill":2.200000047683716,"landingCutFill":3.0,"shoulder":2.5,"markerSpacing":65.0,"walkingSpeed":2.200000047683716,"dirtLayer":{"instanceID":0},"gravelLayer":{"instanceID":0}}
+Unreachable major destinations: 
+trail-44186-50426 acceptance limit=8 mismatch=0,02137756 accepted=False
+trail-44186-77045 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-44186-48824 acceptance limit=8 mismatch=0,02110291 accepted=False
+trail-44768-47858 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-47858-50426 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-47858-59200 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-50426-62718 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-62718-75520 acceptance limit=8 mismatch=0,02137756 accepted=True
+trail-75520-77045 acceptance limit=8 mismatch=0,0213623 accepted=True
+trail-75520-79124 acceptance limit=8 mismatch=0,0213623 accepted=True
+Nodes: 10; actual junctions: 4; edges: 10; cycle rank (if connected): 1
+Length km: 3,47
+Max full-width longitudinal grade: 13,214 deg; crossfall: 7,468 deg; design/native mismatch: 0,0214 m
+Cross-tile path crossings: 6; max shared-height mismatch: 0 m
+Sign calculation errors: 0; destinations without physical boards: 
+Route search reviews: 0
+Terrain/profile failed segments: 2
+REVIEW trail-44186-50426: 13,21 longitudinal, 7,19 crossfall
+REVIEW trail-44186-48824: 12,22 longitudinal, 7,47 crossfall
+Result: INCOMPLETE — 2 acceptance failures

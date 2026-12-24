@@ -1,0 +1,13 @@
+{
+  "events": 92,
+  "densityChanges": 33,
+  "countMismatches": 0,
+  "sources": [
+    "manual",
+    "automatic"
+  ],
+  "missingMetadataRecorded": true,
+  "fieldAvailabilityRecorded": true,
+  "contextSuppressionRecorded": true,
+  "sessionEndRecorded": true
+}

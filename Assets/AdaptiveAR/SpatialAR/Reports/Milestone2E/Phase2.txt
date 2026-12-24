@@ -1,0 +1,15 @@
+PASS Filter disabled; retained for comparisons
+PASS Walking speed
+PASS On-trail warning absent
+PASS Free filter accepts off-corridor displacement
+PASS Free movement beyond corridor
+PASS Warning appears after departure
+PASS Destination and route retained
+PASS Off-trail route metrics withheld
+PASS Return bearing references connected network
+PASS Terrain collider supports walker
+PASS Solid scenery collision retained
+PASS Returning dismisses warning
+PASS Normal route guidance resumes
+PASS Departure and return logged
+Assertions: 14; failures: 0

@@ -1,0 +1,79 @@
+id,name,kind,region,east_m,north_m,height_m,water_level_m,prominence_m,approach_offset_m,reachable
+entrance,Southern valley entrance,Entrance,South,2000.00,220.00,84.24,0.00,0.00,1.25,True
+lake-a,Lake A — heritage valley,Lake,Heritage,1660.00,1680.00,86.01,104.01,0.00,77.92,True
+lake-b,Lake B — heritage east,Lake,Heritage,2420.00,2020.00,118.87,136.85,0.00,81.78,True
+lake-c,Lake C — heritage cirque,Lake,Heritage,1940.00,2540.00,137.33,161.34,0.00,85.04,True
+lake-d,Lake D — woodland ribbon,Lake,South,650.00,820.00,134.93,147.94,0.00,79.41,True
+lake-e,Lake E — eastern lake district,Lake,East,3410.00,1800.00,174.50,196.49,0.00,93.25,True
+lake-f,Lake F — high tarn,Lake,North,3050.00,3400.00,359.98,374.96,0.00,50.02,True
+hut-a,Hut A site,Hut,Heritage,2360.00,1500.00,91.39,0.00,0.00,0.63,True
+hut-b,Hut B site,Hut,Heritage,1600.00,2040.00,201.84,0.00,0.00,1.82,True
+hut-c,Hut C site,Hut,Heritage,2520.00,2340.00,153.86,0.00,0.00,5.09,True
+hut-d,Woodland hut site,Hut,South,1020.00,960.00,176.12,0.00,0.00,3.56,True
+hut-e,East valley hut site,Hut,East,3350.00,2180.00,229.49,0.00,0.00,1.59,True
+hut-f,Northern refuge site,Hut,North,2680.00,3220.00,281.06,0.00,0.00,1.29,True
+summit-a,Summit A,Summit,Heritage,1285.16,1703.13,484.95,0.00,129.38,0.00,False
+summit-b,Summit B,Summit,Heritage,2695.31,2615.23,555.62,0.00,239.06,0.00,False
+summit-c,Summit C,Summit,Heritage,1453.13,2718.75,626.77,0.00,335.11,0.00,False
+summit-d,Western Schist Peak,Summit,West,552.73,2171.88,832.67,0.00,243.67,0.00,False
+summit-e,Northwest Horn,Summit,West,636.72,3365.23,970.29,0.00,906.33,0.00,False
+summit-f,Northern Crown,Summit,North,1779.30,3646.48,963.24,0.00,265.72,0.00,False
+summit-g,Eastern Limestone Peak,Summit,East,3556.64,2804.69,884.50,0.00,247.05,0.00,False
+summit-h,Far Northeast Peak,Summit,North,3671.88,3607.42,895.01,0.00,539.39,0.00,False
+junction-01,J01,Junction,South,1953.13,601.56,110.07,0.00,0.00,3.49,True
+junction-02,J02,Junction,South,1601.56,898.44,143.78,0.00,0.00,2.21,True
+junction-03,J03,Junction,South,2148.44,1117.19,80.67,0.00,0.00,3.22,True
+junction-04,J04,Junction,Heritage,2453.13,1296.88,90.41,0.00,0.00,4.42,True
+junction-05,J05,Junction,Heritage,1851.56,1460.94,88.87,0.00,0.00,1.82,True
+junction-06,J06,Junction,Heritage,1992.19,1679.69,111.01,0.00,0.00,2.21,True
+junction-07,J07,Junction,Heritage,2070.31,1960.94,127.41,0.00,0.00,0.99,True
+junction-08,J08,Junction,Heritage,1953.13,2218.75,136.77,0.00,0.00,3.37,True
+junction-09,J09,Junction,Heritage,2203.13,2406.25,167.06,0.00,0.00,4.88,True
+junction-10,J10,Junction,Heritage,1601.56,2351.56,165.74,0.00,0.00,2.21,True
+junction-11,J11,Junction,Heritage,1156.25,2148.44,266.28,0.00,0.00,4.06,True
+junction-12,J12,Junction,West,898.44,1796.88,223.38,0.00,0.00,3.49,True
+junction-13,J13,Junction,South,742.19,1171.88,161.04,0.00,0.00,2.88,True
+junction-14,J14,Junction,South,1070.31,679.69,138.22,0.00,0.00,0.44,True
+junction-15,J15,Junction,Heritage,2750.00,1453.13,245.08,0.00,0.00,3.13,True
+junction-16,J16,Junction,East,3039.06,1796.88,212.01,0.00,0.00,3.26,True
+junction-17,J17,Junction,East,3187.50,2203.13,232.44,0.00,0.00,4.00,True
+junction-18,J18,Junction,Heritage,3000.00,2500.00,314.26,0.00,0.00,0.00,True
+junction-19,J19,Junction,East,3101.56,2921.88,292.51,0.00,0.00,2.44,True
+junction-20,J20,Junction,North,2656.25,3046.88,272.73,0.00,0.00,4.88,True
+junction-21,J21,Junction,North,2273.44,3203.13,404.67,0.00,0.00,4.65,True
+junction-22,J22,Junction,North,1578.13,3203.13,264.27,0.00,0.00,3.64,True
+junction-23,J23,Junction,Heritage,1117.19,2921.88,240.68,0.00,0.00,3.38,True
+junction-24,J24,Junction,North,1359.38,3460.94,478.46,0.00,0.00,89.55,True
+view-01,Viewpoint 1,Viewpoint,Heritage,1210.94,1492.19,320.11,0.00,0.00,13.44,True
+view-02,Viewpoint 2,Viewpoint,Heritage,1546.88,2218.75,170.78,0.00,0.00,56.34,True
+view-03,Viewpoint 3,Viewpoint,Heritage,2281.25,2500.00,184.03,0.00,0.00,10.08,True
+view-04,Viewpoint 4,Viewpoint,West,843.75,2070.31,254.57,0.00,0.00,3.76,True
+view-05,Viewpoint 5,Viewpoint,West,960.94,3140.63,312.98,0.00,0.00,14.41,True
+view-06,Viewpoint 6,Viewpoint,North,2187.50,3429.69,360.15,0.00,0.00,96.34,True
+view-07,Viewpoint 7,Viewpoint,North,2789.06,3382.81,299.90,0.00,0.00,2.96,True
+view-08,Viewpoint 8,Viewpoint,East,3312.50,2539.06,296.36,0.00,0.00,70.98,True
+view-09,Viewpoint 9,Viewpoint,East,3750.00,3220.00,668.97,0.00,0.00,0.00,False
+view-10,Viewpoint 10,Viewpoint,South,953.13,1203.13,173.39,0.00,0.00,4.42,True
+wildlife-01,Encounter area 1,Wildlife,South,453.13,601.56,190.09,0.00,0.00,3.49,True
+wildlife-02,Encounter area 2,Wildlife,South,1148.44,750.00,149.42,0.00,0.00,1.56,True
+wildlife-03,Encounter area 3,Wildlife,South,1750.00,648.44,118.74,0.00,0.00,1.56,True
+wildlife-04,Encounter area 4,Wildlife,South,2250.00,867.19,124.46,0.00,0.00,2.81,True
+wildlife-05,Encounter area 5,Wildlife,South,2851.56,1148.44,80.11,0.00,0.00,2.21,True
+wildlife-06,Encounter area 6,Wildlife,East,3523.44,1250.00,173.94,0.00,0.00,3.44,True
+wildlife-07,Encounter area 7,Wildlife,East,3242.19,1953.13,219.75,0.00,0.00,3.81,True
+wildlife-08,Encounter area 8,Wildlife,East,3671.88,2265.63,392.45,0.00,0.00,23.13,True
+wildlife-09,Encounter area 9,Wildlife,Heritage,3000.00,2796.88,265.08,0.00,0.00,3.13,True
+wildlife-10,Encounter area 10,Wildlife,East,3203.13,3218.75,291.10,0.00,0.00,3.37,True
+wildlife-11,Encounter area 11,Wildlife,North,2500.00,3500.00,355.11,0.00,0.00,0.00,True
+wildlife-12,Encounter area 12,Wildlife,North,1398.44,3429.69,435.86,0.00,0.00,1.59,True
+wildlife-13,Encounter area 13,Wildlife,West,898.44,2898.44,276.32,0.00,0.00,2.21,True
+wildlife-14,Encounter area 14,Wildlife,West,742.19,2429.69,315.67,0.00,0.00,2.21,True
+wildlife-15,Encounter area 15,Wildlife,Heritage,1546.88,2421.88,203.81,0.00,0.00,3.64,True
+wildlife-16,Encounter area 16,Wildlife,Heritage,2203.13,2148.44,143.52,0.00,0.00,3.49,True
+pass-west,Western saddle,Pass,West,1000.00,2523.44,254.36,0.00,0.00,3.44,True
+pass-north,Northern saddle,Pass,North,2250.00,3101.56,325.88,0.00,0.00,1.56,True
+pass-east,Eastern saddle,Pass,East,3031.25,2523.44,318.83,0.00,0.00,3.66,True
+pass-northwest,Northwest saddle,Pass,West,1250.00,3203.13,276.96,0.00,0.00,3.13,True
+cascade-1,Cascade candidate 1,Waterfall,West,831.25,3018.75,301.92,0.00,0.00,0.00,False
+cascade-2,Cascade candidate 2,Waterfall,North,1231.25,3418.75,486.88,0.00,0.00,0.00,False
+cascade-3,Cascade candidate 3,Waterfall,North,2571.25,3618.75,479.95,0.00,0.00,0.00,False

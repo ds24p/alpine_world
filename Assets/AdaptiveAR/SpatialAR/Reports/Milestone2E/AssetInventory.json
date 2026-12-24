@@ -1,0 +1,470 @@
+[
+  {
+    "pack": "_Recovery",
+    "extensions": [
+      {
+        "Name": ".unity",
+        "Count": 2
+      }
+    ],
+    "prefabs": []
+  },
+  {
+    "pack": "AdaptiveAR",
+    "extensions": [
+      {
+        "Name": ".asmdef",
+        "Count": 2
+      },
+      {
+        "Name": ".asset",
+        "Count": 1
+      },
+      {
+        "Name": ".cjs",
+        "Count": 4
+      },
+      {
+        "Name": ".cs",
+        "Count": 52
+      },
+      {
+        "Name": ".csv",
+        "Count": 1
+      },
+      {
+        "Name": ".disabled",
+        "Count": 1
+      },
+      {
+        "Name": ".jpg",
+        "Count": 1
+      },
+      {
+        "Name": ".json",
+        "Count": 17
+      },
+      {
+        "Name": ".jsonl",
+        "Count": 5
+      },
+      {
+        "Name": ".mat",
+        "Count": 1
+      },
+      {
+        "Name": ".md",
+        "Count": 2
+      },
+      {
+        "Name": ".png",
+        "Count": 72
+      },
+      {
+        "Name": ".progress",
+        "Count": 1
+      },
+      {
+        "Name": ".txt",
+        "Count": 157
+      },
+      {
+        "Name": ".unity",
+        "Count": 6
+      }
+    ],
+    "prefabs": []
+  },
+  {
+    "pack": "Alpine",
+    "extensions": [
+      {
+        "Name": ".asset",
+        "Count": 277
+      },
+      {
+        "Name": ".cs",
+        "Count": 38
+      },
+      {
+        "Name": ".csv",
+        "Count": 19
+      },
+      {
+        "Name": ".json",
+        "Count": 40
+      },
+      {
+        "Name": ".mat",
+        "Count": 101
+      },
+      {
+        "Name": ".md",
+        "Count": 4
+      },
+      {
+        "Name": ".png",
+        "Count": 126
+      },
+      {
+        "Name": ".progress",
+        "Count": 1
+      },
+      {
+        "Name": ".shader",
+        "Count": 1
+      },
+      {
+        "Name": ".terrainlayer",
+        "Count": 430
+      },
+      {
+        "Name": ".txt",
+        "Count": 55
+      },
+      {
+        "Name": ".unity",
+        "Count": 23
+      }
+    ],
+    "prefabs": []
+  },
+  {
+    "pack": "Cozy Mountain Cabin",
+    "extensions": [
+      {
+        "Name": ".asset",
+        "Count": 1
+      },
+      {
+        "Name": ".exr",
+        "Count": 3
+      },
+      {
+        "Name": ".fbx",
+        "Count": 1
+      },
+      {
+        "Name": ".mat",
+        "Count": 8
+      },
+      {
+        "Name": ".png",
+        "Count": 16
+      },
+      {
+        "Name": ".prefab",
+        "Count": 14
+      },
+      {
+        "Name": ".unity",
+        "Count": 1
+      }
+    ],
+    "prefabs": [
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\AirVent.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\CabinWalls.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\Column.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\Curtain.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\Deck.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\Door.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\DoorFrame.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\FrontColumn.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\FrontRoof.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\Lamp.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\Roof.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\RoofOrnament.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\SmallWindow.prefab",
+      "Assets\\Cozy Mountain Cabin\\Prefabs\\Window.prefab"
+    ]
+  },
+  {
+    "pack": "Goat",
+    "extensions": [
+      {
+        "Name": ".anim",
+        "Count": 20
+      },
+      {
+        "Name": ".asset",
+        "Count": 13
+      },
+      {
+        "Name": ".controller",
+        "Count": 1
+      },
+      {
+        "Name": ".cs",
+        "Count": 4
+      },
+      {
+        "Name": ".fbx",
+        "Count": 1
+      },
+      {
+        "Name": ".hlsl",
+        "Count": 8
+      },
+      {
+        "Name": ".mat",
+        "Count": 16
+      },
+      {
+        "Name": ".png",
+        "Count": 11
+      },
+      {
+        "Name": ".prefab",
+        "Count": 6
+      },
+      {
+        "Name": ".shader",
+        "Count": 5
+      },
+      {
+        "Name": ".txt",
+        "Count": 1
+      },
+      {
+        "Name": ".unity",
+        "Count": 3
+      }
+    ],
+    "prefabs": [
+      "Assets\\Goat\\Prefabs\\Built-in\\HD\\Goat_Black_White.prefab",
+      "Assets\\Goat\\Prefabs\\Built-in\\Mobile\\Goat_Black_White.prefab",
+      "Assets\\Goat\\Prefabs\\HDRP\\HD\\Goat_Black_White.prefab",
+      "Assets\\Goat\\Prefabs\\HDRP\\Mobile\\Goat_Black_White.prefab",
+      "Assets\\Goat\\Prefabs\\URP\\HD\\Goat_Black_White.prefab",
+      "Assets\\Goat\\Prefabs\\URP\\Mobile\\Goat_Black_White.prefab"
+    ]
+  },
+  {
+    "pack": "Scenes",
+    "extensions": [
+      {
+        "Name": ".unity",
+        "Count": 2
+      }
+    ],
+    "prefabs": []
+  },
+  {
+    "pack": "Settings",
+    "extensions": [
+      {
+        "Name": ".asset",
+        "Count": 7
+      }
+    ],
+    "prefabs": []
+  },
+  {
+    "pack": "TerrainDemoScene_URP",
+    "extensions": [
+      {
+        "Name": ".asset",
+        "Count": 98
+      },
+      {
+        "Name": ".brush",
+        "Count": 45
+      },
+      {
+        "Name": ".cginc",
+        "Count": 4
+      },
+      {
+        "Name": ".cs",
+        "Count": 2
+      },
+      {
+        "Name": ".exr",
+        "Count": 15
+      },
+      {
+        "Name": ".fbx",
+        "Count": 21
+      },
+      {
+        "Name": ".hdr",
+        "Count": 1
+      },
+      {
+        "Name": ".hlsl",
+        "Count": 2
+      },
+      {
+        "Name": ".lighting",
+        "Count": 1
+      },
+      {
+        "Name": ".mat",
+        "Count": 34
+      },
+      {
+        "Name": ".otf",
+        "Count": 2
+      },
+      {
+        "Name": ".playable",
+        "Count": 1
+      },
+      {
+        "Name": ".png",
+        "Count": 67
+      },
+      {
+        "Name": ".prefab",
+        "Count": 63
+      },
+      {
+        "Name": ".preset",
+        "Count": 1
+      },
+      {
+        "Name": ".psd",
+        "Count": 1
+      },
+      {
+        "Name": ".shader",
+        "Count": 13
+      },
+      {
+        "Name": ".shadergraph",
+        "Count": 6
+      },
+      {
+        "Name": ".shadersubgraph",
+        "Count": 9
+      },
+      {
+        "Name": ".st",
+        "Count": 6
+      },
+      {
+        "Name": ".terrainlayer",
+        "Count": 10
+      },
+      {
+        "Name": ".tga",
+        "Count": 6
+      },
+      {
+        "Name": ".tif",
+        "Count": 169
+      },
+      {
+        "Name": ".tiff",
+        "Count": 10
+      },
+      {
+        "Name": ".ttf",
+        "Count": 1
+      },
+      {
+        "Name": ".txt",
+        "Count": 17
+      },
+      {
+        "Name": ".unity",
+        "Count": 1
+      },
+      {
+        "Name": ".uss",
+        "Count": 1
+      },
+      {
+        "Name": ".uxml",
+        "Count": 1
+      },
+      {
+        "Name": ".vfx",
+        "Count": 1
+      }
+    ],
+    "prefabs": [
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Bookmarks\\Bookmarks.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Bush_A.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Bush_B.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Bush_Red.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Bush_Twig.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\BushDry_A.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\BushDry_B.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Fern_A.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Fern_B.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Fern_C.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Grass_A.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Grass_B.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Grass_C.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Grass_D.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\GrassDry_A.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\GrassDry_B.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\GrassDry_C.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\GrassDry_D.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Heather_A.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Heather_B.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Details\\Shrub.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Foliage\\Red_Bush\\Red_Bush.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Lighting\\ExtentsLightProbes.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Lighting\\GlobalReflectionProbes.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Lighting\\GulleyReflectionProbes.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Lighting\\LakeReflectionProbes.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Lighting\\MainLightProbes.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Lighting\\MorningSun.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Lighting\\ValleyReflectionProbes.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_A_01.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_A_02.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_B_01.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_B_02.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_C_01.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_C_02.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_D.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_Overgrown_A.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_Overgrown_B.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_Overgrown_C.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Rocks\\Rock_Overgrown_D.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Shots\\ForestShot.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Shots\\GladeShot.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Shots\\GulleyShot.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Shots\\LakeShot.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Shots\\OxbowShot.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Shots\\SatelliteShot.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Shots\\TreePanningShot.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Shots\\ValleyShot.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Skybox\\SkyboxMountains.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Terrain\\TerrainHigh.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Terrain\\TerrainProxy.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Trees\\Conifer\\Conifer.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Trees\\Cypress\\Cypress_Forest_Desktop.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Trees\\Pines\\Pine_A\\Pine_A.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Trees\\Pines\\Pine_B\\Pine_B.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Trees\\Pines\\Pine_C\\Pine_C.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Trees\\Pines\\Pine_D\\Pine_D.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\UI\\Bar.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\UI\\Description.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\UI\\Fader.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\UI\\Titles.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Volumes\\GlobalVolume.prefab",
+      "Assets\\TerrainDemoScene_URP\\Prefabs\\Water\\WaterPlane.prefab"
+    ]
+  },
+  {
+    "pack": "TutorialInfo",
+    "extensions": [
+      {
+        "Name": ".cs",
+        "Count": 2
+      },
+      {
+        "Name": ".png",
+        "Count": 1
+      },
+      {
+        "Name": ".wlt",
+        "Count": 1
+      }
+    ],
+    "prefabs": []
+  }
+]

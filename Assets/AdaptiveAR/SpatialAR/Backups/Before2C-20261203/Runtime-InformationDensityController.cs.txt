@@ -1,0 +1,62 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+namespace AdaptiveAR.Spatial
+{
+    public enum HikingExperimentMode{Manual,Automatic,UserCorrectableAutomatic}
+    [Serializable]public struct DensityContext{public bool nearJunction,comparison;public int mood,fatigue;public float junctionDistance;public string destination;}
+    public static class HikingDensityPolicy
+    {
+        // Explicit research hypotheses; self-reported mood/fatigue are not cognitive-load measurements.
+        public static int Decide(DensityContext c,int highFatigue,out string reason)
+        {int level=c.comparison?4:c.nearJunction?3:2;reason=c.comparison?"Route comparison available":c.nearJunction?"More route details shown near junction":"Calm trail: low density";if(c.fatigue>=highFatigue){level=Mathf.Min(level,c.nearJunction?3:2);reason+="; high reported fatigue limits nonessential detail";}if(c.mood<=2)reason+="; negative reported mood suppresses optional notifications";return level;}
+    }
+    public sealed class InformationDensityController:MonoBehaviour
+    {
+        public DestinationNavigation navigation;public HikingResearchLog log;
+        public HikingExperimentMode mode=HikingExperimentMode.UserCorrectableAutomatic;
+        [Range(1,5)]public int initialLevel=2;
+        public float manualOverrideSeconds=45,automaticCooldownSeconds=8,contextHoldSeconds=1.5f,approachEnterMeters=35,approachExitMeters=45,scrollCooldownSeconds=.15f;
+        [Range(1,5)]public int highFatigueThreshold=4;
+        public int Level{get;private set;}=2;public float OverrideUntil{get;private set;}public bool OverrideActive=>Time.unscaledTime<OverrideUntil;
+        public string Feedback{get;private set;}public float FeedbackUntil{get;private set;}
+        public event Action Changed;
+        float nextScroll,nextDecision,candidateSince,nextPolicyPoll;int candidate=-1;string lastPolicy;bool approaching,lastAutomatic;
+        void Awake(){Level=Mathf.Clamp(initialLevel,1,5);}
+        void Update()
+        {
+            if(!navigation||!navigation.Started||navigation.ModalOpen)return;
+            if(Mouse.current!=null&&Cursor.lockState==CursorLockMode.Locked&&Time.unscaledTime>=nextScroll){float scroll=Mouse.current.scroll.ReadValue().y;if(Mathf.Abs(scroll)>.1f){ManualStep(scroll>0?1:-1);nextScroll=Time.unscaledTime+scrollCooldownSeconds;}}
+            if(Time.unscaledTime>=nextPolicyPoll){nextPolicyPoll=Time.unscaledTime+.2f;TickPolicy();}
+        }
+        public void ManualStep(int direction)
+        {
+            if(mode==HikingExperimentMode.Automatic){Feedback="Automatic condition · manual correction disabled";FeedbackUntil=Time.unscaledTime+2;log.Record("MANUAL_DENSITY_UNAVAILABLE");return;}
+            int previous=Level;Level=Mathf.Clamp(Level+Math.Sign(direction),1,5);if(Level==previous)return;
+            bool correction=mode==HikingExperimentMode.UserCorrectableAutomatic&&(lastAutomatic||OverrideActive);OverrideUntil=Time.unscaledTime+manualOverrideSeconds;lastAutomatic=false;Feedback="You set detail level "+Level;FeedbackUntil=Time.unscaledTime+3;log.Record("MANUAL_DENSITY_CORRECTION","Temporary override "+manualOverrideSeconds+" seconds",null,previous,correction);Changed?.Invoke();
+        }
+        public void TickPolicy()
+        {
+            float distance=navigation.DistanceToNextJunction;approaching=approaching?distance<=approachExitMeters:distance<=approachEnterMeters;
+            var c=new DensityContext{nearJunction=approaching||navigation.context.Current!=null,comparison=navigation.ComparisonOpen,mood=navigation.Mood,fatigue=navigation.Fatigue,junctionDistance=distance,destination=navigation.destinationId};
+            int proposed=HikingDensityPolicy.Decide(c,highFatigueThreshold,out string reason);
+            if(candidate!=proposed){candidate=proposed;candidateSince=Time.unscaledTime;}
+            if(Time.unscaledTime-candidateSince<contextHoldSeconds||Time.unscaledTime<nextDecision)return;
+            // Log each stable policy decision/override disposition once, not every frame.
+            string decisionKey=proposed+"|"+OverrideActive+"|"+mode+"|"+c.mood+"|"+c.fatigue+"|"+c.nearJunction+"|"+c.comparison;
+            if(lastPolicy!=decisionKey){log.Record("AUTOMATIC_DENSITY_DECISION",reason+"; proposed="+proposed+"; distance="+distance.ToString("F1",System.Globalization.CultureInfo.InvariantCulture)+"; "+(mode==HikingExperimentMode.Manual?"manual condition, not applied":OverrideActive?"manual override respected":"eligible"));lastPolicy=decisionKey;}
+            if(mode==HikingExperimentMode.Manual||OverrideActive||Level==proposed)return;
+            int previous=Level;Level=proposed;lastAutomatic=true;nextDecision=Time.unscaledTime+automaticCooldownSeconds;log.Record("AUTOMATIC_DENSITY_CHANGE",reason,null,previous);if(navigation.Mood>2){Feedback=reason;FeedbackUntil=Time.unscaledTime+3;}Changed?.Invoke();
+        }
+    }
+    public static class DensityContentRules
+    {
+        public static string Primary(int level,bool recommended,string destination,string branchName)=>level==1?(recommended?"Follow this trail":"Trail option"):recommended?destination:branchName;
+        public static string Secondary(int level,RouteAnnotationData d)
+        {
+            if(level<3)return "";string text=(d.distanceMeters/1000).ToString("F2")+" km · "+d.walkingMinutes+" min";
+            if(level>=4)text+="\n"+d.difficulty+" · +"+d.ascentMeters.ToString("F0")+" m";
+            if(level>=5&&!string.IsNullOrEmpty(d.contextDescription))text+="\n"+d.contextDescription;return text;
+        }
+    }
+}

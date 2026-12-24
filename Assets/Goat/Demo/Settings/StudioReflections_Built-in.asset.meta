@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1a2aa550bb284560b2501c7c00b702eb
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8900000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Demo/Settings/StudioReflections_Built-in.asset
+  uploadId: 1056538

@@ -1,0 +1,2 @@
+FAIL | Nodes: 4; edges: 4; signs: 4; max grade: 6,68 deg; max terrain mismatch: 0,014 m
+Junction has fewer than three branches: j2

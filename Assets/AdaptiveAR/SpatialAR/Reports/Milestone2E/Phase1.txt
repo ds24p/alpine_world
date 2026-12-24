@@ -1,0 +1,58 @@
+PASS Visible peaks position 1 level 3
+PASS Trail clearance summit-b position 1 level 3
+PASS Screen bounds summit-b
+PASS Trail clearance summit-c position 1 level 3
+PASS Screen bounds summit-c
+PASS Trail clearance summit-e position 1 level 3
+PASS Screen bounds summit-e
+PASS Trail clearance summit-g position 1 level 3
+PASS Screen bounds summit-g
+PASS Trail clearance summit-h position 1 level 3
+PASS Screen bounds summit-h
+PASS Visible peaks position 1 level 4
+PASS Trail clearance summit-b position 1 level 4
+PASS Screen bounds summit-b
+PASS Trail clearance summit-c position 1 level 4
+PASS Screen bounds summit-c
+PASS Trail clearance summit-e position 1 level 4
+PASS Screen bounds summit-e
+PASS Trail clearance summit-g position 1 level 4
+PASS Screen bounds summit-g
+PASS Trail clearance summit-h position 1 level 4
+PASS Screen bounds summit-h
+PASS Visible peaks position 1 level 5
+PASS Trail clearance summit-b position 1 level 5
+PASS Screen bounds summit-b
+PASS Trail clearance summit-c position 1 level 5
+PASS Screen bounds summit-c
+PASS Trail clearance summit-e position 1 level 5
+PASS Screen bounds summit-e
+PASS Trail clearance summit-g position 1 level 5
+PASS Screen bounds summit-g
+PASS Trail clearance summit-h position 1 level 5
+PASS Screen bounds summit-h
+PASS Visible peaks position 2 level 3
+PASS Trail clearance summit-f position 2 level 3
+PASS Screen bounds summit-f
+PASS Visible peaks position 2 level 4
+PASS Trail clearance summit-f position 2 level 4
+PASS Screen bounds summit-f
+PASS Visible peaks position 2 level 5
+PASS Trail clearance summit-f position 2 level 5
+PASS Screen bounds summit-f
+PASS Visible peaks position 3 level 3
+PASS Trail clearance summit-a position 3 level 3
+PASS Screen bounds summit-a
+PASS Trail clearance summit-d position 3 level 3
+PASS Screen bounds summit-d
+PASS Visible peaks position 3 level 4
+PASS Trail clearance summit-a position 3 level 4
+PASS Screen bounds summit-a
+PASS Trail clearance summit-d position 3 level 4
+PASS Screen bounds summit-d
+PASS Visible peaks position 3 level 5
+PASS Trail clearance summit-a position 3 level 5
+PASS Screen bounds summit-a
+PASS Trail clearance summit-d position 3 level 5
+PASS Screen bounds summit-d
+Assertions: 57; failures: 0

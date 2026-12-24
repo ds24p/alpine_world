@@ -1,0 +1,100 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using AdaptiveAR.Exploration;
+using UnityEngine;
+using UnityEngine.InputSystem;
+namespace AdaptiveAR.Spatial
+{
+    [DefaultExecutionOrder(20)]public sealed class DestinationNavigation:MonoBehaviour
+    {
+        public HikingRoutingSource source;public JunctionContextDetector context;public HikingFirstPersonController motor;public RouteDetailCard details;public HikingResearchLog log;
+        public string scenarioId="woodland-hut-01",destinationId="hut-d";
+        public float projectionInterval=.35f,routeLateralTolerance=6,arrivalRadius=8,checkInRadius=9,checkInCooldownSeconds=90,junctionExclusionMeters=50;
+        public Vector3 checkInPosition;public bool checkInEnabled=true;
+        public bool routeAssistanceEnabled=true;public float minimumAlternativeSavingMeters=25;public int maximumCheckInPrompts=2;
+        public bool Started{get;private set;}public bool Completed{get;private set;}public bool ModalOpen{get;private set;}public bool ComparisonOpen{get;private set;}
+        public int Mood{get;private set;}public int Fatigue{get;private set;}public HikingRoute PlannedRoute{get;private set;}public HikingRoute ShorterAlternative{get;private set;}
+        HikingRouter router;public HikingRouter Router{get{if(router==null&&source)router=new HikingRouter(source);return router;}private set{router=value;}}public string DestinationName=>Router!=null&&Router.nodes.TryGetValue(destinationId,out var n)?n.name:"Destination unavailable";
+        public string NearestEdgeId{get;private set;}public float RemainingMeters{get;private set;}public float DistanceToNextJunction{get;private set;}=float.PositiveInfinity;
+        public string NextJunctionId{get;private set;}public string RecommendedEdgeId{get;private set;}public string ContextName=>!Started?"PRE_HIKE":Completed?"DESTINATION_REACHED":ComparisonOpen?"ROUTE_COMPARISON":context.Current!=null?"ROUTE_DECISION":DistanceToNextJunction<=35?"JUNCTION_APPROACH":"CALM_TRAIL";
+        public string Notice{get;private set;}public float NoticeUntil{get;private set;}
+        public bool OffPlannedRoute=>lastDeviation!=null;
+        public event Action RouteChanged;
+        public string CheckInState{get;private set;}="Waiting";
+        float nextProjection,nextCheckIn;string lastNearest,lastChoice,lastDeviation;bool wasCardOpen;int checkInPrompts;
+        readonly HashSet<string> challenged=new HashSet<string>();
+        void Awake(){Router=new HikingRouter(source);}
+        void Start(){log.Begin();OpenQuestionnaire(false);context.Entered+=Entered;context.Exited+=Exited;}
+        void OnDestroy(){context.Entered-=Entered;context.Exited-=Exited;}
+        void Entered(){log.Record("JUNCTION_ENTER");EvaluateProgress();if(Fatigue>=4&&PlannedRoute!=null){int i=PlannedRoute.nodes.IndexOf(context.Current.id);if(i>=0&&i<PlannedRoute.edges.Count)OfferAlternative(PlannedRoute.edges[i]);}RouteChanged?.Invoke();}
+        void Exited(){log.Record("JUNCTION_EXIT");ComparisonOpen=false;ShorterAlternative=null;RouteChanged?.Invoke();}
+        public void OpenQuestionnaire(bool checkIn)
+        {if(checkIn&&!CanCheckIn())return;ModalOpen=true;if(checkIn){CheckInState="Open";checkInPrompts++;log.Record("CHECK_IN_PROMPT");}details.Close();motor.enabled=false;motor.ReleaseCursor();}
+        public bool SubmitRatings(int mood,int fatigue)
+        {
+            if(mood<1||mood>5||fatigue<1||fatigue>5)return false;
+            if(!Started&&!PlanFromPosition())return false;
+            bool initial=!Started;Mood=mood;Fatigue=fatigue;Started=true;ModalOpen=false;if(!initial)CheckInState="Submitted";log.Record(initial?"INITIAL_SELF_REPORT":"UPDATED_SELF_REPORT","Separate self-reported mood and physical fatigue; not cognitive load");motor.enabled=true;motor.CaptureCursor();RouteChanged?.Invoke();return true;
+        }
+        public void PostponeCheckIn(){if(!Started||!ModalOpen)return;ModalOpen=false;CheckInState="Postponed";nextCheckIn=Time.unscaledTime+checkInCooldownSeconds;log.Record("CHECK_IN_POSTPONED");motor.enabled=true;motor.CaptureCursor();}
+        public bool CanCheckIn()=>Started&&!Completed&&!ModalOpen&&context.Current==null&&DistanceToNextJunction>junctionExclusionMeters&&!details.IsOpen&&!ComparisonOpen&&Time.unscaledTime>=nextCheckIn&&Router.nodes.Values.Where(n=>n.kind=="Junction").All(n=>Vector3.Distance(n.position,motor.transform.position)>junctionExclusionMeters);
+        public void EvaluateCheckIn(){if(!checkInEnabled||CheckInState=="Submitted"||checkInPrompts>=maximumCheckInPrompts)return;if(Vector3.Distance(checkInPosition,motor.transform.position)<=checkInRadius&&CanCheckIn())OpenQuestionnaire(true);}
+        bool PlanFromPosition()
+        {
+            ProjectNearest(out var edge,out float arc,out float lateral);if(edge==null||lateral>routeLateralTolerance){Notify("Stand on a completed trail before starting.");return false;}
+            var a=Router.Find(edge.from,destinationId);var b=Router.Find(edge.to,destinationId);float ca=a==null?float.PositiveInfinity:a.distance+arc,cb=b==null?float.PositiveInfinity:b.distance+edge.Length-arc;
+            if(float.IsInfinity(ca)&&float.IsInfinity(cb)){Notify("No completed route to this destination.");return false;}
+            bool forward=cb<=ca;PlannedRoute=forward?b:a;PlannedRoute.nodes.Insert(0,forward?edge.from:edge.to);PlannedRoute.edges.Insert(0,edge.id);Router.Measure(PlannedRoute);log.Record("ROUTE_PLANNED","Start projected onto real trail",edge.id);EvaluateProgress();return true;
+        }
+        void ProjectNearest(out HikingRouteEdge best,out float arc,out float lateral)
+        {best=null;arc=0;lateral=float.PositiveInfinity;foreach(var e in Router.edges.Values){if(!e.usable)continue;float p=TrailPolyline.Project(e.points,motor.transform.position,out float separation);if(separation<lateral){best=e;arc=p;lateral=separation;}}}
+        void Update()
+        {
+            if(!Started||ModalOpen)return;if(Time.unscaledTime>=nextProjection){nextProjection=Time.unscaledTime+projectionInterval;EvaluateProgress();EvaluateCheckIn();}
+            if(wasCardOpen!=details.IsOpen){log.Record(details.IsOpen?"DETAIL_CARD_OPEN":"DETAIL_CARD_CLOSE",null,details.Selected?.edgeId);wasCardOpen=details.IsOpen;}
+        }
+        public void EvaluateProgress()
+        {
+            if(PlannedRoute==null)return;ProjectNearest(out var e,out float arc,out float lateral);if(e==null)return;NearestEdgeId=e.id;
+            int index=PlannedRoute.edges.IndexOf(e.id);bool onRoute=index>=0&&lateral<=routeLateralTolerance;
+            if(!onRoute){DistanceToNextJunction=float.PositiveInfinity;NextJunctionId=null;RecommendedEdgeId=null;if(context.Current!=null){int ji=PlannedRoute.nodes.IndexOf(context.Current.id);if(ji>=0&&ji<PlannedRoute.edges.Count)RecommendedEdgeId=PlannedRoute.edges[ji];}if(lastDeviation!=e.id){log.Record("ROUTE_DEVIATION","Plan retained; user remains free to walk",e.id);lastDeviation=e.id;Notify("Off planned route · choose a branch to replan at a junction.");}return;}lastDeviation=null;
+            bool forward=PlannedRoute.nodes[index]==e.from;float remaining=forward?e.Length-arc:arc;RemainingMeters=remaining;for(int i=index+1;i<PlannedRoute.edges.Count;i++)RemainingMeters+=Router.edges[PlannedRoute.edges[i]].Length;
+            DistanceToNextJunction=float.PositiveInfinity;NextJunctionId=null;RecommendedEdgeId=null;float ahead=remaining;
+            for(int i=index+1;i<PlannedRoute.nodes.Count;i++){string id=PlannedRoute.nodes[i];if(Router.nodes[id].kind=="Junction"&&i<PlannedRoute.edges.Count){NextJunctionId=id;DistanceToNextJunction=ahead;RecommendedEdgeId=PlannedRoute.edges[i];break;}if(i<PlannedRoute.edges.Count)ahead+=Router.edges[PlannedRoute.edges[i]].Length;}
+            if(context.Current!=null){int ji=PlannedRoute.nodes.IndexOf(context.Current.id);if(ji>=0&&ji<PlannedRoute.edges.Count)RecommendedEdgeId=PlannedRoute.edges[ji];}
+            if(lastNearest!=e.id){if(lastNearest!=null&&context.Current!=null&&e.id!=context.IncomingEdgeId&&arc>6&&e.Length-arc>6){log.Record("ROUTE_CHOICE","Observed physical branch entry",e.id);OfferAlternative(e.id);}lastNearest=e.id;}
+            if(!Completed&&RemainingMeters<arrivalRadius&&Vector3.Distance(motor.transform.position,Router.nodes[destinationId].position)<arrivalRadius+2){Completed=true;log.Record("NAVIGATION_TASK_COMPLETE");Notify("Destination reached · "+DestinationName);}
+        }
+        public RouteAnnotationData Describe(RouteAnnotationData branch)
+        {
+            if(!Started||context.Current==null)return branch;var route=Router.Via(context.Current.id,branch.edgeId,destinationId);if(route==null)return branch;
+            int decisions=route.nodes.Skip(1).Count(id=>Router.nodes[id].kind=="Junction");
+            return new RouteAnnotationData{edgeId=branch.edgeId,destinationId=destinationId,title=DestinationName,difficulty=((AlpineDifficulty)route.difficulty).ToString(),provenance="Read-only completed graph route via "+branch.edgeId,metricScope="To selected destination",outwardPolyline=branch.outwardPolyline,hasDestinationMetrics=true,distanceMeters=route.distance,ascentMeters=route.ascent,walkingMinutes=route.Minutes,requiresReview=false,semanticTags=branch.semanticTags,contextDescription=decisions+" junctions ahead"};
+        }
+        enum AlpineDifficulty{Easy,Moderate,Difficult}
+        public bool ChooseBranch(string edge)
+        {
+            if(context.Current==null)return false;var route=Router.Via(context.Current.id,edge,destinationId);if(!Router.Validate(route)){Notify("No completed route to the destination via this branch.");return false;}
+            PlannedRoute=route;RecommendedEdgeId=edge;lastChoice=edge;ComparisonOpen=false;log.Record("ROUTE_CHOICE","Explicit route plan confirmation",edge);OfferAlternative(edge);RouteChanged?.Invoke();return true;
+        }
+        public void OfferAlternative(string edge,bool explicitlyRequested=false)
+        {
+            if(!routeAssistanceEnabled||context.Current==null||ModalOpen)return;var routes=Router.Alternatives(context.Current.id,context.IncomingEdgeId,destinationId);var chosen=routes.Find(r=>r.edges[0]==edge);if(chosen==null||routes.Count<2)return;
+            var shorter=routes[0];if(chosen.distance-shorter.distance<minimumAlternativeSavingMeters)return;string key=context.Current.id+"|"+edge+"|"+destinationId;if(!challenged.Add(key)&&!explicitlyRequested)return;
+            ShorterAlternative=shorter;ComparisonOpen=true;log.Record("ROUTE_ALTERNATIVE_SUGGESTION","Shorter by "+(chosen.distance-shorter.distance).ToString("F1")+" m; not a safety claim",edge);
+            details.ShowMessage("A shorter route is available", "Your route: "+(chosen.distance/1000).ToString("F2")+" km · "+chosen.Minutes+" min\nShorter route: "+(shorter.distance/1000).ToString("F2")+" km · "+shorter.Minutes+" min\nShorter does not necessarily mean safer.","1 · Keep my route   2 · View shorter route");
+        }
+        public void RequestComparison(){if(context.Current==null||PlannedRoute==null)return;int i=PlannedRoute.nodes.IndexOf(context.Current.id);if(i>=0&&i<PlannedRoute.edges.Count)OfferAlternative(PlannedRoute.edges[i],true);}
+        public void ContinueSelected(){if(!ComparisonOpen)return;log.Record("ROUTE_ALTERNATIVE_REJECTED","Continue selected route",lastChoice);ComparisonOpen=false;ShorterAlternative=null;details.Close();}
+        public void ViewAlternative(){if(!ComparisonOpen||ShorterAlternative==null)return;var r=ShorterAlternative;log.Record("ROUTE_ALTERNATIVE_VIEWED");details.ShowMessage(DestinationName,"Shorter: "+(r.distance/1000).ToString("F2")+" km · "+r.Minutes+" min\nDifficulty: "+((AlpineDifficulty)r.difficulty)+"\n+"+r.ascent.ToString("F0")+" m ascent · estimate","1 · Keep my route   3 · Confirm shorter route");}
+        public void AcceptAlternative(){if(!ComparisonOpen||ShorterAlternative==null)return;PlannedRoute=ShorterAlternative;RecommendedEdgeId=PlannedRoute.edges[0];log.Record("ROUTE_ALTERNATIVE_ACCEPTED","Explicit user confirmation",PlannedRoute.edges[0]);ComparisonOpen=false;ShorterAlternative=null;details.Close();RouteChanged?.Invoke();}
+        public void DetailRecentered(){log.Record("DETAIL_CARD_RECENTER");}
+        public void Notify(string message){Notice=message;NoticeUntil=Time.unscaledTime+4;}
+        #if UNITY_EDITOR
+        public void ResetForDeveloper(){log.DeveloperEventScope=true;log.Record("DEVELOPER_RESET");Started=Completed=ComparisonOpen=false;ModalOpen=false;Mood=Fatigue=0;PlannedRoute=null;ShorterAlternative=null;CheckInState="Waiting";checkInPrompts=0;nextCheckIn=0;challenged.Clear();lastNearest=lastChoice=lastDeviation=null;details.Close();OpenQuestionnaire(false);}
+        public void SetDeveloperRoute(HikingRoute route){if(!Router.Validate(route))throw new InvalidOperationException("Invalid developer path");PlannedRoute=route;Completed=false;ShorterAlternative=null;ComparisonOpen=false;details.Close();RouteChanged?.Invoke();}
+        #endif
+    }
+}
+

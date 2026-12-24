@@ -1,0 +1,1 @@
+PASS runInBackground restored in Edit Mode to the backed-up value 0; ProjectSettings.asset matches the backup. Play Mode temporarily restores its entry settings on exit, so final restoration was performed after exit.

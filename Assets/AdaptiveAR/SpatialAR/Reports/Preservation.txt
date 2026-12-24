@@ -1,0 +1,8 @@
+Checked Terrain/dependency/input/pipeline files: 126
+Changed files: 3
+Assets/Alpine/PhaseB/Generated/Full-20261203-133013/Terrain_1_0.asset
+Assets/Alpine/PhaseB/Generated/Full-20261203-133013/Terrain_1_1.asset
+Assets/Alpine/PhaseB/Generated/Full-20261203-133013/Terrain_2_1.asset
+Walking speed: 8
+Portable controllers: 1
+Active cameras: 1

@@ -1,0 +1,20 @@
+using AdaptiveAR.Exploration;
+using UnityEngine;
+using UnityEngine.InputSystem;
+namespace AdaptiveAR.Spatial
+{
+    [DefaultExecutionOrder(200)] public sealed class ARInputRouter : MonoBehaviour
+    {
+        public HikingFirstPersonController motor;
+        public HeadDirectedTargeting targeting;
+        public RouteDetailCard details;
+        void LateUpdate()
+        {
+            var keys=Keyboard.current;if(keys==null)return;
+            if(keys.escapeKey.wasPressedThisFrame){HandleEscape();return;}
+            if(keys.eKey.wasPressedThisFrame&&Cursor.lockState==CursorLockMode.Locked){if(details.IsOpen)details.Recenter();else SelectTarget();}
+        }
+        public bool SelectTarget(){if(targeting.Target==null)return false;details.Open(targeting.Target.data);return true;}
+        public void HandleEscape(){if(details.IsOpen)details.Close();else motor.ReleaseCursor();}
+    }
+}

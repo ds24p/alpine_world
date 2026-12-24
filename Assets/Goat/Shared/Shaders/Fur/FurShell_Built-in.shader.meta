@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: b8f7ebc41f6c4038b47c69f3f6dcb274
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Shared/Shaders/Fur/FurShell_Built-in.shader
+  uploadId: 1056538

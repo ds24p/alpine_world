@@ -1,0 +1,4 @@
+Current post-backup baseline files checked: 126
+Changed during visual refinement: 0
+
+Walking speed: 8

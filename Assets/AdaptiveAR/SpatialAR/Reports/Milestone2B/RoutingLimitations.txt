@@ -1,0 +1,23 @@
+Raw topology reachable: 109/109
+Completed-only reachable: 101/109
+Unreachable completed-only nodes:
+summit-a | Summit A | Summit
+view-04 | Viewpoint 4 | Waypoint
+summit-d | Western Schist Peak | Summit
+summit-b | Summit B | Summit
+summit-g | Eastern Limestone Peak | Summit
+merge-207215 | Trail junction 207215 | Junction
+view-09 | Viewpoint 9 | Waypoint
+summit-h | Far Northeast Peak | Summit
+Excluded unfinished segments:
+trail-81740-100186-7251F201 | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-98649-111998-76287C3B | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-118105-136053-5A190C75 | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-136053-141223-028DB081 | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-139353-141405-188DF235 | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-146787-169941-0FC0631C | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-158908-172710-31311E5B | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-159402-160851-57E3BCBA | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-192259-207215-2565817F | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-204969-214185-1C232187 | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+trail-214260-219957-5E51EF81 | Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance

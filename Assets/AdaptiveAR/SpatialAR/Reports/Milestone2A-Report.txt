@@ -1,0 +1,88 @@
+MILESTONE 2A — MINIMALIST SPATIAL AR AT A REAL TRAIL JUNCTION
+
+SCENE AND SPAWN
+Updated the existing scene Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity.
+Backup: Assets/AdaptiveAR/Backups/AlpineHikingWorld-BeforeSpatialAR-20261203-152436.unity.
+Selected junction: junction-01 (J01), the first real junction encountered by following the existing starting trail through its topology.
+Incoming edge: trail-14620-39751-20725D39.
+Outgoing edges:
+  Branch A: trail-39751-59200-7833FAD9 — Woodland hut site, using existing sign-junction-01-hut-d metadata.
+  Branch B: trail-39751-73634-60866A26 — Hut A site, using existing sign-junction-01-hut-a metadata.
+Spawn feet coordinates: (1946.190674, 108.406067, 580.759216) metres.
+Heading: 18.43843 degrees, from the incoming trail's local tangent toward J01.
+Measured distance along the incoming polyline: 21.99269 m. Selection sampled 22 m from the junction and then verified TerrainCollider height, capsule clearance, slope and lake exclusion. This is not a straight-line offset.
+The existing player, camera hierarchy, CharacterController and spawn components were reused. The manually serialized walking speed remains exactly 8 m/s.
+
+DATA AND ARCHITECTURE
+The existing graph contains 109 nodes, 138 edges and 69 junction nodes. The adapter reads node IDs/kinds, connected edge IDs/from/to/difficulty and their stored polylines. It also reads existing HikingNetwork navigation-board metrics, segment review status and semantic context tags/IDs. It does not modify or rebuild any source data.
+AlpineJunctionAdapter lives outside the reusable runtime assembly. It produces plain JunctionAnnotationData and RouteAnnotationData snapshots. AdaptiveAR.Spatial depends on Unity UI, Input System and the portable exploration assembly; it has no Alpine, Terrain-generation, URP or Cesium code dependency.
+JunctionContextDetector owns proximity/lifecycle events. SpatialAnnotationPlacement owns polyline sampling and generic physics surface queries. SpatialAnnotationPresenter owns pooled world labels and layout. HeadDirectedTargeting owns view-center selection. RouteDetailCard owns the on-demand card. ARInputRouter owns E/Escape priority.
+No pathfinding, automatic route choice, new graph, five-level density system, voice, learning or Cesium integration was added. Existing precomputed sign metrics are read directly. Where destination metrics are absent, the adapter can show a neutral trail identifier and measured segment length/ascent with the existing Naismith-style estimate, explicitly scoped to that segment.
+
+CONTEXT AND WORLD ANCHORS
+Activation uses distance along the real incident trail polyline, with a 4 m lateral corridor. The default activation threshold is 20 m; exit thresholds are 28 m along-trail or 9 m lateral. Context events support enter, update and exit. The incoming edge is retained for the context and excluded from outgoing options.
+The scene intentionally restricts the initial demonstration to the configured J01. The reusable detector contains no hardcoded junction ID or position; the Alpine adapter exposes all junction snapshots. Other junctions can be enabled by clearing restrictToPreferredJunction, but complex junctions have not been visually validated in this milestone.
+Each outgoing annotation is sampled 6 m outward from J01 along its actual edge, then placed 2 m above the raycast surface. No arrow is painted or projected onto the terrain.
+Observed anchor coordinates:
+  Branch A approximately (1947.44, 112.22, 603.46).
+  Branch B approximately (1953.13, 112.38, 607.55).
+The thin 3D arrow sits 0.35 m below that anchor, still 1.65 m above its local surface. The label center is normally 0.30 m above the anchor. Its small bearing glyph uses the actual trail tangent expressed in the camera's horizontal frame. The world arrow retains its actual outgoing trail direction.
+Only the panels billboard and adjust visual scale/layout. Their world anchors do not follow the camera. Small vertical overlap corrections retain a leader back to the fixed anchor. Terrain occlusion is checked with a center-to-anchor physics ray. Labels outside the view or distance limits are hidden rather than converted to screen-edge HUD widgets.
+
+VISUALS AND INSPECTOR PARAMETERS
+Default presentation is approximately Level 2: destination name, a small arrow and a quiet branch identifier. Rounded, translucent neutral panels and restrained cyan accents keep the landscape dominant. The targeted label gets a small highlight and E · Details hint. A tiny gaze point appears only while spatial interaction is available.
+The compact card appears only on selection. It shows existing difficulty, distance, duration and positive ascent, with their scope. Destination metrics refer to the route from the junction, not a continuously recomputed viewer-to-destination distance. Hiking estimates use the source metadata's 5 km/h plus one hour per 600 m ascent approximation; they are independent of the desktop simulation speed of 8 m/s. Absolute altitude is not invented.
+Labels dim and spatial targeting pauses while the card is open. No decorative holograms, compass ribbon, bottom bar, glowing path or full-screen overlay was created.
+Select Spatial AR Navigation in the Inspector to tune activation/exit distances, lateral limits, anchorDistance (6 m), heightAboveSurface (2 m), nominalWorldWidth (2.2 m), minimumPixelWidth (155), maximumPixelWidth (210), visibility range (2.5–45 m), opacity (0.8), overlap lift limit (0.65 m), card opacity (0.88), card width and camera-relative offset. Placement settings take effect on context entry; visual size/visibility settings update during presentation.
+
+INPUT
+WASD and mouse remain owned by HikingFirstPersonController.
+E selects only the label hit by the camera-center ray and opens its card; it does not select or follow a route.
+Escape while a card is open closes it and keeps the cursor state. Escape without a card releases the cursor. Left click recaptures it using the existing controller behavior.
+The controller's optional cursorInputOwner field delegates Escape to the active ARInputRouter. If that owner is absent or disabled, the original cursor behavior remains available. No InputAction asset or project input setting was changed.
+
+OBJECTS AND FILES
+Persistent scene object added: Spatial AR Navigation, containing the adapter, context detector, placement component, presenter, targeting component, card component and input router. No new player or camera was added.
+World labels, arrow strokes and the camera-relative card are constructed once and pooled at runtime. No prefab asset was necessary. The final test created exactly two route-label objects and reused them on context re-entry.
+Reusable files are under Assets/AdaptiveAR/SpatialAR/Runtime/:
+  AnnotationData.cs; JunctionContextDetector.cs; SpatialAnnotationPlacement.cs;
+  MinimalARWidgets.cs; DirectionArrowGraphic.cs; SpatialAnnotationPresenter.cs;
+  HeadDirectedTargeting.cs; RouteDetailCard.cs; ARInputRouter.cs;
+  AdaptiveAR.Spatial.asmdef.
+Project adapter: SpatialAR/Adapters/AlpineJunctionAdapter.cs.
+Editor setup/checks: SpatialAR/Editor/SpatialAREditor.cs and SpatialARValidation.cs.
+Explicit temporary Play Mode probe: SpatialAR/Validation/SpatialARProbe.cs.
+New material: SpatialAR/Visuals/QuietCyanLine.mat (URP unlit, no glow).
+Modified existing script: Assets/AdaptiveAR/Runtime/HikingFirstPersonController.cs, only to add the optional centralized Escape owner.
+The existing scene's player/spawn configuration and new AR references were saved. All created files, including reports and Unity-generated metadata, are listed in Files.txt.
+
+VALIDATION
+RuntimeValidation.txt contains the executed Play Mode results, not inferred passes. The accepted run has zero failures.
+Passed: correct existing junction/incoming/outgoing IDs; 15–25 m spawn; preserved speed; actual WASD approach and mouse look; gravity and terrain collision with AR enabled and cursor released; entering/updating/leaving context; hysteresis; one activation on approach; correct incoming exclusion; complete outgoing labels; semantic context exposure; polyline anchors; measured vertical offsets; arrows above ground and aligned to real tangents; readable bearing glyphs; stable world anchors under head rotation; targeting/highlight/E selection; card mode; Escape priority; cursor-release fallback; pooled labels on re-entry.
+Measured activation distance was 19.876 m for a configured 20 m threshold, within the detector's polling interval at the existing movement speed.
+The final short editor steady-view sample used 120 frames with labels hidden and 120 with labels visible at the same pose: both means were 33.332 ms at a 939 x 470 viewport on an NVIDIA GeForce RTX 5060 Laptop GPU. No slowdown was observed in that sample. Editor pacing limits this measurement; it does not quantify standalone GPU overhead.
+Preservation.txt records 126 Terrain/dependency/input/pipeline file fingerprints with zero changes, walking speed 8, one active controller and one active camera. SceneIntegrity.json compares complete serialized source components against the before-AR backup. No source semantic data was regenerated.
+Those serialized comparisons all passed: TrailGraph, HikingNetwork, ExpandedWorld, all 16 Terrain components, all 16 TerrainColliders, render settings, the sunlight, the gameplay Camera and the CharacterController are identical to the pre-AR backup. Only the intended spawn/player pose, optional input-owner reference and new AR configuration were changed.
+Unity compiled the runtime and adapter/editor assemblies and executed the checks without new compilation errors.
+
+SCREENSHOTS
+Saved from the actual Unity Play Mode camera:
+  01-ApproachingJunction.png
+  02-LabelsAboveBranches.png
+  03-TargetedLabel.png
+  04-RouteDetails.png
+These are under Assets/AdaptiveAR/SpatialAR/Reports/. The automated check temporarily redirects the gameplay camera to a render texture for capture, then restores it. Normal Play does not redirect the camera.
+
+MANUAL TESTING
+Open Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity and press Play. Click the Game view if required for keyboard focus.
+Walk forward a short distance. At the preserved 8 m/s speed, the initial 22 m spawn is only about 2 m outside the activation threshold, so annotations appear quickly.
+Stop before the fork. Look at either suspended label until E · Details appears. Press E and inspect its route information.
+Press Escape once: the card closes and mouse look remains captured. Press Escape again: the cursor releases. Left click the Game view to recapture it.
+Walk away along the incoming trail beyond 28 m, then approach again; the labels should disappear and return without duplicates. Movement remains free and is never automatically aligned to a route.
+The Adaptive AR > Milestone 2A menu provides inspection, scene integration and explicit Play Mode checks. Tests temporarily steer/teleport the player; normal gameplay does not.
+
+LIMITATIONS AND MILESTONE 2B
+J01 and its two outgoing branches are the validated demonstration. Other junctions, dense overlaps, different display resolutions and more demanding occlusion cases need review before a study. The small overlap heuristic is not a global layout solver, and center-ray occlusion is an approximation.
+Distances and time estimates retain the accuracy and prototype difficulty categories of the existing source metadata; existing trail-design reviews were not repaired or reclassified.
+No standalone, XR, HDRP or Cesium test was performed. Migration should replace the Alpine data adapter and configured line material, supply current local-world coordinates/collision queries and handle origin/frame changes in the environment adapter; the reusable interface need not embed a terrain generator.
+Suggested 2B work: review this visual result, validate additional junction geometries and resolutions, add research event logging, then introduce explicit density-dependent content rules. Automatic adaptation, user corrections and preference learning remain separate later work, not implemented here.

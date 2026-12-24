@@ -1,0 +1,1 @@
+Real completed trail checkpoint: (1867.84, 111.35, 629.99); excludes junctions by >75m at authoring; runtime guards also apply.

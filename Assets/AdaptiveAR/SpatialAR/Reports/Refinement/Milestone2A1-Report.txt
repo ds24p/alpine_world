@@ -1,0 +1,79 @@
+Milestone 2A.1 — Immersive AR Visual Refinement
+Completed: 3 December 2026
+
+Updated scene
+Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+Unity 6000.3.3f1; existing URP and Input System retained. Desktop perspective-camera simulation only; no XR, stereoscopy, optical display calibration, or density adaptation added.
+
+Backup and diagnosis
+Scene backup: Assets/AdaptiveAR/Backups/AlpineHikingWorld-Before2A1-20261203-161922.unity
+Relevant source/material text backups: Assets/AdaptiveAR/SpatialAR/Backups/Before2A1-20261203-170557/
+SerializedConfiguration-Before.txt records original configuration. Before/ contains the earlier Milestone 2A captures; these are illustrative comparisons, not identical camera poses.
+The original sizing used radial distance and smoothing rather than fitting actual projected panel bounds. Off-axis perspective and approach/resolution changes could produce inconsistent or oversized labels. The detail card was continuously camera-parented. Large backgrounds and technical fallback names strengthened the conventional game UI appearance.
+
+Changed existing files (under Assets/AdaptiveAR/SpatialAR/)
+Runtime/SpatialAnnotationPresenter.cs — projection sizing, bounded overlap layout, slimmer labels, yaw billboarding, pooled arrows and leaders.
+Runtime/MinimalARWidgets.cs — cached label state, restrained highlight/background, reusable arrow buffer.
+Runtime/DirectionArrowGraphic.cs — avoid redundant direction/color rebuilds.
+Runtime/HeadDirectedTargeting.cs — small projection-sized target feedback and contextual hint.
+Runtime/RouteDetailCard.cs — compact world-stable panel with explicit recenter and near-distance visibility guard.
+Runtime/ARInputRouter.cs — E recenters an open card; Escape priority retained.
+Adapters/AlpineJunctionAdapter.cs — meaningful existing Start/landmark names included in display-name resolution.
+Visuals/QuietCyanLine.mat — restrained cyan line color.
+The active scene has three changed serialized components only: SpatialAnnotationPresenter, HeadDirectedTargeting, RouteDetailCard. No scene objects were added by the saved refinement; UI objects are created/pool-reused at runtime.
+
+Added validation/editor files (same root)
+Editor/ImmersiveRefinementEditor.cs — guarded configuration, backup, preservation verification, editor menu/explicit opt-in queue.
+Editor/ImmersiveRefinementValidation.cs — temporary Play Mode validation lifecycle.
+Validation/ImmersiveRefinementProbe.cs — synthetic input, pose/projection/metadata checks and rendered screenshots.
+Reports/Refinement/ — inspection, naming audit, screenshots, runtime checks, measurements and preservation evidence.
+The authoring queue is disabled on delivery. Environment generation queues remain disabled.
+
+Scaling method and configurable parameters
+Use camera-forward depth, vertical FOV and pixel height to estimate world units per pixel. Fit the actual projected quad height to fixed typography, then clamp actual screen-space quad bounds after orientation/layout. Smooth scale changes with an exponential response; hard projected limits take priority to prevent approach overshoot. First activation fits immediately.
+Configured normal text target: 16 pixels; label width range 90–190 pixels; maximum height 54 pixels; maximum viewport width fraction 0.24. Content-sized label backgrounds intentionally differ in width, while typography has comparable prominence. Fields remain exposed on SpatialAnnotationPresenter. Extreme views may prioritize maximum bounds over minimum width/readability.
+Final ProjectedSizes.csv: across 19.5 m, 10 m, 4 m at 1600x1000 and 960x600, text was 15.982–16.089 pixels high; panels were 103.113–158.170 pixels wide and 32.726–32.943 pixels high. All labels were visible in the six settled test poses. Rotated-view hard bounds were checked separately.
+
+Spatial positioning and arrows
+Existing graph polylines, edge IDs and placement resolver remain authoritative. Branch anchors remain 6 m outward and 2 m above local trail terrain. Panels sit initially 0.18 m above those anchors. Yaw-only upright billboarding rotates at a bounded speed, independent of semantic direction.
+Overlapping labels share a small viewer-right correction, capped at 0.65 m per label, with a bounded vertical stagger if needed. Offsets settle smoothly and do not move the underlying world anchors. A thin leader is shown only when displaced. This is a lightweight layout heuristic for the current two-outgoing-branch J01 demonstration, not a global label optimization system.
+Both panel arrow glyph and floating world arrow derive direction from the actual outgoing trail tangent. The glyph is transformed into the viewer's horizontal bearing frame; it is not assigned the panel's billboard direction. World arrows sit 0.35 m below the 2 m anchor, still above the trail. They use restrained cyan without glow or ground projection.
+
+Naming correction
+Normal initial J01 outgoing labels remain Woodland hut site and Hut A site, read from existing NavigationBoard/graph metadata. The incoming return-to-start edge could previously fall back to Trail A when approached from another edge because Start was excluded from destination naming. It now resolves the existing Southern valley entrance landmark name. No source graph metadata, route metrics, destination names or IDs were changed. Truly unnamed routes use the neutral Unnamed trail fallback; branch ordinals/internal IDs remain diagnostic only.
+
+Detail card and targeting
+E on a targeted label opens the existing route data in a compact translucent card. Initial placement uses camera-relative offset (0.3, -0.1, 1.8) m. Pose and physical scale then remain fixed in world space while the user looks or walks. E explicitly brings the same selected card back to a comfortable position. A near/behind/oversize guard hides it without silently relocating it; E remains available while logically open. Leaving the junction context closes it through the existing lifecycle.
+Card width target is 280 pixels on opening, capped by viewport width/height and maximum world width. Difficulty, metric scope, distance, walking minutes, ascent and existing review information retain their source values/calculations. A subtle label highlight, contextual E · Details hint and tiny target dot replace a conspicuous permanent reticle. Escape first closes the card while retaining cursor lock; the next Escape releases the cursor.
+
+Functional validation — executed in Unity Play Mode
+RuntimeValidation.txt: 138 PASS assertions, Failures: 0 (final R2 run).
+Synthetic Input System checks executed actual WASD movement, mouse look, gravity/collision with released cursor, 8 m/s configuration, J01 entry, both outgoing edge associations, E selection, recenter with preserved metrics, Escape priority, context exit/re-entry, hysteresis and pooled reuse. Maximum created route labels remained two.
+Card world position/rotation remained unchanged during head turn and walking until explicit recenter. No duplicate context activation occurred during approach.
+Unity successfully compiled and ran the new code; the observed final Console showed zero errors/warnings. This is a focused J01 validation, not a traversal or safety revalidation of the entire hiking network. No profiler-based GC/frame-time benchmark was performed; allocation improvements are structural reuse of arrays, physics buffers and pooled objects.
+
+Visual validation — executed and inspected
+Captured and checked at 19.5 m (approximately 20 m), 10 m and 4 m, at both 1600x1000 and 960x600. Both labels retained comparable typography, fixed branch anchors, upright billboarding and bounded apparent sizes. Explicit rectangle separation assertions passed at all six settled poses. The 960x600 20 m screenshot was inspected after correcting the initial small overlap. Targeted.png and SpatialDetails.png show selection/card states; RecenteredDetails.png shows explicit repositioning.
+Screenshots: 20m-1600x1000.png, 10m-1600x1000.png, 04m-1600x1000.png; corresponding 960x600 images; Targeted.png; SpatialDetails.png; RecenteredDetails.png.
+Representative captures visually show translucent labels/card, readable meaningful names, cyan directions and dominant landscape. Readability across every possible sky/background, steep camera angle or monitor DPI is not exhaustively validated. Bounded smoothing may permit brief overlap during rapid head motion; the separation checks apply to settled poses. Close/frustum/occlusion visibility guards can hide annotations rather than move their anchors.
+
+Preservation checks
+SceneIntegrity.json compares complete serialized component documents against the initial scene backup: all 16 Terrain and 16 TerrainCollider components, TrailGraph, HikingNetwork, ExpandedWorld, RenderSettings, sunlight, camera, CharacterController, first-person controller, GroundedPlayerSpawn and HikingSpawnPoint are identical. Only the three AR visual components differ; no added scene documents.
+Preservation.txt checks 126 existing asset hashes against PreservationBaseline-AfterBackup.json: zero changes during visual refinement. This includes lake/trail/world assets tracked by the existing preservation list.
+Important baseline qualification: Terrain_1_0.asset, Terrain_1_1.asset and Terrain_2_1.asset differ from the older Milestone 2A baseline. All three were saved at the initial backup serialization time (2026-12-03 16:19:22 UTC), before the core visual edits, and retained exactly afterward. Their prior state was not restored. The cause of the preexisting dirty state was not proven. Accordingly, this report does not claim byte identity to the older Milestone 2A TerrainData baseline. No terrain generation/carving code was invoked by the refinement.
+
+Exact manual review
+1. Open Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity and press Play.
+2. Click the Game view to capture the cursor. The existing spawn is about 22 m before J01. Walk forward using WASD; mouse controls head direction. Speed remains 8 m/s.
+3. Pause approach near 20 m, 10 m and 4 m from J01. Observe Woodland hut site and Hut A site above their outgoing branches. Rotate/tilt the camera and verify restrained size, stable branch association and upright text.
+4. Look at either label. Verify subtle highlight and E · Details. Press E and compare metadata against the existing sign/route source.
+5. Turn and walk slightly: the card stays in world space. Press E to bring it back; verify route metrics remain the same.
+6. Escape closes the card; Escape again releases the cursor. Click to recapture. Leave/re-enter J01 and check that labels disappear/reappear without duplicates.
+7. Repeat with Game view sizes 1600x1000 and 960x600. Automated rendered captures use those exact pixel dimensions; a smaller editor pane may rescale its preview.
+Optional rerun: exit Play Mode; Adaptive AR > Milestone 2A.1 > Run Projection And Interaction Checks. This temporarily enters Play Mode, writes the reports/captures, and returns to Edit Mode. It does not regenerate the environment. Do not select Back Up And Inspect merely to rerun checks, as it creates another backup.
+
+Spatial design references
+https://learn.microsoft.com/en-us/windows/mixed-reality/design/typography
+https://learn.microsoft.com/en-us/windows/mixed-reality/design/billboarding-and-tag-along
+https://learn.microsoft.com/en-us/windows/mixed-reality/design/coordinate-systems
+Applied as design guidance for legibility, constrained facing and explicit world-stable placement. This desktop prototype does not reproduce physical optical-see-through display behavior.

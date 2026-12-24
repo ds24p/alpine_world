@@ -1,0 +1,30 @@
+Forest-after.png camera=(920.28990, 174.93820, 1140.71400) rotation=(0.032742, -0.607419, 0.025070, 0.793311) level=3 context=CALM_WALKING
+summits geometricallyEligible=0 rendered=0; density/context eligibility still applies
+Cylinder investigation pixel=(1240.00, 334.00, 0.00) hit=Terrain [2,1] parent=Expanded Alpine World — 4km at=(2538.73, 154.74, 1969.02) collider=TerrainCollider
+Cylinder investigation pixel=(1080.00, 345.00, 0.00) hit=Terrain [2,1] parent=Expanded Alpine World — 4km at=(2576.37, 164.16, 1991.52) collider=TerrainCollider
+Meadow-after.png camera=(2617.18800, 180.84750, 2049.09800) rotation=(-0.004994, 0.988349, -0.033248, -0.148448) level=3 context=CALM_WALKING
+summits geometricallyEligible=0 rendered=0; density/context eligibility still applies
+Rocky-after.png camera=(3706.93700, 620.20470, 3621.37600) rotation=(-0.120215, -0.310635, -0.039639, 0.942063) level=3 context=CALM_WALKING
+summits geometricallyEligible=0 rendered=0; density/context eligibility still applies
+Lake-after.png camera=(1640.62500, 113.63880, 1757.81300) rotation=(0.017410, 0.982359, -0.141974, 0.120463) level=3 context=CALM_WALKING
+summits geometricallyEligible=0 rendered=0; density/context eligibility still applies
+Mountain-after.png camera=(789.06260, 669.39050, 3507.81300) rotation=(-0.021810, 0.865201, 0.037776, 0.499524) level=5 context=CALM_WALKING
+summits geometricallyEligible=5 rendered=5; density/context eligibility still applies
+summit summit-b screenOffset=17,87556 trailOverlap=False
+summit summit-c screenOffset=17,96784 trailOverlap=False
+summit summit-f screenOffset=17,99349 trailOverlap=False
+summit summit-g screenOffset=17,77985 trailOverlap=False
+summit summit-h screenOffset=115,4264 trailOverlap=False
+Junction-after.png camera=(1949.97300, 111.00750, 592.10740) rotation=(0.000000, 0.160182, 0.000000, 0.987087) level=5 context=JUNCTION_DECISION
+route trail-39751-59200-7833FAD9 title=Woodland hut site textFits=True rect=(x:188.41, y:578.63, width:181.27, height:85.39) anchor=(1947.44, 112.22, 603.46) offset=0,1800003
+route trail-39751-73634-60866A26 title=Via Hut A site textFits=True rect=(x:604.53, y:577.05, width:181.26, height:85.40) anchor=(1953.13, 112.38, 607.55) offset=0,7954788
+summits geometricallyEligible=5 rendered=0; density/context eligibility still applies
+Physical-Signs-after.png camera=(1961.17500, 110.87460, 601.56250) rotation=(-0.095781, -0.700590, -0.095781, 0.700590) level=1 context=OFF_TRAIL
+summits geometricallyEligible=0 rendered=0; density/context eligibility still applies
+Boundary-after.png camera=(679.68760, 156.49300, 734.37510) rotation=(0.009875, -0.749493, 0.011183, 0.661844) level=3 context=CALM_WALKING
+summits geometricallyEligible=0 rendered=0; density/context eligibility still applies
+Open-Meadow-before.png camera=(1025.97700, 245.88720, 2601.36700) rotation=(0.013690, 0.160171, -0.002222, 0.986992) level=3 context=CALM_WALKING
+summits geometricallyEligible=0 rendered=0; density/context eligibility still applies
+Open-Meadow-after.png camera=(1025.97700, 245.88720, 2601.36700) rotation=(0.013690, 0.160171, -0.002222, 0.986992) level=3 context=CALM_WALKING
+summits geometricallyEligible=0 rendered=0; density/context eligibility still applies
+Open-Meadow pair isolates original versus composed scenery at an identical runtime camera pose; current annotation code in both frames.

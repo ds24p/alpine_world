@@ -1,0 +1,34 @@
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp-Editor.dll: 
+AdaptiveAR.Spatial.dll: Warning: Assets\AdaptiveAR\SpatialAR\Runtime\HeadDirectedTargeting.cs(16,161): warning CS0219: The variable 'any' is assigned but its value is never used
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+AdaptiveAR.Spatial.dll: Warning: Assets\AdaptiveAR\SpatialAR\Runtime\HeadDirectedTargeting.cs(16,161): warning CS0219: The variable 'any' is assigned but its value is never used
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 
+Assembly-CSharp-Editor.dll: 
+Assembly-CSharp.dll: 

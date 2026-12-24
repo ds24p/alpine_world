@@ -1,0 +1,9 @@
+Scenery before=20049 after=12571 added clustered trees=773
+Tree=1582
+Shrub=1902
+Grass=7549
+Rock=1538
+Segments retained=127
+Grounding profiles=12571 failures=0 maximum supporting gap=0
+Physical signboards repaired=203; per-post stack spacing=.46 m; boards=.38 m; post reaches highest board; full text fitted inside 1.45 x .30 m; metadata unchanged
+Terrain heightmaps/routing unchanged. See TerrainInvestigation.txt for sampled slopes, source and deferred correction requirements.

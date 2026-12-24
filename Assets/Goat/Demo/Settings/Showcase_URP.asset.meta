@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 54abe7cbc72641d79ae96b8b7c449865
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Demo/Settings/Showcase_URP.asset
+  uploadId: 1056538

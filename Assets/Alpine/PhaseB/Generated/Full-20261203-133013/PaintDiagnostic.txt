@@ -1,0 +1,17 @@
+World point (1996.44, 84.56, 224.09) mask=1
+tile 0,0 max trail alpha=0,6335516
+tile 1,0 max trail alpha=0,6592528
+tile 2,0 max trail alpha=0,6326671
+tile 3,0 max trail alpha=0
+tile 0,1 max trail alpha=0,6386494
+tile 1,1 max trail alpha=0,6567839
+tile 2,1 max trail alpha=0,6646458
+tile 3,1 max trail alpha=0,6401671
+tile 0,2 max trail alpha=0,6306055
+tile 1,2 max trail alpha=0,6481761
+tile 2,2 max trail alpha=0,6560156
+tile 3,2 max trail alpha=0,6318418
+tile 0,3 max trail alpha=0,605626
+tile 1,3 max trail alpha=0,6398802
+tile 2,3 max trail alpha=0,6583355
+tile 3,3 max trail alpha=0,6351961

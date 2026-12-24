@@ -1,0 +1,6 @@
+Final instances=12911; dense grove additions=340; supporting contact failures=0
+Tree=1922
+Shrub=1902
+Grass=7549
+Rock=1538
+127 segments retained. Sign slab spans -0.04..1.74 m across the post center; no horizontal attachment gap.

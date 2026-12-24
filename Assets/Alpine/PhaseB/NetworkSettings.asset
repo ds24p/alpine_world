@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 247401f0aeedb7043bade4e15b0acf76, type: 3}
+  m_Name: NetworkSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Alpine.PhaseB.HikingNetworkSettings
+  sourceScene: Assets/Alpine/Expansion/Generated/World4km 4/ExpandedAlpineWorld.unity
+  seed: 1420
+  heightResolution: 1025
+  alphamapResolution: 1024
+  planningResolution: 513
+  easyDegrees: 8
+  moderateDegrees: 12
+  difficultDegrees: 18
+  gradeMargin: 2.8
+  minimumSwitchbackLeg: 22
+  detourFactor: 2.75
+  detourAllowance: 250
+  easyWalkingWidth: 3.5
+  moderateWalkingWidth: 3
+  difficultWalkingWidth: 2.5
+  easyVisualWidth: {x: 1.6, y: 2.2}
+  moderateVisualWidth: {x: 1.15, y: 1.75}
+  difficultVisualWidth: {x: 0.85, y: 1.25}
+  easyCutFill: 1.3
+  moderateCutFill: 1.8
+  difficultCutFill: 2.2
+  landingCutFill: 3
+  shoulder: 2.5
+  markerSpacing: 65
+  walkingSpeed: 2.2
+  dirtLayer: {fileID: 0}
+  gravelLayer: {fileID: 0}

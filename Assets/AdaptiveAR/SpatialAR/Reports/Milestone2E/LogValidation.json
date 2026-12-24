@@ -1,0 +1,169 @@
+{
+  "files": [
+    {
+      "name": "ResearchValidation.jsonl",
+      "records": 77,
+      "allDevelopment": false,
+      "trailEvents": [
+        {
+          "type": "TRAIL_DEPARTURE",
+          "distance": 10.249979019165039,
+          "duration": 0,
+          "warning": true
+        },
+        {
+          "type": "TRAIL_RETURN",
+          "distance": 0,
+          "duration": 0.9773797988891602,
+          "warning": false
+        }
+      ],
+      "types": [
+        "SESSION_START",
+        "STUDY_DISCLOSURE",
+        "INFORMATION_PRESENTATION_CHANGED",
+        "ROUTE_PLANNED",
+        "INITIAL_SELF_REPORT",
+        "DEVELOPER_SCENARIO",
+        "UPDATED_SELF_REPORT",
+        "DEVELOPER_DENSITY_SELECTION",
+        "AUTOMATIC_DENSITY_DECISION",
+        "AUTOMATIC_DENSITY_CHANGE",
+        "JUNCTION_ENTER",
+        "JUNCTION_EXIT",
+        "MANUAL_DENSITY_UNAVAILABLE",
+        "SESSION_PREFERENCE_UPDATED",
+        "MANUAL_DENSITY_CORRECTION",
+        "DEVELOPER_ADAPTATION_SCENARIO",
+        "ROUTE_DEVIATION",
+        "TRAIL_DEPARTURE",
+        "TRAIL_RETURN"
+      ]
+    },
+    {
+      "name": "FinalRegression.jsonl",
+      "records": 157,
+      "allDevelopment": false,
+      "trailEvents": [
+        {
+          "type": "TRAIL_DEPARTURE",
+          "distance": 10.249979019165039,
+          "duration": 0,
+          "warning": true
+        },
+        {
+          "type": "TRAIL_RETURN",
+          "distance": 0,
+          "duration": 1.4710683822631836,
+          "warning": false
+        }
+      ],
+      "types": [
+        "SESSION_START",
+        "STUDY_DISCLOSURE",
+        "INFORMATION_PRESENTATION_CHANGED",
+        "ROUTE_PLANNED",
+        "INITIAL_SELF_REPORT",
+        "DEVELOPER_DENSITY_SELECTION",
+        "ROUTE_DEVIATION",
+        "DEVELOPER_SCENARIO",
+        "AUTOMATIC_DENSITY_DECISION",
+        "MANUAL_DENSITY_GESTURE",
+        "MANUAL_DENSITY_GESTURE_ACCEPTED",
+        "MANUAL_DENSITY_CORRECTION",
+        "SESSION_PREFERENCE_UPDATED",
+        "MANUAL_DENSITY_UNAVAILABLE",
+        "MANUAL_DENSITY_GESTURE_REJECTED",
+        "ENVIRONMENT_DETAIL_OPEN",
+        "ENVIRONMENT_DETAIL_CLOSE",
+        "JUNCTION_ENTER",
+        "ROUTE_CHOICE",
+        "ROUTE_ALTERNATIVE_SUGGESTION",
+        "ROUTE_ALTERNATIVE_REJECTED",
+        "JUNCTION_EXIT",
+        "CHECK_IN_PROMPT",
+        "CHECK_IN_POSTPONED",
+        "NAVIGATION_TASK_COMPLETE",
+        "TRAIL_DEPARTURE",
+        "TRAIL_RETURN"
+      ]
+    },
+    {
+      "name": "NativeWheel.jsonl",
+      "records": 215,
+      "allDevelopment": false,
+      "trailEvents": [
+        {
+          "type": "TRAIL_DEPARTURE",
+          "distance": 10.249979019165039,
+          "duration": 0,
+          "warning": true
+        },
+        {
+          "type": "TRAIL_RETURN",
+          "distance": 0,
+          "duration": 1.3446779251098633,
+          "warning": false
+        }
+      ],
+      "types": [
+        "SESSION_START",
+        "STUDY_DISCLOSURE",
+        "INFORMATION_PRESENTATION_CHANGED",
+        "ROUTE_PLANNED",
+        "INITIAL_SELF_REPORT",
+        "DEVELOPER_DENSITY_SELECTION",
+        "ROUTE_DEVIATION",
+        "DEVELOPER_SCENARIO",
+        "AUTOMATIC_DENSITY_DECISION",
+        "MANUAL_DENSITY_GESTURE",
+        "MANUAL_DENSITY_GESTURE_ACCEPTED",
+        "MANUAL_DENSITY_CORRECTION",
+        "SESSION_PREFERENCE_UPDATED",
+        "MANUAL_DENSITY_UNAVAILABLE",
+        "MANUAL_DENSITY_GESTURE_REJECTED",
+        "ENVIRONMENT_DETAIL_OPEN",
+        "ENVIRONMENT_DETAIL_CLOSE",
+        "JUNCTION_ENTER",
+        "ROUTE_CHOICE",
+        "ROUTE_ALTERNATIVE_SUGGESTION",
+        "ROUTE_ALTERNATIVE_REJECTED",
+        "JUNCTION_EXIT",
+        "CHECK_IN_PROMPT",
+        "CHECK_IN_POSTPONED",
+        "NAVIGATION_TASK_COMPLETE",
+        "TRAIL_DEPARTURE",
+        "TRAIL_RETURN",
+        "DENSITY_SCROLL_INPUT",
+        "AUTOMATIC_DENSITY_CHANGE"
+      ]
+    }
+  ],
+  "checks": {
+    "realPreferenceInfluence": true,
+    "overrideRecorded": true,
+    "departureAndReturn": true,
+    "noPerFrameTrailSpam": true,
+    "weatherExposureMatchesColumns": true,
+    "threeNativeModes": true,
+    "nativeAutomaticRejected": true
+  },
+  "nativeInputs": [
+    {
+      "mode": "Manual",
+      "density": 2,
+      "reason": "raw=1; normalized=1; behavior=UniformAcrossAllPlatforms; focus=True; cursor=Locked"
+    },
+    {
+      "mode": "UserCorrectableAutomatic",
+      "density": 2,
+      "reason": "raw=1; normalized=1; behavior=UniformAcrossAllPlatforms; focus=True; cursor=Locked"
+    },
+    {
+      "mode": "Automatic",
+      "density": 3,
+      "reason": "raw=-1; normalized=-1; behavior=UniformAcrossAllPlatforms; focus=True; cursor=Locked"
+    }
+  ],
+  "passed": true
+}

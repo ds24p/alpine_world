@@ -1,0 +1,76 @@
+PASS Setup displayed; movement gated
+PASS Destination from existing metadata
+PASS Reject invalid self-report
+PASS Submit separate mood/fatigue
+PASS Route from actual starting edge
+PASS Speed remains 8
+PASS Two real J01 alternatives
+PASS Alternative first edges differ
+PASS Neither alternative revisits J01
+PASS Unfinished segments excluded
+PASS Measured longer route is longer
+FAIL Existing WASD movement
+PASS Mouse look retained
+PASS J01 context retained
+PASS Planned branch identified
+PASS Check-in suppressed at junction
+PASS Level 1 applied
+PASS Essential planned label visible at level 1
+PASS Fixed anchors level 1
+PASS Bounded panel at density 1
+PASS Content rules level 1
+PASS Level 2 applied
+PASS Essential planned label visible at level 2
+PASS Fixed anchors level 2
+PASS Bounded panel at density 2
+PASS Bounded panel at density 2
+PASS Content rules level 2
+PASS Level 3 applied
+PASS Essential planned label visible at level 3
+PASS Fixed anchors level 3
+PASS Bounded panel at density 3
+PASS Bounded panel at density 3
+PASS Content rules level 3
+PASS Level 4 applied
+PASS Essential planned label visible at level 4
+PASS Fixed anchors level 4
+PASS Bounded panel at density 4
+PASS Bounded panel at density 4
+PASS Content rules level 4
+PASS Level 5 applied
+PASS Essential planned label visible at level 5
+PASS Fixed anchors level 5
+PASS Bounded panel at density 5
+PASS Bounded panel at density 5
+PASS Content rules level 5
+PASS Upper density clamp
+PASS Lower density clamp
+PASS Actual scroll increases one level
+PASS Actual scroll decreases one level
+PASS Manual correction respected
+PASS Automatic junction adaptation after override expires
+PASS Automatic mode rejects manual changes
+PASS Manual mode does not auto change
+PASS Fatigue policy retains essential navigation
+PASS Calm baseline policy
+PASS Head-directed selection
+PASS E opens correct destination metrics
+PASS Detail card stays world-stable
+PASS E recenter retained
+PASS Escape closes card before cursor
+PASS Second Escape releases cursor
+PASS Explicit longer branch selection
+PASS Shorter suggestion available
+PASS Suggestion did not switch route
+PASS No check-in during alternative
+PASS Acceptance explicitly switches route
+PASS Rejection retains selected route
+PASS Same choice not repeatedly challenged
+PASS Explicit replanning valid
+PASS Calm checkpoint check-in opened
+PASS Postponement cooldown prevents repeat
+PASS Updated reports stored separately
+PASS Submitted check-in does not repeat
+PASS No duplicate annotation creation
+FAIL Route progress changes with movement
+PASS Research events recorded

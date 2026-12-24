@@ -1,0 +1,1 @@
+Same-seed differing height samples: 0 / 1050625; changed-seed sample delta: 3,549194 m

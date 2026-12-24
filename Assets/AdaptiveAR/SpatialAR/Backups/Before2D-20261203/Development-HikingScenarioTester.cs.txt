@@ -1,0 +1,42 @@
+#if UNITY_EDITOR
+using System;
+using System.Linq;
+using AdaptiveAR.Spatial;
+using AdaptiveAR.Exploration;
+using UnityEditor;
+using UnityEngine;
+namespace AdaptiveAR.SpatialEditor
+{
+    public sealed class HikingScenarioTester:EditorWindow
+    {
+        string status="Enter Play Mode, then select a real trail scenario.";int level=3;Vector2 scroll;
+        [MenuItem("Adaptive AR/Developer Scenario Tester")]
+        public static void Open(){GetWindow<HikingScenarioTester>("Hiking Scenario Tester");}
+        void OnGUI(){GUILayout.Label("Editor-only scenario tools",EditorStyles.boldLabel);EditorGUILayout.HelpBox("All actions and resulting session events are marked developer-triggered. Restart Play Mode for a participant session.",MessageType.Info);GUI.enabled=EditorApplication.isPlaying;level=EditorGUILayout.IntSlider("Shared density",level,1,5);scroll=GUILayout.BeginScrollView(scroll);foreach(string scenario in new[]{"Initial questionnaire","Calm walking","Junction J01","Longer route / alternative offer","Mood/fatigue checkpoint","Route deviation","Destination arrival","Mountain visibility","Nature visibility","Weather visibility"})if(GUILayout.Button(scenario,GUILayout.Height(28)))try{RunScenario(scenario,level);status="Prepared: "+scenario;}catch(Exception e){status=e.Message;}GUILayout.EndScrollView();GUI.enabled=true;GUILayout.Label(status,EditorStyles.wordWrappedLabel);}
+        public static void SetDensity(InformationDensityController density,int level){for(int i=0;i<5&&density.Level!=level;i++)density.ManualStep(level>density.Level?1:-1);}
+        public static void Place(DestinationNavigation nav,HikingRouteEdge edge,float arc)
+        {
+            if(edge==null||!edge.usable)throw new InvalidOperationException("Tester requires completed edge");Vector3 p=TrailPolyline.Sample(edge.points,Mathf.Clamp(arc,0,edge.Length),out Vector3 tangent);var body=nav.motor.GetComponent<CharacterController>();bool running=nav.motor.enabled;nav.motor.enabled=false;body.enabled=false;Physics.SyncTransforms();
+            try{if(!Physics.Raycast(p+Vector3.up*6,Vector3.down,out var hit,12,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||!(hit.collider is TerrainCollider))throw new InvalidOperationException("No terrain under scenario");p=hit.point+Vector3.up*.08f;if(Physics.CheckCapsule(p+Vector3.up*body.radius,p+Vector3.up*(body.height-body.radius),body.radius-body.skinWidth,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))throw new InvalidOperationException("Scenario capsule is obstructed");nav.motor.transform.SetPositionAndRotation(p,Quaternion.LookRotation(Vector3.ProjectOnPlane(tangent,Vector3.up)));nav.motor.cameraRoot.localRotation=Quaternion.identity;}
+            finally{body.enabled=true;nav.motor.enabled=running;nav.motor.ResetMotion();}
+            var constraint=nav.motor.GetComponent<TrailMovementConstraint>();if(constraint&&!constraint.Rebind(p,body.radius))throw new InvalidOperationException("Outside a completed corridor");nav.context.Evaluate();nav.EvaluateProgress();if(running)nav.motor.CaptureCursor();
+        }
+        public static void RunScenario(string name,int level=3)
+        {
+            if(!EditorApplication.isPlaying)throw new InvalidOperationException("Enter Play Mode first");var nav=UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();var density=nav.GetComponent<InformationDensityController>();nav.log.DeveloperEventScope=true;nav.log.Record("DEVELOPER_SCENARIO",name);nav.checkInEnabled=false;
+            var incoming=nav.Router.edges[nav.context.preferredIncomingEdgeId];string junction=nav.context.preferredJunctionId;
+            if(name=="Initial questionnaire"){Place(nav,incoming,incoming.to==junction?incoming.Length-22:22);nav.ResetForDeveloper();return;}
+            if(!nav.Started){Place(nav,incoming,incoming.to==junction?incoming.Length-22:22);nav.SubmitRatings(3,2);}else if(nav.ModalOpen)nav.PostponeCheckIn();
+            density.mode=HikingExperimentMode.UserCorrectableAutomatic;SetDensity(density,level);nav.SetDeveloperRoute(nav.Router.Find(incoming.from==junction?incoming.to:incoming.from,nav.destinationId));
+            if(name=="Junction J01"||name=="Longer route / alternative offer"){Place(nav,incoming,incoming.to==junction?incoming.Length-10:10);nav.context.Evaluate();if(name.StartsWith("Longer")){var routes=nav.Router.Alternatives(junction,incoming.id,nav.destinationId);if(routes.Count<2)throw new InvalidOperationException("No real alternative");nav.ChooseBranch(routes.Last().edges[0]);}return;}
+            if(name=="Destination arrival"){var route=nav.PlannedRoute;var last=nav.Router.edges[route.edges.Last()];Place(nav,last,last.to==nav.destinationId?last.Length:0);nav.EvaluateProgress();return;}
+            if(name=="Route deviation"){var alternative=nav.Router.Alternatives(junction,incoming.id,nav.destinationId).Last();var edge=nav.Router.edges[alternative.edges[0]];Place(nav,edge,edge.from==junction?20:edge.Length-20);return;}
+            var calm=nav.Router.edges.Values.Where(e=>e.usable).Select(e=>new{edge=e,arc=TrailPolyline.Project(e.points,nav.checkInPosition,out float lateral),distance=lateral}).OrderBy(e=>e.distance).First();Place(nav,calm.edge,calm.arc);
+            if(name=="Mood/fatigue checkpoint"){nav.checkInEnabled=true;nav.OpenQuestionnaire(true);}
+            if(name=="Mountain visibility"||name=="Nature visibility"){var source=nav.GetComponent<UnifiedInformationPresenter>().sources[0];var feature=source.Landmarks.Where(l=>name.StartsWith("Mountain")?l.informationCategory==InformationCategory.Peak:l.category=="Lake").OrderBy(l=>Vector3.Distance(l.position,nav.motor.transform.position)).First();if(name=="Nature visibility"){var incident=nav.Router.Incident(feature.id).FirstOrDefault();if(incident!=null)Place(nav,incident,incident.from==feature.id?Mathf.Min(25,incident.Length*.3f):Mathf.Max(0,incident.Length-25));}Aim(nav,feature.position+Vector3.up);}
+        }
+        public static void Aim(DestinationNavigation nav,Vector3 target){bool running=nav.motor.enabled;nav.motor.enabled=false;var camera=Camera.main;Vector3 d=(target-camera.transform.position).normalized;nav.motor.transform.rotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(d,Vector3.up));nav.motor.cameraRoot.localRotation=Quaternion.Euler(-Mathf.Asin(d.y)*Mathf.Rad2Deg,0,0);nav.motor.enabled=running;if(running)nav.motor.CaptureCursor();}
+    }
+}
+
+#endif

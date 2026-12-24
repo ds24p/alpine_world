@@ -1,0 +1,61 @@
+{
+  "Terrain": {
+    "count": 16,
+    "unchanged": true
+  },
+  "TerrainCollider": {
+    "count": 16,
+    "unchanged": true
+  },
+  "RenderSettings": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Light": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Camera": {
+    "count": 1,
+    "unchanged": true
+  },
+  "CharacterController": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Alpine.PhaseB.HikingNetwork": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Alpine.TrailGraph": {
+    "count": 1,
+    "unchanged": true
+  },
+  "Alpine.Expansion.ExpandedWorld": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Exploration.HikingFirstPersonController": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Exploration.GroundedPlayerSpawn": {
+    "count": 1,
+    "unchanged": true
+  },
+  "AdaptiveAR.Exploration.HikingSpawnPoint": {
+    "count": 1,
+    "unchanged": true
+  },
+  "changedSceneDocuments": [
+    {
+      "id": "1051717275",
+      "class": "AdaptiveAR.Spatial::AdaptiveAR.Spatial.InformationDensityController"
+    }
+  ],
+  "addedSceneDocuments": 0,
+  "assetFilesChecked": 126,
+  "changedAssets": [],
+  "controllerSettingsPreserved": true,
+  "serializedWalkingSpeed": "8"
+}

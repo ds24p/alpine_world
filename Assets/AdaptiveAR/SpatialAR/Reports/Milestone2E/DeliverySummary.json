@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "file": "Phase0-Runtime.txt",
+      "assertions": 32,
+      "failures": 0
+    },
+    {
+      "file": "Phase1.txt",
+      "assertions": 57,
+      "failures": 0
+    },
+    {
+      "file": "Phase2.txt",
+      "assertions": 14,
+      "failures": 0
+    },
+    {
+      "file": "Phase3.txt",
+      "assertions": 20,
+      "failures": 0
+    },
+    {
+      "file": "Phase4.txt",
+      "assertions": 76,
+      "failures": 0
+    },
+    {
+      "file": "Phase5.txt",
+      "assertions": 16,
+      "failures": 0
+    },
+    {
+      "file": "Phase6.txt",
+      "assertions": 110,
+      "failures": 0
+    }
+  ],
+  "allPhaseChecksPassed": true,
+  "preservedAssets": 126,
+  "changedBaselineAssets": [],
+  "settingsFilesChecked": 28,
+  "settingsUnchanged": true,
+  "logsPassed": true,
+  "scene": "Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity",
+  "backup": "Milestone2EBackup"
+}

@@ -1,0 +1,7 @@
+Scene: Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+File fingerprints checked: 159
+Changed terrain/dependency/config/unrelated-scene files: 0
+
+Trail nodes, edges, IDs, control points identical: True
+Lake/landmark/corridor/drainage data identical: True
+Shared Terrain height mismatch m: 0

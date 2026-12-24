@@ -1,0 +1,138 @@
+PASS Walking speed remains 8 m/s
+PASS Same J01 configuration
+PASS Actual WASD still moves
+PASS Mouse look remains functional
+PASS Gravity/collision remain functional while cursor released
+PASS J01 active at 19,5 m (1600, 1000)
+PASS Both real outgoing edges retained
+PASS Projected label bounds trail-39751-59200-7833FAD9
+PASS Visible label trail-39751-59200-7833FAD9
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Projected label bounds trail-39751-73634-60866A26
+PASS Visible label trail-39751-73634-60866A26
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Comparable text prominence
+PASS Both label rectangles remain separated
+PASS Anchors stay fixed through head rotation
+PASS Rotated-view size clamp
+PASS Rotated-view size clamp
+PASS J01 active at 10 m (1600, 1000)
+PASS Both real outgoing edges retained
+PASS Projected label bounds trail-39751-59200-7833FAD9
+PASS Visible label trail-39751-59200-7833FAD9
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Projected label bounds trail-39751-73634-60866A26
+PASS Visible label trail-39751-73634-60866A26
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Comparable text prominence
+PASS Both label rectangles remain separated
+PASS Anchors stay fixed through head rotation
+PASS Rotated-view size clamp
+PASS J01 active at 4 m (1600, 1000)
+PASS Both real outgoing edges retained
+PASS Projected label bounds trail-39751-59200-7833FAD9
+PASS Visible label trail-39751-59200-7833FAD9
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Projected label bounds trail-39751-73634-60866A26
+PASS Visible label trail-39751-73634-60866A26
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Comparable text prominence
+PASS Both label rectangles remain separated
+PASS Anchors stay fixed through head rotation
+PASS No duplicate context activation while approaching
+PASS J01 active at 19,5 m (960, 600)
+PASS Both real outgoing edges retained
+PASS Projected label bounds trail-39751-59200-7833FAD9
+PASS Visible label trail-39751-59200-7833FAD9
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Projected label bounds trail-39751-73634-60866A26
+PASS Visible label trail-39751-73634-60866A26
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Comparable text prominence
+PASS Both label rectangles remain separated
+PASS Anchors stay fixed through head rotation
+PASS Rotated-view size clamp
+PASS Rotated-view size clamp
+PASS J01 active at 10 m (960, 600)
+PASS Both real outgoing edges retained
+PASS Projected label bounds trail-39751-59200-7833FAD9
+PASS Visible label trail-39751-59200-7833FAD9
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Projected label bounds trail-39751-73634-60866A26
+PASS Visible label trail-39751-73634-60866A26
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Comparable text prominence
+PASS Both label rectangles remain separated
+PASS Anchors stay fixed through head rotation
+PASS Rotated-view size clamp
+PASS J01 active at 4 m (960, 600)
+PASS Both real outgoing edges retained
+PASS Projected label bounds trail-39751-59200-7833FAD9
+PASS Visible label trail-39751-59200-7833FAD9
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Projected label bounds trail-39751-73634-60866A26
+PASS Visible label trail-39751-73634-60866A26
+PASS No technical naming in ordinary label
+PASS Actual destination name retained
+PASS Yaw-only upright billboard
+PASS World branch anchor preserved
+PASS Above-trail arrow keeps actual heading
+PASS Comparable text prominence
+PASS Both label rectangles remain separated
+PASS Anchors stay fixed through head rotation
+PASS No duplicate context activation while approaching
+PASS Gaze selects correct branch
+PASS Subtle E hint visible
+PASS E opens correct route metadata
+PASS Card pose stays world-stable through head turn
+PASS Card does not follow walking
+PASS E explicitly brings card back
+PASS Recenter preserves all selected metrics
+PASS Escape closes card without releasing cursor
+PASS Next Escape releases cursor
+PASS Context exit hides labels
+PASS Hysteresis and pooling preserved

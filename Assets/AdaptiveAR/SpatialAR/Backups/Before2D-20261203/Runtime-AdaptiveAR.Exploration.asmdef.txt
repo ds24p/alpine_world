@@ -1,0 +1,6 @@
+{
+  "name": "AdaptiveAR.Exploration",
+  "rootNamespace": "AdaptiveAR.Exploration",
+  "references": ["Unity.InputSystem"],
+  "autoReferenced": true
+}

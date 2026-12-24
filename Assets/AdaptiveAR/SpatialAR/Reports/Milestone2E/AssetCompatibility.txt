@@ -1,0 +1,96 @@
+Unity 6000.3.3f1; pipeline PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset)
+PACK Assets/TerrainDemoScene_URP
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Bush.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Bush_Dry.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Bush_Red.mat shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Bush_Twig.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Fern.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Grass_A.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Grass_C.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Grass_Dry.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Heather.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Details/Materials/Shrub.asset shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Materials/Rock_A.mat shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Materials/Rock_B.mat shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Materials/Rock_C.mat shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Materials/Rock_D.mat shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Materials/Rock_Overgrown_A.mat shader=Shader Graphs/Rock supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Materials/Rock_Overgrown_B.mat shader=Shader Graphs/Rock supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Materials/Rock_Overgrown_C.mat shader=Shader Graphs/Rock supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Materials/Rock_Overgrown_D.mat shader=Shader Graphs/Rock supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Models/Rock_Overgrown_A.FBX shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Models/Rock_Overgrown_B.FBX shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Rocks/Models/Rock_Overgrown_C.FBX shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Skybox/Materials/Sky.mat shader=Skybox/Cubemap supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Skybox/Materials/SkyboxHorizon_Mat.mat shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Conifer/Materials/Conifer_Bark.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Bark supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Conifer/Materials/Conifer_Billboard.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Conifer/Materials/Conifer_Branches.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Conifer/Materials/Conifer_Cap.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Bark supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Cypress/Materials/Cypress_Bark.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Bark supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Cypress/Materials/Cypress_Forest_Desktop.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Cypress/Materials/Cypress_Forest_Desktop_Billboard.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_A/Materials/Pine_A.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_A/Materials/Pine_A_Bark.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Bark supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_A/Materials/Pine_A_Billboard.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_B/Materials/Pine_B.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_B/Materials/Pine_B_Bark.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Bark supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_B/Materials/Pine_B_Billboard.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_C/Materials/Pine_C.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_C/Materials/Pine_C_Bark.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Bark supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_C/Materials/Pine_C_Billboard.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_D/Materials/Pine_D.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_D/Materials/Pine_D_Bark.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Bark supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_D/Materials/Pine_D_Billboard.mat shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Prefabs/Water/Materials/WaterDepthBased.mat shader=Shader Graphs/WaterDepthBased supported=True
+MATERIAL Assets/TerrainDemoScene_URP/ShaderGraphs/Rock.shadergraph shader=Shader Graphs/Rock supported=True
+MATERIAL Assets/TerrainDemoScene_URP/ShaderGraphs/SmallCliff.shadergraph shader=Shader Graphs/SmallCliff supported=True
+MATERIAL Assets/TerrainDemoScene_URP/ShaderGraphs/SpeedTreeURP_Bark.shadergraph shader=Universal Render Pipeline/Nature/SpeedTreeURP_Bark supported=True
+MATERIAL Assets/TerrainDemoScene_URP/ShaderGraphs/SpeedTreeURP_Branch.shadergraph shader=Universal Render Pipeline/Nature/SpeedTreeURP_Branch supported=True
+MATERIAL Assets/TerrainDemoScene_URP/ShaderGraphs/TerrainGrass.shadergraph shader=Shader Graphs/TerrainGrass supported=True
+MATERIAL Assets/TerrainDemoScene_URP/ShaderGraphs/WaterDepthBased.shadergraph shader=Shader Graphs/WaterDepthBased supported=True
+MATERIAL Assets/TerrainDemoScene_URP/Terrain/Materials/TerrainLit.mat shader=Universal Render Pipeline/Terrain/Lit supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Fonts/InterBold.asset shader=TextMeshPro/Distance Field supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Fonts/InterBold.otf shader=GUI/Text Shader supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Fonts/InterRegular.asset shader=TextMeshPro/Distance Field supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Fonts/InterRegular.otf shader=GUI/Text Shader supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Fonts/LiberationSans.ttf shader=GUI/Text Shader supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat shader=TextMeshPro/Mobile/Distance Field supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset shader=TextMeshPro/Mobile/Distance Field supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat shader=TextMeshPro/Mobile/Distance Field supported=True
+MATERIAL Assets/TerrainDemoScene_URP/TextMeshPro/Resources/Fonts & Materials/LiberationSans SDF.asset shader=TextMeshPro/Mobile/Distance Field supported=True
+PACK Assets/Cozy Mountain Cabin
+MATERIAL Assets/Cozy Mountain Cabin/Demo/Materials/floor.mat shader=Standard supported=True
+MATERIAL Assets/Cozy Mountain Cabin/Models/Materials/curtain_mat.mat shader=Standard supported=True
+MATERIAL Assets/Cozy Mountain Cabin/Models/Materials/lambert1.mat shader=Standard supported=True
+MATERIAL Assets/Cozy Mountain Cabin/Models/Materials/lamp_mat.mat shader=Standard supported=True
+MATERIAL Assets/Cozy Mountain Cabin/Models/Materials/vertical_woods_mat.mat shader=Standard supported=True
+MATERIAL Assets/Cozy Mountain Cabin/Models/Materials/walls_mat.mat shader=Standard supported=True
+MATERIAL Assets/Cozy Mountain Cabin/Models/Materials/windows_door_glass_mat.mat shader=Standard supported=True
+MATERIAL Assets/Cozy Mountain Cabin/Models/Materials/windows_door_mat.mat shader=Standard supported=True
+PACK Assets/Goat
+MATERIAL Assets/Goat/Animals/Goat/Materials/Built-in/Color Variants/Black_White/Goat_00_Body.mat shader=Standard (Specular setup) supported=True
+MATERIAL Assets/Goat/Animals/Goat/Materials/Built-in/Color Variants/Black_White/Goat_00_Fur.mat shader=Realistic Farm Animals Goat Demo/Built-in/Fur/Shell supported=True
+MATERIAL Assets/Goat/Animals/Goat/Materials/Built-in/Color Variants/Black_White/Goat_00_Mobile.mat shader=Standard (Specular setup) supported=True
+MATERIAL Assets/Goat/Animals/Goat/Materials/HDRP/Color Variants/Black_White/Goat_00_Body.mat shader=Hidden/InternalErrorShader supported=False
+MATERIAL Assets/Goat/Animals/Goat/Materials/HDRP/Color Variants/Black_White/Goat_00_Fur.mat shader=Realistic Farm Animals Goat Demo/Fur/Shell supported=True
+MATERIAL Assets/Goat/Animals/Goat/Materials/HDRP/Color Variants/Black_White/Goat_00_Mobile.mat shader=Hidden/InternalErrorShader supported=False
+MATERIAL Assets/Goat/Animals/Goat/Materials/URP/Color Variants/Black_White/Goat_00_Body.mat shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/Goat/Animals/Goat/Materials/URP/Color Variants/Black_White/Goat_00_Fur.mat shader=Realistic Farm Animals Goat Demo/Fur/Shell supported=True
+MATERIAL Assets/Goat/Animals/Goat/Materials/URP/Color Variants/Black_White/Goat_00_Mobile.mat shader=Universal Render Pipeline/Simple Lit supported=True
+MATERIAL Assets/Goat/Animals/Goat/Meshes/Source/Goat.fbx shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/Goat/Demo/Materials/Built-in/Champagne metal.mat shader=Standard supported=True
+MATERIAL Assets/Goat/Demo/Materials/Built-in/Midnight ceramic.mat shader=Standard supported=True
+MATERIAL Assets/Goat/Demo/Materials/Built-in/Warm limestone.mat shader=Standard supported=True
+MATERIAL Assets/Goat/Demo/Materials/HDRP/Midnight ceramic.mat shader=Hidden/InternalErrorShader supported=False
+MATERIAL Assets/Goat/Demo/Materials/URP/Champagne metal.mat shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/Goat/Demo/Materials/URP/Midnight ceramic.mat shader=Universal Render Pipeline/Lit supported=True
+MATERIAL Assets/Goat/Demo/Materials/URP/Warm limestone.mat shader=Universal Render Pipeline/Lit supported=True
+PREFAB Rocks/Rock_A_01 bounds=(0.80, 1.10, 0.57) colliders=0 renderers=5 triangles(all LOD)=15096 missingScripts=0 nullMaterials=0
+PREFAB Rocks/Rock_B_01 bounds=(1.18, 0.47, 0.98) colliders=0 renderers=5 triangles(all LOD)=16962 missingScripts=0 nullMaterials=0
+PREFAB Rocks/Rock_C_01 bounds=(0.78, 0.38, 0.86) colliders=0 renderers=5 triangles(all LOD)=5770 missingScripts=0 nullMaterials=0
+PREFAB Details/Bush_A bounds=(0.59, 0.88, 0.69) colliders=0 renderers=1 triangles(all LOD)=362 missingScripts=0 nullMaterials=0
+PREFAB Details/Grass_A bounds=(0.31, 0.30, 0.32) colliders=0 renderers=1 triangles(all LOD)=128 missingScripts=0 nullMaterials=0
+PREFAB Details/Heather_A bounds=(1.10, 1.00, 1.03) colliders=0 renderers=1 triangles(all LOD)=268 missingScripts=0 nullMaterials=0
+PREFAB Trees/Conifer/Conifer bounds=(14.31, 29.42, 13.61) colliders=1 renderers=4 triangles(all LOD)=19062 missingScripts=0 nullMaterials=0
+PREFAB Trees/Pines/Pine_A/Pine_A bounds=(6.58, 29.02, 7.42) colliders=1 renderers=4 triangles(all LOD)=4774 missingScripts=0 nullMaterials=0

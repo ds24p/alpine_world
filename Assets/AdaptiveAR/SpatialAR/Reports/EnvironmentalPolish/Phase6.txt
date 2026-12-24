@@ -1,0 +1,112 @@
+PASS Visible peaks position 1 level 3
+PASS Trail clearance summit-b position 1 level 3
+PASS Screen bounds summit-b
+PASS Trail clearance summit-c position 1 level 3
+PASS Screen bounds summit-c
+PASS Trail clearance summit-e position 1 level 3
+PASS Screen bounds summit-e
+PASS Trail clearance summit-g position 1 level 3
+PASS Screen bounds summit-g
+PASS Trail clearance summit-h position 1 level 3
+PASS Screen bounds summit-h
+PASS Visible peaks position 1 level 4
+PASS Trail clearance summit-b position 1 level 4
+PASS Screen bounds summit-b
+PASS Trail clearance summit-c position 1 level 4
+PASS Screen bounds summit-c
+PASS Trail clearance summit-e position 1 level 4
+PASS Screen bounds summit-e
+PASS Trail clearance summit-g position 1 level 4
+PASS Screen bounds summit-g
+PASS Trail clearance summit-h position 1 level 4
+PASS Screen bounds summit-h
+PASS Visible peaks position 1 level 5
+PASS Trail clearance summit-b position 1 level 5
+PASS Screen bounds summit-b
+PASS Trail clearance summit-c position 1 level 5
+PASS Screen bounds summit-c
+PASS Trail clearance summit-e position 1 level 5
+PASS Screen bounds summit-e
+PASS Trail clearance summit-g position 1 level 5
+PASS Screen bounds summit-g
+PASS Trail clearance summit-h position 1 level 5
+PASS Screen bounds summit-h
+PASS Visible peaks position 2 level 3
+PASS Trail clearance summit-f position 2 level 3
+PASS Screen bounds summit-f
+PASS Visible peaks position 2 level 4
+PASS Trail clearance summit-f position 2 level 4
+PASS Screen bounds summit-f
+PASS Visible peaks position 2 level 5
+PASS Trail clearance summit-f position 2 level 5
+PASS Screen bounds summit-f
+PASS Visible peaks position 3 level 3
+PASS Trail clearance summit-a position 3 level 3
+PASS Screen bounds summit-a
+PASS Trail clearance summit-d position 3 level 3
+PASS Screen bounds summit-d
+PASS Visible peaks position 3 level 4
+PASS Trail clearance summit-a position 3 level 4
+PASS Screen bounds summit-a
+PASS Trail clearance summit-d position 3 level 4
+PASS Screen bounds summit-d
+PASS Visible peaks position 3 level 5
+PASS Trail clearance summit-a position 3 level 5
+PASS Screen bounds summit-a
+PASS Trail clearance summit-d position 3 level 5
+PASS Screen bounds summit-d
+PASS First-person W input moves grounded controller
+PASS Manual normalized wheel after tester
+PASS Correctable normalized wheel after tester
+PASS Automatic wheel rejection
+PASS Visible summit available for occlusion test
+PASS Foreground collider occludes summit
+PASS Summit restored after occluder removal
+PASS Summit detail retained
+PASS Existing nature cards retained
+PASS Real route alternative retained
+PASS Existing check-in retained
+PASS Destination arrival retained
+Presenter refresh mean (20 calls): 10,07 ms; not an FPS benchmark
+PASS Filter disabled; retained for comparisons
+PASS Walking speed
+PASS On-trail warning absent
+PASS Free filter accepts off-corridor displacement
+PASS Free movement beyond corridor
+PASS Warning appears after departure
+PASS Destination and route retained
+PASS Off-trail route metrics withheld
+PASS Return bearing references connected network
+PASS Terrain collider supports walker
+PASS Solid scenery collision retained
+PASS Returning dismisses warning
+PASS Normal route guidance resumes
+PASS Departure and return logged
+PASS Five authored hours
+PASS Hour temperature condition 1
+PASS Hour temperature condition 2
+PASS Hour temperature condition 3
+PASS Hour temperature condition 4
+PASS Hour temperature condition 5
+PASS Density hourly columns 1
+PASS Icon-condition consistency 1
+PASS Current weather density 1
+PASS Density hourly columns 2
+PASS Icon-condition consistency 2
+PASS Current weather density 2
+PASS Density hourly columns 3
+PASS Icon-condition consistency 3
+PASS Current weather density 3
+PASS Density hourly columns 4
+PASS Icon-condition consistency 4
+PASS Logged outlook matches visible hours 4
+PASS Current weather density 4
+PASS Density hourly columns 5
+PASS Icon-condition consistency 5
+PASS Logged outlook matches visible hours 5
+PASS Current weather density 5
+PASS H uses existing weather inspection
+PASS Full outlook on demand at Level 1
+PASS One-time introduction simulation disclosure
+PASS Weather provenance logged
+Assertions: 110; failures: 0

@@ -1,0 +1,74 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+namespace AdaptiveAR.Spatial
+{
+    [DefaultExecutionOrder(50)] public sealed class SpatialAnnotationPresenter : MonoBehaviour
+    {
+        public JunctionContextDetector context;
+        public SpatialAnnotationPlacement placement;
+        public Camera viewer;
+        public RouteDetailCard details;
+        public Material lineMaterial;
+        public Color accent=new Color(.43f,.83f,.76f,.9f);
+        [Range(.35f,.95f)] public float opacity=.8f;
+        public float nominalWorldWidth=2.2f,minimumPixelWidth=155,maximumPixelWidth=210,maximumVisibilityDistance=45,minimumVisibilityDistance=2.5f;
+        public float maximumLayoutLift=.65f;
+        public bool terrainOcclusion=true;
+        public IReadOnlyList<SpatialRouteLabel> Labels=>pool;
+        public int CreatedLabelCount {get;private set;}
+        readonly List<SpatialRouteLabel> pool=new List<SpatialRouteLabel>();
+        Transform worldRoot;
+        void OnEnable(){context.Entered+=Enter;context.Exited+=Leave;if(context.Current!=null)Enter();}
+        void OnDisable(){if(context){context.Entered-=Enter;context.Exited-=Leave;}Leave();}
+        void Enter()
+        {
+            if(!worldRoot){worldRoot=new GameObject("World anchored route annotations").transform;worldRoot.SetParent(transform,false);}
+            var routes=context.Outgoing().ToList();for(int i=0;i<routes.Count;i++)
+            {
+                if(i==pool.Count)pool.Add(Create());var v=pool[i];v.data=routes[i];v.root.name="AR branch — "+v.data.edgeId;v.anchor=placement.Position(v.data,out v.surface,out v.tangent,out v.resolved);v.root.transform.position=v.anchor;
+                var name=v.panel.Find("Destination").GetComponent<UnityEngine.UI.Text>();name.text=v.data.title.Replace(" — ","\n");v.panel.Find("Branch identifier").GetComponent<UnityEngine.UI.Text>().text="Branch "+(char)('A'+i);v.root.SetActive(true);v.layoutLift=0;v.panel.localScale=Vector3.one*.005f;v.SetTarget(false,opacity);
+            }
+            for(int i=routes.Count;i<pool.Count;i++)pool[i].root.SetActive(false);
+        }
+        SpatialRouteLabel Create()
+        {
+            var v=new SpatialRouteLabel();v.root=new GameObject("Spatial route label");v.root.transform.SetParent(worldRoot,false);
+            v.panel=MinimalARWidgets.Panel("Billboard label",v.root.transform,new Vector2(420,132),new Color(.055f,.095f,.105f,opacity),out v.background);
+            v.group=v.panel.gameObject.AddComponent<CanvasGroup>();
+            var arrowRect=MinimalARWidgets.Rect("Directional bearing glyph",v.panel,new Vector2(40,40),new Vector2(-175,24));v.bearing=arrowRect.gameObject.AddComponent<DirectionArrowGraphic>();v.bearing.color=accent;v.bearing.raycastTarget=false;
+            var text=MinimalARWidgets.Text("Destination",v.panel,new Vector2(314,65),new Vector2(32,24),34,new Color(.95f,.97f,.96f));text.resizeTextForBestFit=true;text.resizeTextMinSize=28;text.resizeTextMaxSize=34;
+            MinimalARWidgets.Text("Branch identifier",v.panel,new Vector2(170,28),new Vector2(-97,-26),22,new Color(.7f,.78f,.77f));
+            v.hint=MinimalARWidgets.Text("Target hint",v.panel,new Vector2(190,28),new Vector2(90,-26),23,accent,UnityEngine.TextAnchor.MiddleRight);
+            var strip=MinimalARWidgets.Rect("Quiet accent",v.panel,new Vector2(3,78),new Vector2(-202,10));var image=strip.gameObject.AddComponent<UnityEngine.UI.Image>();image.color=accent;image.raycastTarget=false;
+            v.arrow=Line("Actual outgoing trail direction",v.root.transform,.026f);v.leader=Line("Anchor leader",v.root.transform,.009f);v.leader.enabled=false;CreatedLabelCount++;return v;
+        }
+        LineRenderer Line(string name,Transform parent,float width)
+        {var r=new GameObject(name).AddComponent<LineRenderer>();r.transform.SetParent(parent,false);r.sharedMaterial=lineMaterial;r.useWorldSpace=true;r.widthMultiplier=width;r.numCapVertices=2;r.numCornerVertices=2;r.startColor=r.endColor=accent;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;return r;}
+        void Leave(){foreach(var v in pool)if(v.root)v.root.SetActive(false);if(details)details.Close();}
+        void LateUpdate()
+        {
+            if(!viewer||context.Current==null)return;var screenRects=new List<Rect>();
+            foreach(var v in pool)
+            {
+                if(!v.root.activeSelf)continue;Vector3 screen=viewer.WorldToViewportPoint(v.anchor);float distance=Vector3.Distance(viewer.transform.position,v.anchor);
+                bool visible=screen.z>0&&screen.x>.025f&&screen.x<.975f&&screen.y>.025f&&screen.y<.975f&&distance>=minimumVisibilityDistance&&distance<=maximumVisibilityDistance;
+                if(visible&&terrainOcclusion)foreach(var hit in Physics.RaycastAll(viewer.transform.position,(v.anchor-viewer.transform.position).normalized,distance-.12f,placement.surfaceMask,QueryTriggerInteraction.Ignore)){if(placement.ignoredPlayer&&hit.transform.IsChildOf(placement.ignoredPlayer))continue;visible=false;break;}
+                v.visible=visible;v.panel.gameObject.SetActive(visible);v.arrow.enabled=visible;v.leader.enabled=false;if(!visible)continue;
+                v.group.alpha=details && details.IsOpen ? .28f : 1f;
+                float perPixel=2*distance*Mathf.Tan(viewer.fieldOfView*.5f*Mathf.Deg2Rad)/Mathf.Max(1,viewer.pixelHeight);
+                float width=Mathf.Clamp(nominalWorldWidth,minimumPixelWidth*perPixel,maximumPixelWidth*perPixel);float scale=width/420;
+                v.panel.localScale=Vector3.one*Mathf.Lerp(v.panel.localScale.x,scale,1-Mathf.Exp(-16*Time.unscaledDeltaTime));
+                v.layoutLift=0;v.panel.position=v.anchor+Vector3.up*.3f;v.panel.rotation=Quaternion.LookRotation(v.panel.position-viewer.transform.position,viewer.transform.up);
+                Rect rect=ScreenRect(v.panel);for(int step=0;step<4&&screenRects.Any(r=>r.Overlaps(rect));step++){v.layoutLift=Mathf.Min(maximumLayoutLift,v.layoutLift+.18f);v.panel.position=v.anchor+Vector3.up*(.3f+v.layoutLift);rect=ScreenRect(v.panel);}
+                screenRects.Add(rect);if(v.layoutLift>.01f){v.leader.enabled=true;v.leader.positionCount=2;v.leader.SetPosition(0,v.anchor);v.leader.SetPosition(1,v.panel.position-Vector3.up*.1f);}
+                if(rect.xMin<4||rect.xMax>viewer.pixelWidth-4||rect.yMin<4||rect.yMax>viewer.pixelHeight-4){v.visible=false;v.panel.gameObject.SetActive(false);v.arrow.enabled=false;v.leader.enabled=false;continue;}
+                Vector3 tangent=Vector3.ProjectOnPlane(v.tangent,Vector3.up).normalized,side=Vector3.Cross(Vector3.up,tangent);
+                v.bearing.SetDirection(new Vector2(Vector3.Dot(tangent,Vector3.ProjectOnPlane(viewer.transform.right,Vector3.up).normalized),Vector3.Dot(tangent,Vector3.ProjectOnPlane(viewer.transform.forward,Vector3.up).normalized)));
+                float length=Mathf.Min(.95f,perPixel*48);Vector3 center=v.anchor-Vector3.up*.35f,tip=center+tangent*length*.5f;v.arrow.widthMultiplier=Mathf.Clamp(perPixel*1.2f,.012f,.032f);v.arrow.positionCount=5;v.arrow.SetPositions(new[]{center-tangent*length*.5f,tip,tip-tangent*length*.25f+side*length*.18f,tip,tip-tangent*length*.25f-side*length*.18f});
+            }
+        }
+        public Rect ScreenRect(RectTransform panel)
+        {var corners=new Vector3[4];panel.GetWorldCorners(corners);Vector2 min=new Vector2(float.PositiveInfinity,float.PositiveInfinity),max=new Vector2(float.NegativeInfinity,float.NegativeInfinity);foreach(var corner in corners){Vector3 p=viewer.WorldToScreenPoint(corner);min=Vector2.Min(min,p);max=Vector2.Max(max,p);}return Rect.MinMaxRect(min.x-3,min.y-3,max.x+3,max.y+3);}
+    }
+}

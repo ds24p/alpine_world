@@ -1,0 +1,77 @@
+PASS Dedicated decoration layer exists
+PASS Corridor clear 2E Trees/Conifer/Conifer 0
+PASS Materials resolved 2E Trees/Conifer/Conifer 0
+PASS Placed on terrain 2E Trees/Conifer/Conifer 0
+PASS Corridor clear 2E Details/Grass_A 1
+PASS Materials resolved 2E Details/Grass_A 1
+PASS Placed on terrain 2E Details/Grass_A 1
+PASS Corridor clear 2E Details/Heather_A 2
+PASS Materials resolved 2E Details/Heather_A 2
+PASS Placed on terrain 2E Details/Heather_A 2
+PASS Corridor clear 2E Rocks/Rock_B_01 3
+PASS Materials resolved 2E Rocks/Rock_B_01 3
+PASS Placed on terrain 2E Rocks/Rock_B_01 3
+PASS Corridor clear 2E Details/Grass_A 4
+PASS Materials resolved 2E Details/Grass_A 4
+PASS Placed on terrain 2E Details/Grass_A 4
+PASS Corridor clear 2E Details/Heather_A 5
+PASS Materials resolved 2E Details/Heather_A 5
+PASS Placed on terrain 2E Details/Heather_A 5
+PASS Corridor clear 2E Rocks/Rock_C_01 6
+PASS Materials resolved 2E Rocks/Rock_C_01 6
+PASS Placed on terrain 2E Rocks/Rock_C_01 6
+PASS Corridor clear 2E Details/Grass_A 7
+PASS Materials resolved 2E Details/Grass_A 7
+PASS Placed on terrain 2E Details/Grass_A 7
+PASS Corridor clear 2E Trees/Conifer/Conifer 8
+PASS Materials resolved 2E Trees/Conifer/Conifer 8
+PASS Placed on terrain 2E Trees/Conifer/Conifer 8
+PASS Corridor clear 2E Rocks/Rock_A_01 9
+PASS Materials resolved 2E Rocks/Rock_A_01 9
+PASS Placed on terrain 2E Rocks/Rock_A_01 9
+PASS Corridor clear 2E Details/Grass_A 10
+PASS Materials resolved 2E Details/Grass_A 10
+PASS Placed on terrain 2E Details/Grass_A 10
+PASS Corridor clear 2E Details/Heather_A 11
+PASS Materials resolved 2E Details/Heather_A 11
+PASS Placed on terrain 2E Details/Heather_A 11
+PASS Corridor clear 2E Rocks/Rock_B_01 12
+PASS Materials resolved 2E Rocks/Rock_B_01 12
+PASS Placed on terrain 2E Rocks/Rock_B_01 12
+PASS Corridor clear 2E Details/Grass_A 13
+PASS Materials resolved 2E Details/Grass_A 13
+PASS Placed on terrain 2E Details/Grass_A 13
+PASS Corridor clear 2E Details/Heather_A 14
+PASS Materials resolved 2E Details/Heather_A 14
+PASS Placed on terrain 2E Details/Heather_A 14
+PASS Corridor clear 2E Rocks/Rock_C_01 15
+PASS Materials resolved 2E Rocks/Rock_C_01 15
+PASS Placed on terrain 2E Rocks/Rock_C_01 15
+PASS Corridor clear 2E Trees/Conifer/Conifer 16
+PASS Materials resolved 2E Trees/Conifer/Conifer 16
+PASS Placed on terrain 2E Trees/Conifer/Conifer 16
+PASS Corridor clear 2E Details/Heather_A 17
+PASS Materials resolved 2E Details/Heather_A 17
+PASS Placed on terrain 2E Details/Heather_A 17
+PASS Corridor clear 2E Rocks/Rock_A_01 18
+PASS Materials resolved 2E Rocks/Rock_A_01 18
+PASS Placed on terrain 2E Rocks/Rock_A_01 18
+PASS Corridor clear 2E Details/Grass_A 19
+PASS Materials resolved 2E Details/Grass_A 19
+PASS Placed on terrain 2E Details/Grass_A 19
+PASS Corridor clear 2E Details/Heather_A 20
+PASS Materials resolved 2E Details/Heather_A 20
+PASS Placed on terrain 2E Details/Heather_A 20
+PASS Corridor clear 2E Rocks/Rock_B_01 21
+PASS Materials resolved 2E Rocks/Rock_B_01 21
+PASS Placed on terrain 2E Rocks/Rock_B_01 21
+PASS Corridor clear 2E Details/Grass_A 22
+PASS Materials resolved 2E Details/Grass_A 22
+PASS Placed on terrain 2E Details/Grass_A 22
+PASS Corridor clear 2E Details/Heather_A 23
+PASS Materials resolved 2E Details/Heather_A 23
+PASS Placed on terrain 2E Details/Heather_A 23
+PASS New scenery joins environmental information
+PASS Decorations do not determine off-trail membership
+PASS Scenery detail card uses real source
+Assertions: 76; failures: 0

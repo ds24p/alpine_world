@@ -1,0 +1,65 @@
+{
+  "Terrain": {
+    "unchanged": true,
+    "count": 16
+  },
+  "TerrainCollider": {
+    "unchanged": true,
+    "count": 16
+  },
+  "RenderSettings": {
+    "unchanged": true,
+    "count": 1
+  },
+  "Light": {
+    "unchanged": true,
+    "count": 1
+  },
+  "Camera": {
+    "unchanged": true,
+    "count": 1
+  },
+  "CharacterController": {
+    "unchanged": true,
+    "count": 1
+  },
+  "Alpine.PhaseB.HikingNetwork": {
+    "unchanged": true,
+    "count": 1
+  },
+  "Alpine.TrailGraph": {
+    "unchanged": true,
+    "count": 1
+  },
+  "Alpine.Expansion.ExpandedWorld": {
+    "unchanged": true,
+    "count": 1
+  },
+  "AdaptiveAR.Exploration.HikingFirstPersonController": {
+    "unchanged": true,
+    "count": 1
+  },
+  "AdaptiveAR.Exploration.GroundedPlayerSpawn": {
+    "unchanged": true,
+    "count": 1
+  },
+  "AdaptiveAR.Exploration.HikingSpawnPoint": {
+    "unchanged": true,
+    "count": 1
+  },
+  "changedSceneDocuments": [
+    {
+      "class": "AdaptiveAR.Spatial::AdaptiveAR.Spatial.RouteDetailCard",
+      "id": "1051717268"
+    },
+    {
+      "class": "AdaptiveAR.Spatial::AdaptiveAR.Spatial.SpatialAnnotationPresenter",
+      "id": "1051717267"
+    },
+    {
+      "class": "AdaptiveAR.Spatial::AdaptiveAR.Spatial.HeadDirectedTargeting",
+      "id": "1051717266"
+    }
+  ],
+  "addedDocuments": []
+}

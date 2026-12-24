@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 48a6d47003874c3dbdcb4eeba5b2cfc5
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Animals/Goat/Materials/URP/Color Variants/Black_White/Goat_00_Fur.mat
+  uploadId: 1056538

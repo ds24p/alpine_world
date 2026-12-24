@@ -1,0 +1,82 @@
+MILESTONE 2E — MANUAL TESTING
+
+Open Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+in Unity 6000.3.3f1. Enter Play and complete the initial mood/fatigue questionnaire.
+Restart Play before participant research; all scenario-test logs are development scoped.
+
+MOVEMENT AND TRAIL WARNING
+WASD moves; mouse looks freely. Click Game View to capture the cursor after using
+an Editor window. Walking speed remains 8 m/s. Leave a marked trail across grass:
+after approximately 0.4 seconds beyond the boundary margin, the red warning appears.
+Return to the same trail: it disappears and existing route metrics resume. Destination
+and route must remain selected. The bearing is a straight line to a connected trail,
+not an assessed walking route. Rocks/trunks block the capsule; small vegetation does not.
+To compare the old restriction, toggle Player > TrailMovementConstraint > Constraint
+Enabled during Play. The movement hook and old implementation are retained.
+
+SUMMITS
+Adaptive AR > Developer Scenario Tester > choose Manual. Choose Mountain visibility,
+or walk and turn naturally. Levels 1–2 omit ambient peaks. Levels 3–5 retain eligible
+in-view, unoccluded peaks without a range or count cutoff. Check the visible trail,
+navigation card, screen edges and leader lines. At higher densities a crowded view
+can condense a label to its name; gaze at it and press E for complete details.
+Rotate away, return, and move behind a terrain ridge: visibility must follow geometry.
+The saved Summits-Position2-Level3.png shows a trail and summit together.
+
+DENSITY INPUT
+Choose Manual; close the tester, click Game View, and wheel up/down: one gesture
+changes one density level, bounded 1–5. Reopen the tester: Active density must agree.
+In UserCorrectableAutomatic the same correction creates a 45-second override.
+In Automatic the wheel is intentionally rejected. Use a fresh Play session for each
+experimental condition. Developer density selection does not train session preferences.
+
+WEATHER
+In Manual, inspect Levels 1–5: navigation only; temperature; temperature/condition;
+current details plus +1/+2 h; current details plus all five upcoming hours.
+The authored temperatures are 13, 14, 13, 11, 10 degrees C, with Sunny, Partly cloudy,
+Cloudy, Rainy, Rainy icons/labels. Press H at any density to open weather details:
+the complete hourly strip appears. Arrow keys page the existing details card;
+E recenters it and Escape closes it. These are simulated study conditions.
+
+DECORATION
+Use Calm walking, then walk along the trail around the check-in area. The scene root
+"Milestone 2E — Trailside sample" contains 24 placed objects along about 48 metres.
+Inspect ground contact, shadows, realistic scale and clear branches. Allow imported
+shaders to finish compiling on a cold machine. Do not distribute scenery more widely
+without reviewing this representative area first. Existing lake and summit cards remain.
+
+ADAPTATION INSPECTOR AND DEMONSTRATIONS
+Open Adaptive AR > Developer Scenario Tester during Play. The inspector reports
+mood, fatigue, navigation context, candidate/applied density, override remaining,
+preference mean/offset and the controller's actual decision explanation.
+The inspector is Editor-only and is absent from participant builds.
+
+Use the six "Adaptation" buttons. Low fatigue (mood 3, fatigue 1) produces candidate 3;
+High fatigue (mood 3, fatigue 5) produces 1. Negative/Positive mood produce 2/4 with
+fatigue 1. Junction priority requires at least 3. Off-trail priority produces 2 once
+departure stabilizes. Observe the 1.5-second candidate hold and up-to-8-second
+automatic cooldown before expecting a new applied level.
+
+Submit development check-in applies actual ratings to DestinationNavigation. In a
+fresh correctable session, scroll to correct density; change ratings during the
+45-second override and verify candidate can change while applied density stays put.
+After expiry the policy resumes. To inspect personalization, make at least three
+accepted upward corrections (lower density via the developer slider between them
+if necessary). The inspector should show mean +1, offset +1. Once the override ends,
+a neutral low-fatigue calm candidate is 4 rather than 3. Rejected/bound gestures
+must not increase the correction count. This is a bounded session heuristic, not MOBO.
+
+OTHER REGRESSIONS AND LOGS
+Exercise Junction J01, Route alternative offer, Mood/fatigue checkpoint, Nature detail
+card and Destination arrival. Route changes still require explicit confirmation.
+Research JSONL remains under Application.persistentDataPath/AdaptiveARResearch.
+Check TRAIL_DEPARTURE/TRAIL_RETURN duration/distance/warning fields, density changes,
+candidate/explanation/preference fields, and weather exposure contents. Do not mix
+developerTriggered=true demonstrations into participant analyses.
+
+AUTOMATED EVIDENCE
+Phase0-Runtime.txt, Phase1.txt through Phase6.txt, Compilation.txt, Preservation.json,
+SettingsPreservation.json, LogValidation.json and the PNG gallery document executed
+checks. ExplorationRefinementProbe and the Editor bridge are development-only.
+The completed automation request is moved out of Temp/Milestone2E/Request.txt at
+handoff so opening/playing the scene does not run a test automatically.

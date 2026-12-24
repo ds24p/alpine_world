@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Alpine World — Environmental and Navigation Visual Polish</title><style>body{margin:40px auto;max-width:1700px;padding:0 24px;font:16px/1.6 system-ui;background:#edf2f0;color:#16372e}h1,h2{line-height:1.2}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0;background:white;border-radius:8px;overflow:hidden}img{width:100%;display:block}figcaption{padding:10px}section{margin:40px 0}a{color:#17665c}.notice{background:#fff;padding:18px;border-left:4px solid #347a65}pre{white-space:pre-wrap}button{padding:8px 16px;cursor:pointer}@media(max-width:850px){.pair{grid-template-columns:1fr}}</style><h1>Alpine World — Environmental and Navigation Visual Polish</h1><p>6 December 2026 · Unity 6000.3.3f1 · URP retained</p><p><a href="Report.txt">Final report</a> · <a href="CompositionValidation.txt">Composition and grounding</a> · <a href="NavigationValidation.txt">Navigation clearance</a> · <a href="TerrainInvestigation.txt">Terrain sources and boundary proposal</a> · <a href="VisualValidation-after.txt">View diagnostics</a> · <a href="PlayModeValidation.txt">Play Mode</a> · <a href="Compilation-Final.txt">Compilation</a> · <a href="Phase6.txt">Research regression</a> · <a href="Phase5.txt">Adaptation regression</a> · <a href="Preservation.json">Preservation</a> · <a href="CameraPoses.json">Camera poses</a></p><div class="notice">Eight original before views and their after views use the same stored walker position, look target, information level and 1600 × 1000 camera output. The additional Open Meadow pair switches the original/composed scenery at one runtime camera pose, using the current annotation code in both frames. Images are genuine Unity output. Geometry-dependent terrain corrections were deferred; unchanged cliff walls and lake-edge aliasing remain visible intentionally. The distant blue horizon is a documented proposal.</div><section><h2>Forest and clearings</h2><div class="pair"><figure><a href="Forest-before.png"><img loading="lazy" src="Forest-before.png" alt="Forest and clearings before"></a><figcaption><b>Before</b> · Forest-before.png</figcaption></figure><figure><a href="Forest-after.png"><img loading="lazy" src="Forest-after.png" alt="Forest and clearings after"></a><figcaption><b>After</b> · Forest-after.png</figcaption></figure></div></section><section><h2>Open meadow: scenery-only comparison</h2><div class="pair"><figure><a href="Open-Meadow-before.png"><img loading="lazy" src="Open-Meadow-before.png" alt="Open meadow: scenery-only comparison before"></a><figcaption><b>Before</b> · Open-Meadow-before.png</figcaption></figure><figure><a href="Open-Meadow-after.png"><img loading="lazy" src="Open-Meadow-after.png" alt="Open meadow: scenery-only comparison after"></a><figcaption><b>After</b> · Open-Meadow-after.png</figcaption></figure></div></section><section><h2>Terrain bench and distant cylindrical silhouettes</h2><div class="pair"><figure><a href="Meadow-before.png"><img loading="lazy" src="Meadow-before.png" alt="Terrain bench and distant cylindrical silhouettes before"></a><figcaption><b>Before</b> · Meadow-before.png</figcaption></figure><figure><a href="Meadow-after.png"><img loading="lazy" src="Meadow-after.png" alt="Terrain bench and distant cylindrical silhouettes after"></a><figcaption><b>After</b> · Meadow-after.png</figcaption></figure></div></section><section><h2>Steep mountain trail</h2><div class="pair"><figure><a href="Rocky-before.png"><img loading="lazy" src="Rocky-before.png" alt="Steep mountain trail before"></a><figcaption><b>Before</b> · Rocky-before.png</figcaption></figure><figure><a href="Rocky-after.png"><img loading="lazy" src="Rocky-after.png" alt="Steep mountain trail after"></a><figcaption><b>After</b> · Rocky-after.png</figcaption></figure></div></section><section><h2>Lake shoreline</h2><div class="pair"><figure><a href="Lake-before.png"><img loading="lazy" src="Lake-before.png" alt="Lake shoreline before"></a><figcaption><b>Before</b> · Lake-before.png</figcaption></figure><figure><a href="Lake-after.png"><img loading="lazy" src="Lake-after.png" alt="Lake shoreline after"></a><figcaption><b>After</b> · Lake-after.png</figcaption></figure></div></section><section><h2>Mountain annotations and distant world edge</h2><div class="pair"><figure><a href="Mountain-before.png"><img loading="lazy" src="Mountain-before.png" alt="Mountain annotations and distant world edge before"></a><figcaption><b>Before</b> · Mountain-before.png</figcaption></figure><figure><a href="Mountain-after.png"><img loading="lazy" src="Mountain-after.png" alt="Mountain annotations and distant world edge after"></a><figcaption><b>After</b> · Mountain-after.png</figcaption></figure></div></section><section><h2>Spatial route labels</h2><div class="pair"><figure><a href="Junction-before.png"><img loading="lazy" src="Junction-before.png" alt="Spatial route labels before"></a><figcaption><b>Before</b> · Junction-before.png</figcaption></figure><figure><a href="Junction-after.png"><img loading="lazy" src="Junction-after.png" alt="Spatial route labels after"></a><figcaption><b>After</b> · Junction-after.png</figcaption></figure></div></section><section><h2>Physical sign text, attachment and arrow</h2><div class="pair"><figure><a href="Physical-Signs-before.png"><img loading="lazy" src="Physical-Signs-before.png" alt="Physical sign text, attachment and arrow before"></a><figcaption><b>Before</b> · Physical-Signs-before.png</figcaption></figure><figure><a href="Physical-Signs-after.png"><img loading="lazy" src="Physical-Signs-after.png" alt="Physical sign text, attachment and arrow after"></a><figcaption><b>After</b> · Physical-Signs-after.png</figcaption></figure></div></section><section><h2>Boundary inspection viewpoint</h2><div class="pair"><figure><a href="Boundary-before.png"><img loading="lazy" src="Boundary-before.png" alt="Boundary inspection viewpoint before"></a><figcaption><b>Before</b> · Boundary-before.png</figcaption></figure><figure><a href="Boundary-after.png"><img loading="lazy" src="Boundary-after.png" alt="Boundary inspection viewpoint after"></a><figcaption><b>After</b> · Boundary-after.png</figcaption></figure></div></section><details><summary>Full report and unresolved issues</summary><pre>ALPINE WORLD — ENVIRONMENTAL AND NAVIGATION VISUAL POLISH
+Final review: 6 December 2026, Europe/Berlin. Unity 6000.3.3f1; existing URP retained.
+
+BACKUP AND REVERSIBILITY
+Complete pre-change backup: EnvironmentalPolishBackup-20261206-131543/.
+It contains all Assets, Packages, ProjectSettings and UserSettings: 4,945 files,
+6,890,754,411 bytes. BackupManifest.json records individual SHA-256 hashes.
+Working scene: Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity.
+The original NetworkScenery.asset is retained. The renderer now references the separate
+TrailScenery/EnvironmentalPolish/ComposedScenery.asset. To restore the entire milestone,
+close Unity and restore the backed-up scene and changed presentation sources together;
+restore the backed-up folders for a complete pre-milestone project state.
+
+1. LANDSCAPE COMPOSITION
+Deterministic, jittered 220 m grove regions and smaller noise-defined clearings replace
+the widely scattered tree distribution. Forests remain below the simulated treeline,
+with slope checks, mixed source tree types, varied size and yaw, and local satellite
+trees spaced at least 7 m apart. Shrubs favor grove edges, grass is reduced under trees,
+open meadow grass is retained, and the original slope-associated rock distribution is
+preserved. These are ecological visual heuristics, not a validated vegetation model.
+The landscape has 12,911 instances: 1,922 trees, 1,902 shrubs, 7,549 grass patches and
+1,538 rocks, versus 20,049 previously. 1,113 trees were added inside groves; isolated trees
+and excess small plants were thinned. At least one existing placement per segment was
+retained, so all 127 completed segments retain scenery. This is trail-side composition,
+not blanket vegetation across the entire 16 square kilometre world.
+All 12,911 supporting mesh profiles passed contact checks (4.5 cm tolerance, maximum
+positive supporting gap 0). New trees reuse the established mesh-profile fitting, remain
+upright, and respect all usable trail footprints, junctions, signs, water and slope limits.
+The original repaired 24-object sample and private wind-stabilized plant materials remain.
+See CompositionValidation.txt, FinalCompositionValidation.txt and NavigationValidation.txt for measured results.
+
+2. TERRAIN ARTIFACT INVESTIGATION
+SourceAudit.txt inventories actual scene TerrainData and large render meshes.
+TerrainInvestigation.txt records steepness samples for all 16 tiles; sampled maxima reach
+82.6 degrees. The abrupt walls beside summit benches are stored heightfield geometry.
+TiledTrailCarver.Carve imposes a narrow walking bench, relaxes height units only within
+active corridors and restores authored summit heights. Its joins against the original
+relief can remain extremely steep. ExpandedHeightfield also contains hut-site plateaus
+with 15 m cores and 48 m blends, inherited basins and regional relief.
+Heightmap correction was stopped: expanding and smoothing these shoulders could change
+route support, grade and summit approach geometry. Required follow-up: local shoulder
+design, affected graph elevation/grade reconciliation, connectivity and lake checks,
+then scenery/sign re-grounding and capsule regression. No height samples, trail network,
+lake geometry, terrain connectivity or navigation metadata were silently changed.
+The gallery deliberately retains the unresolved walls and faceted shoreline evidence.
+
+3. PHYSICAL HIKING SIGNS
+203 signboards received consistent outgoing-direction alignment, closed modest arrowhead
+geometry, wider two-line boards, complete fitted route text, staggered board heights and
+posts extended to the highest board. The slab crosses the post center to close horizontal attachment gaps. Redundant coincident post rendering is suppressed.
+The original HikingSignpost provenance, destinations, distances, ascent and routeDirection
+are preserved. No AR density controller determines physical sign visibility.
+
+4. SPATIAL AR NAVIGATION
+Full primary route names are measured and wrapped instead of shortened with ellipses.
+Primary and secondary blocks are independently measured; card height follows content.
+Camera-facing quads and a dark translucent backing improve readability against trees.
+Anchor grounding resolves actual terrain rather than a nearby scenery collider.
+The original outgoing-polyline anchors, direction cues, detail interaction and eligibility
+remain; the layout uses limited local offsets and an extra lift when a quad overlaps the
+projected walkable surface. Branch association is retained with a short anchor leader.
+Information fields, route alternatives and Level 1–5 navigation content rules are unchanged.
+
+5. MOUNTAIN ANNOTATIONS
+Eligible, geometrically visible summits still have no peak count or distance cap from
+Level 3. Level 3 names, Level 4 elevation/distance and Level 5 region rules are retained.
+The screen-wide search grid was replaced with deterministic candidates above and near
+the real summit anchor, preserving ID order and avoiding navigation cards/trail corridors.
+High-contrast backing improves readability. If a rich card conflicts, its named compact
+badge stays visible; aim at the badge and press E for complete summit details. The visible
+cue documents this interaction fallback, and exposure records distinguish condensed names
+from the full on-demand fields. No eligible summit is removed to meet a visual count cap.
+Very crowded views can still require compact labels; visual validation is sampled.
+
+6. WORLD BOUNDARIES
+The high panorama shows the finite world edge and the mismatch with the distant horizon.
+Proposed next step: an independently removable, non-colliding blue atmospheric ridge/skirt
+outside the existing 0..4000 m terrain extent, matched to the current sky horizon and with
+height-dependent blending. Preserve study weather visibility and nearby trail contrast.
+No world regeneration, new sky system, blanket fog or HDRP migration was introduced.
+
+VISUAL COMPARISON
+Gallery.html presents original forest, terrain-bench meadow, rocky, lake, mountain,
+junction, physical-sign and boundary views before/after. Both stages use the same stored
+walker position/look target/information level and 1600 x 1000 camera output.
+The additional Open-Meadow pair isolates the original/composed scenery at one runtime
+camera pose, using the current annotation code in both frames. It is not a pre-code-change
+annotation comparison. CameraPoses.json and VisualValidation-after.txt retain diagnostics.
+Captures are genuine Unity camera output without image generation or retouching.
+
+REGRESSION AND PRESERVATION
+NavigationValidation.txt: 18,525 capsule samples, 127 completed segments, zero scenery
+blockers; zero physical sign direction or vertical support failures.
+Phase6.txt and Phase5.txt record the final research and adaptation regression outcomes.
+Preservation.json compares protected scene components and 3,232 pre-existing project files
+against the complete backup. Only the five documented presentation sources are allowed
+to differ. Terrain assets, graph/network data, research controller configuration, walking
+controller, off-trail detection, weather, event logging, routing/adaptation source and
+experimental modes are preserved. Scene changes are scenery references/collision proxies
+and physical sign presentation. Render pipeline, Packages and ProjectSettings are preserved.
+
+UNRESOLVED / LIMITS
+Steep carved bench joins, procedural hut shelves, faceted lake edges and finite world
+boundaries remain. Terrain corrections need the explicit route reconciliation described
+above; the blue atmospheric boundary is a proposal only. The original source art and
+coarse terrain remain visible. Review of vegetation silhouettes, route-label layouts and
+summit crowding is sampled rather than exhaustive across all viewpoints/resolutions.
+No standalone build, participant study, GPU comparison or whole-world worst-case
+performance claim is made by this milestone.
+
+FINAL HANDOFF RESULTS
+The saved scene was explicitly reopened and ran in Play Mode after the final grove and
+sign-attachment refinement. Final research regression: 110 assertions, zero failures.
+Fresh-session mood/fatigue and experiment-mode regression: 16 assertions, zero failures.
+An earlier adaptation run shared a session with correction-input tests and failed its
+absolute accepted-correction-count assertion. Phase5-SharedSession.txt retains that result;
+the isolated repeat used a new Play session and passed without changing adaptation code.
+Final mountain panorama at 1600 x 1000: five geometrically eligible summits and five rendered
+summit labels; offsets 17.8–115.4 pixels, with no projected trail overlap. Junction primary
+route names fit their measured text rectangles. Eligibility and field semantics continue
+to follow the original density/context rules, including navigation-decision priority.
+VisualValidation-after.txt records diagnostics at the actual capture resolution.
+FinalCompositionValidation.txt supersedes the first-pass counts in CompositionValidation.txt.
+The final forest cores contain 340 additional grounded trees; total new grove trees 1,113.
+Supporting contact checks cover all 12,911 instances, with zero failures. Navigation
+clearance was repeated after this refinement: 18,525 samples, zero scenery blockers.
+All 203 physical sign provenance records retain their original serialized metadata.
+The widened sign slab now crosses the post center; no horizontal attachment gap remains.
+Temporary review sources, their metadata and request controls are archived outside Assets
+in EnvironmentalPolishReviewArchive/. No review probe is serialized in the scene. The
+pre-existing milestone tools are preserved; their 2F rebuild restores the earlier 2F
+composition, so use it only if that is intended. Final compiler evidence is recorded in
+Compilation-Final.txt. Earlier development compile errors were resolved before handoff.
+The gallery contains nine comparisons / eighteen 1600 x 1000 images. No screenshot was
+retouched. Terrain changes remain explicitly deferred: the exact source contribution to
+each distant cylindrical silhouette has not been individually reconstructed. The inspected
+rays hit TerrainCollider; the stored heightfield and carving/shelf recipes require a local
+terrain-and-routing investigation, not deletion of a guessed primitive object.
+Final preservation PASS: 3,232 pre-existing project files checked; five intentional presentation-source changes; zero unexpected changes. All protected scene components, including all 203 HikingSignpost metadata records, match the backup. The temporary background flag was restored in Edit Mode after Play exit; ProjectSettings matches byte-for-byte. Final cleanup compilation passed. The scene is left open in Edit Mode.
+</pre></details><p>Protected-system preservation: PASS. Visual checks are sampled; no standalone performance guarantee is implied.</p></html>

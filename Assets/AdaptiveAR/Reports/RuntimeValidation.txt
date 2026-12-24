@@ -1,0 +1,31 @@
+PASS Validated collision spawn
+PASS One enabled portable player
+PASS One active gameplay camera
+PASS Standing eye height 1.7m
+PASS Input W moves in expected horizontal direction
+PASS Input A moves in expected horizontal direction
+PASS Input S moves in expected horizontal direction
+PASS Input D moves in expected horizontal direction
+PASS Synthetic mouse look changes yaw/pitch
+PASS Escape releases cursor
+PASS Gravity remains active with released cursor
+PASS Terrain catches falling capsule without penetration
+Fall-test feet clearance m: 0,0356
+PASS Existing Easy trail trail-59200-96165-3BE57DCF forward
+  Max feet gap 0,080 m; observed ground normal angle 11,01 deg
+PASS Existing Easy trail trail-59200-96165-3BE57DCF reverse
+  Max feet gap 0,080 m; observed ground normal angle 11,71 deg
+PASS Existing Moderate trail trail-159402-160851-57E3BCBA forward
+  Max feet gap 0,080 m; observed ground normal angle 13,93 deg
+PASS Existing Moderate trail trail-159402-160851-57E3BCBA reverse
+  Max feet gap 0,078 m; observed ground normal angle 13,97 deg
+PASS Existing Difficult trail trail-192259-207215-2565817F forward
+  Max feet gap 0,080 m; observed ground normal angle 25,00 deg
+PASS Existing Difficult trail trail-192259-207215-2565817F reverse
+  Max feet gap 0,080 m; observed ground normal angle 24,51 deg
+PASS Existing trail across Terrain boundary trail-39751-73634-60866A26 forward
+  Max feet gap 0,080 m; observed ground normal angle 7,93 deg
+PASS Existing trail across Terrain boundary trail-39751-73634-60866A26 reverse
+  Max feet gap 0,080 m; observed ground normal angle 7,72 deg
+Failures: 0
+All movement checks use Input System events and the actual controller Update/CharacterController collision, without changing terrain or adding collision geometry.

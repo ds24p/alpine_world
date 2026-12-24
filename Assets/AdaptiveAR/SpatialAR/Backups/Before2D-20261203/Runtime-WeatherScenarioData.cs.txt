@@ -1,0 +1,15 @@
+using UnityEngine;
+namespace AdaptiveAR.Spatial
+{
+    [CreateAssetMenu(menuName="Adaptive AR/Simulated Weather Scenario")]
+    public sealed class WeatherScenarioData:ScriptableObject
+    {
+        public string scenarioId="alpine-clear-study-01";
+        public bool temperatureAvailable=true,conditionAvailable=true,windAvailable=true,visibilityAvailable=true;
+        public float temperatureCelsius=12,windKilometresPerHour=8,visibilityKilometres=12;
+        public string condition="Clear";
+        [Tooltip("Optional authored study warning. Empty means unavailable, not suppressed.")]
+        public string safetyWarning;
+    }
+}
+

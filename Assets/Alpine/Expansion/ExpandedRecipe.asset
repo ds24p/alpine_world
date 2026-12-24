@@ -1,0 +1,782 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b84c298a7772e244290eb1ac75736ff9, type: 3}
+  m_Name: ExpandedRecipe
+  m_EditorClassIdentifier: Assembly-CSharp::Alpine.Expansion.ExpandedWorldSettings
+  seed: 1420
+  tilesPerAxis: 4
+  tileResolution: 513
+  alphamapResolution: 256
+  tileSize: 1000
+  terrainHeight: 1400
+  altitudeDatum: 1420
+  thermalPasses: 6
+  maximumCorridorGrade: 26
+  referenceTerrain: {fileID: 15600000, guid: 029e3413f477e77498ee8b67eb9237f6, type: 2}
+  referenceRecipe: {fileID: 11400000, guid: e762c545b0cc77d46b5cdbf5b21fdc05, type: 2}
+  referenceOffset: {x: 1000, y: 1000}
+  referenceBlendMargin: 180
+  woodlandFloor: {fileID: 0}
+  meadow: {fileID: 0}
+  soil: {fileID: 0}
+  scree: {fileID: 0}
+  bedrock: {fileID: 0}
+  environmentPalette: {fileID: 0}
+  vegetationDrawDistance: 180
+  wildlifeActivationRadius: 250
+  locations:
+  - id: entrance
+    name: Southern valley entrance
+    region: South
+    kind: 0
+    point: {x: 2000, y: 220}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: lake-a
+    name: "Lake A \u2014 heritage valley"
+    region: Heritage
+    kind: 1
+    point: {x: 1660, y: 1680}
+    lakeRadii: {x: 115, y: 85}
+    lakeDepth: 18
+    rotation: 0
+    shapePhase: 0
+  - id: lake-b
+    name: "Lake B \u2014 heritage east"
+    region: Heritage
+    kind: 1
+    point: {x: 2420, y: 2020}
+    lakeRadii: {x: 130, y: 95}
+    lakeDepth: 18
+    rotation: 0
+    shapePhase: 0
+  - id: lake-c
+    name: "Lake C \u2014 heritage cirque"
+    region: Heritage
+    kind: 1
+    point: {x: 1940, y: 2540}
+    lakeRadii: {x: 140, y: 95}
+    lakeDepth: 24
+    rotation: 0
+    shapePhase: 0
+  - id: lake-d
+    name: "Lake D \u2014 woodland ribbon"
+    region: South
+    kind: 1
+    point: {x: 650, y: 820}
+    lakeRadii: {x: 230, y: 100}
+    lakeDepth: 13
+    rotation: 24
+    shapePhase: 2.3
+  - id: lake-e
+    name: "Lake E \u2014 eastern lake district"
+    region: East
+    kind: 1
+    point: {x: 3410, y: 1800}
+    lakeRadii: {x: 170, y: 115}
+    lakeDepth: 22
+    rotation: -32
+    shapePhase: 4.1
+  - id: lake-f
+    name: "Lake F \u2014 high tarn"
+    region: North
+    kind: 1
+    point: {x: 3050, y: 3400}
+    lakeRadii: {x: 72, y: 53}
+    lakeDepth: 15
+    rotation: 15
+    shapePhase: 1.1
+  - id: hut-a
+    name: Hut A site
+    region: Heritage
+    kind: 2
+    point: {x: 2360, y: 1500}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: hut-b
+    name: Hut B site
+    region: Heritage
+    kind: 2
+    point: {x: 1600, y: 2040}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: hut-c
+    name: Hut C site
+    region: Heritage
+    kind: 2
+    point: {x: 2520, y: 2340}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: hut-d
+    name: Woodland hut site
+    region: South
+    kind: 2
+    point: {x: 1020, y: 960}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: hut-e
+    name: East valley hut site
+    region: East
+    kind: 2
+    point: {x: 3350, y: 2180}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: hut-f
+    name: Northern refuge site
+    region: North
+    kind: 2
+    point: {x: 2680, y: 3220}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: summit-a
+    name: Summit A
+    region: Heritage
+    kind: 3
+    point: {x: 1285, y: 1703}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: summit-b
+    name: Summit B
+    region: Heritage
+    kind: 3
+    point: {x: 2695, y: 2615}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: summit-c
+    name: Summit C
+    region: Heritage
+    kind: 3
+    point: {x: 1453, y: 2719}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: summit-d
+    name: Western Schist Peak
+    region: West
+    kind: 3
+    point: {x: 520, y: 2200}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: summit-e
+    name: Northwest Horn
+    region: West
+    kind: 3
+    point: {x: 650, y: 3370}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: summit-f
+    name: Northern Crown
+    region: North
+    kind: 3
+    point: {x: 1850, y: 3650}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: summit-g
+    name: Eastern Limestone Peak
+    region: East
+    kind: 3
+    point: {x: 3530, y: 2780}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: summit-h
+    name: Far Northeast Peak
+    region: North
+    kind: 3
+    point: {x: 3660, y: 3620}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-01
+    name: J01
+    region: South
+    kind: 4
+    point: {x: 1950, y: 600}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-02
+    name: J02
+    region: South
+    kind: 4
+    point: {x: 1600, y: 900}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-03
+    name: J03
+    region: South
+    kind: 4
+    point: {x: 2150, y: 1120}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-04
+    name: J04
+    region: Heritage
+    kind: 4
+    point: {x: 2450, y: 1300}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-05
+    name: J05
+    region: Heritage
+    kind: 4
+    point: {x: 1850, y: 1460}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-06
+    name: J06
+    region: Heritage
+    kind: 4
+    point: {x: 1990, y: 1680}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-07
+    name: J07
+    region: Heritage
+    kind: 4
+    point: {x: 2070, y: 1960}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-08
+    name: J08
+    region: Heritage
+    kind: 4
+    point: {x: 1950, y: 2220}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-09
+    name: J09
+    region: Heritage
+    kind: 4
+    point: {x: 2200, y: 2410}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-10
+    name: J10
+    region: Heritage
+    kind: 4
+    point: {x: 1600, y: 2350}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-11
+    name: J11
+    region: Heritage
+    kind: 4
+    point: {x: 1160, y: 2150}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-12
+    name: J12
+    region: West
+    kind: 4
+    point: {x: 900, y: 1800}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-13
+    name: J13
+    region: South
+    kind: 4
+    point: {x: 740, y: 1170}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-14
+    name: J14
+    region: South
+    kind: 4
+    point: {x: 1070, y: 680}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-15
+    name: J15
+    region: Heritage
+    kind: 4
+    point: {x: 2750, y: 1450}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-16
+    name: J16
+    region: East
+    kind: 4
+    point: {x: 3040, y: 1800}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-17
+    name: J17
+    region: East
+    kind: 4
+    point: {x: 3190, y: 2200}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-18
+    name: J18
+    region: Heritage
+    kind: 4
+    point: {x: 3000, y: 2500}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-19
+    name: J19
+    region: East
+    kind: 4
+    point: {x: 3100, y: 2920}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-20
+    name: J20
+    region: North
+    kind: 4
+    point: {x: 2660, y: 3050}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-21
+    name: J21
+    region: North
+    kind: 4
+    point: {x: 2270, y: 3200}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-22
+    name: J22
+    region: North
+    kind: 4
+    point: {x: 1580, y: 3200}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-23
+    name: J23
+    region: Heritage
+    kind: 4
+    point: {x: 1120, y: 2920}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: junction-24
+    name: J24
+    region: North
+    kind: 4
+    point: {x: 1350, y: 3550}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-01
+    name: Viewpoint 1
+    region: Heritage
+    kind: 5
+    point: {x: 1200, y: 1500}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-02
+    name: Viewpoint 2
+    region: Heritage
+    kind: 5
+    point: {x: 1500, y: 2250}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-03
+    name: Viewpoint 3
+    region: Heritage
+    kind: 5
+    point: {x: 2280, y: 2490}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-04
+    name: Viewpoint 4
+    region: West
+    kind: 5
+    point: {x: 840, y: 2070}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-05
+    name: Viewpoint 5
+    region: West
+    kind: 5
+    point: {x: 950, y: 3150}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-06
+    name: Viewpoint 6
+    region: North
+    kind: 5
+    point: {x: 2100, y: 3470}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-07
+    name: Viewpoint 7
+    region: North
+    kind: 5
+    point: {x: 2790, y: 3380}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-08
+    name: Viewpoint 8
+    region: East
+    kind: 5
+    point: {x: 3310, y: 2610}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-09
+    name: Viewpoint 9
+    region: East
+    kind: 5
+    point: {x: 3750, y: 3220}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: view-10
+    name: Viewpoint 10
+    region: South
+    kind: 5
+    point: {x: 950, y: 1200}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-01
+    name: Encounter area 1
+    region: South
+    kind: 6
+    point: {x: 450, y: 600}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-02
+    name: Encounter area 2
+    region: South
+    kind: 6
+    point: {x: 1150, y: 750}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-03
+    name: Encounter area 3
+    region: South
+    kind: 6
+    point: {x: 1750, y: 650}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-04
+    name: Encounter area 4
+    region: South
+    kind: 6
+    point: {x: 2250, y: 870}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-05
+    name: Encounter area 5
+    region: South
+    kind: 6
+    point: {x: 2850, y: 1150}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-06
+    name: Encounter area 6
+    region: East
+    kind: 6
+    point: {x: 3520, y: 1250}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-07
+    name: Encounter area 7
+    region: East
+    kind: 6
+    point: {x: 3240, y: 1950}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-08
+    name: Encounter area 8
+    region: East
+    kind: 6
+    point: {x: 3690, y: 2280}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-09
+    name: Encounter area 9
+    region: Heritage
+    kind: 6
+    point: {x: 3000, y: 2800}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-10
+    name: Encounter area 10
+    region: East
+    kind: 6
+    point: {x: 3200, y: 3220}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-11
+    name: Encounter area 11
+    region: North
+    kind: 6
+    point: {x: 2500, y: 3500}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-12
+    name: Encounter area 12
+    region: North
+    kind: 6
+    point: {x: 1400, y: 3430}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-13
+    name: Encounter area 13
+    region: West
+    kind: 6
+    point: {x: 900, y: 2900}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-14
+    name: Encounter area 14
+    region: West
+    kind: 6
+    point: {x: 740, y: 2430}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-15
+    name: Encounter area 15
+    region: Heritage
+    kind: 6
+    point: {x: 1550, y: 2420}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: wildlife-16
+    name: Encounter area 16
+    region: Heritage
+    kind: 6
+    point: {x: 2200, y: 2150}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: pass-west
+    name: Western saddle
+    region: West
+    kind: 7
+    point: {x: 1000, y: 2520}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: pass-north
+    name: Northern saddle
+    region: North
+    kind: 7
+    point: {x: 2250, y: 3100}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: pass-east
+    name: Eastern saddle
+    region: East
+    kind: 7
+    point: {x: 3030, y: 2520}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  - id: pass-northwest
+    name: Northwest saddle
+    region: West
+    kind: 7
+    point: {x: 1250, y: 3200}
+    lakeRadii: {x: 0, y: 0}
+    lakeDepth: 0
+    rotation: 0
+    shapePhase: 0
+  ridges:
+  - id: western-main
+    points:
+    - {x: 300, y: 1450}
+    - {x: 520, y: 2200}
+    - {x: 380, y: 2750}
+    - {x: 650, y: 3370}
+    - {x: 920, y: 3920}
+    width: 210
+    height: 380
+  - id: western-branch
+    points:
+    - {x: 520, y: 2200}
+    - {x: 850, y: 2240}
+    - {x: 1120, y: 2470}
+    width: 130
+    height: 210
+  - id: northwest-spur
+    points:
+    - {x: 650, y: 3370}
+    - {x: 430, y: 3540}
+    - {x: 180, y: 3650}
+    width: 155
+    height: 240
+  - id: northern-main
+    points:
+    - {x: 650, y: 3370}
+    - {x: 1250, y: 3560}
+    - {x: 1850, y: 3650}
+    - {x: 2460, y: 3740}
+    - {x: 2850, y: 3970}
+    width: 225
+    height: 480
+  - id: northern-spur
+    points:
+    - {x: 1850, y: 3650}
+    - {x: 1960, y: 3430}
+    - {x: 2250, y: 3180}
+    width: 150
+    height: 260
+  - id: eastern-main
+    points:
+    - {x: 3860, y: 2090}
+    - {x: 3530, y: 2780}
+    - {x: 3760, y: 3130}
+    - {x: 3660, y: 3620}
+    - {x: 3440, y: 3990}
+    width: 220
+    height: 370
+  - id: eastern-spur
+    points:
+    - {x: 3530, y: 2780}
+    - {x: 3300, y: 2700}
+    - {x: 3020, y: 2470}
+    width: 135
+    height: 220
+  - id: northeast-branch
+    points:
+    - {x: 3660, y: 3620}
+    - {x: 3310, y: 3680}
+    - {x: 3100, y: 3500}
+    width: 170
+    height: 280
+  - id: southern-foothills
+    points:
+    - {x: 100, y: 400}
+    - {x: 350, y: 590}
+    - {x: 800, y: 280}
+    - {x: 1200, y: 450}
+    width: 230
+    height: 100

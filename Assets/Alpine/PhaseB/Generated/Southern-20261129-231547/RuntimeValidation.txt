@@ -1,0 +1,8 @@
+Synthetic W/A/S/D, mouse look, Escape failures: 0
+CharacterController traversal: both directions, center and two lateral lanes; 0.2m Move substeps
+Moves: 131320; positional blockers: 0; max feet/terrain gap m: 0,027
+Failed edges: 
+Editor Play-mode steady view: 300 frames, warmup60, uncapped, VSync0; viewport 929x591
+Frame mean ms 33,33; p50 33,32; p95 33,83; mean FPS 30,0
+Device: NVIDIA GeForce RTX 5060 Laptop GPU; CPU: Intel(R) Core(TM) 7 240H; RAM MB: 32468
+Editor measurements include editor overhead; no standalone benchmark claim.

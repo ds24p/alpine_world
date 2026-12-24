@@ -1,0 +1,8 @@
+Read-only graph feasibility inspection
+Nodes: 109; edges: 138; usable completed edges: 127
+Reachable from Southern valley entrance: 101 / 109
+Destination: hut-d / Woodland hut site
+J01 valid simple forced-first-edge routes to destination: 2
+Routes forbid returning through J01; source graph remains unchanged. Length is measured 3D polyline distance; ascent is directional, minutes use existing 5 km/h + 600 m/hour ascent approximation; maximum edge difficulty is not safety certification.
+trail-39751-59200-7833FAD9 : 1750,4 m, 30 min, +80,3 m, max difficulty 0; path=trail-39751-59200-7833FAD9,trail-44768-59200-0D1E6D35,trail-44768-51954-46D5E75C,trail-51954-55544-15080A0F,trail-55544-58114-707AE760,trail-58114-60168-11EDA103,trail-60168-69906-3E1CA6F0,trail-62718-69906-3FD4FF12
+trail-39751-73634-60866A26 : 3337,2 m, 53 min, +119,8 m, max difficulty 0; path=trail-39751-73634-60866A26,trail-73634-96168-66EA3174,trail-96165-96168-2375C474,trail-59200-96165-3BE57DCF,trail-44768-59200-0D1E6D35,trail-44768-51954-46D5E75C,trail-51954-55544-15080A0F,trail-55544-58114-707AE760,trail-58114-60168-11EDA103,trail-60168-69906-3E1CA6F0,trail-62718-69906-3FD4FF12

@@ -1,0 +1,1057 @@
+{
+    "tolerance": 0.04500000178813934,
+    "method": "Independent reevaluation of each baked transform against actual terrain at its LOD0 underside mesh vertices.",
+    "passed": true,
+    "checks": [
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.01336669921875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Bush_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 27,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0686187744140625,
+            "support": 0.37037035822868349,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0073394775390625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0017242431640625,
+            "support": 0.9615384340286255,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0117340087890625,
+            "support": 0.5483871102333069,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.017730712890625,
+            "support": 0.5483871102333069,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_B_01.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 61,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.135009765625,
+            "median": -0.056854248046875,
+            "support": 0.9672130942344666,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0110931396484375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0110626220703125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Bush_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 27,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0560760498046875,
+            "support": 0.37037035822868349,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_D.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 51,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.079071044921875,
+            "median": 0.1788330078125,
+            "support": 0.3137255012989044,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0093841552734375,
+            "support": 0.9122806787490845,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0153045654296875,
+            "support": 0.5806451439857483,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0061492919921875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Fern_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 10,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0392303466796875,
+            "support": 0.8999999761581421,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.010467529296875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0056304931640625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Shrub.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 24,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0040435791015625,
+            "support": 0.9166666865348816,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0113372802734375,
+            "support": 0.6774193644523621,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0034942626953125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0032806396484375,
+            "support": 0.9824561476707459,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0059814453125,
+            "support": 0.9824561476707459,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_D.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 51,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.1345977783203125,
+            "median": 0.0355377197265625,
+            "support": 0.5098039507865906,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0062255859375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Heather_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0663299560546875,
+            "support": 0.34210526943206789,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.008270263671875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Fern_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 10,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.1520538330078125,
+            "support": 0.20000000298023225,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0040283203125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.003753662109375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Heather_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0863189697265625,
+            "support": 0.2631579041481018,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_D.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 51,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0885009765625,
+            "median": 0.0010528564453125,
+            "support": 0.5686274766921997,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0040130615234375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0126953125,
+            "support": 0.6129032373428345,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0004119873046875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Bush_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 27,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.10809326171875,
+            "support": 0.29629629850387576,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Trees/Pines/Pine_B/Pine_B.prefab trail-100186-118105-388464A2",
+            "category": "Tree",
+            "samples": 20,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0399932861328125,
+            "median": 0.0143890380859375,
+            "support": 0.8500000238418579,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0107879638671875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.01409912109375,
+            "support": 0.5483871102333069,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Fern_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 10,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.03814697265625,
+            "support": 0.8999999761581421,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_B_01.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 61,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.1139984130859375,
+            "median": -0.0388336181640625,
+            "support": 0.9672130942344666,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.01397705078125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.003448486328125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0050201416015625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.010955810546875,
+            "support": 0.5483871102333069,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.00006103515625,
+            "support": 0.9230769276618958,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0059661865234375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_A_01.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0442047119140625,
+            "median": 0.101837158203125,
+            "support": 0.20967741310596467,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0085601806640625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0000457763671875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_A_01.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.14794921875,
+            "median": -0.0070343017578125,
+            "support": 0.9516128897666931,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Shrub.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 24,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0013275146484375,
+            "support": 0.9166666865348816,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_C_01.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.1072235107421875,
+            "median": -0.0037078857421875,
+            "support": 0.7368420958518982,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0062103271484375,
+            "support": 0.6451612710952759,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.009063720703125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Heather_A.prefab trail-100186-118105-388464A2",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0441741943359375,
+            "support": 0.5263158082962036,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0003814697265625,
+            "support": 0.9230769276618958,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0032806396484375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0027618408203125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.019989013671875,
+            "median": -0.002655029296875,
+            "support": 0.8947368264198303,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0145263671875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0048370361328125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0105133056640625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.001190185546875,
+            "support": 0.8771929740905762,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0071563720703125,
+            "support": 0.9473684430122376,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.021728515625,
+            "support": 0.5483871102333069,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0057525634765625,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0107879638671875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.003509521484375,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Rocks/Rock_D.prefab trail-100186-118105-388464A2",
+            "category": "Rock",
+            "samples": 51,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.1331787109375,
+            "median": -0.0108795166015625,
+            "support": 0.5686274766921997,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.00225830078125,
+            "support": 0.942307710647583,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0023345947265625,
+            "support": 0.8771929740905762,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0011138916015625,
+            "support": 0.8771929740905762,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0002593994140625,
+            "support": 0.9615384340286255,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.00506591796875,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.0054473876953125,
+            "support": 0.9807692170143127,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_B.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 57,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.00335693359375,
+            "support": 0.9298245906829834,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0078887939453125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0069122314453125,
+            "support": 1.0,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_A.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": 0.018035888671875,
+            "support": 0.5806451439857483,
+            "passed": true
+        },
+        {
+            "name": "Assets/TerrainDemoScene_URP/Prefabs/Details/Grass_C.prefab trail-100186-118105-388464A2",
+            "category": "Grass",
+            "samples": 52,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0200042724609375,
+            "median": -0.0019073486328125,
+            "support": 0.9230769276618958,
+            "passed": true
+        }
+    ],
+    "repairedSample": [
+        {
+            "name": "2E Trees/Conifer/Conifer 0",
+            "category": "Tree",
+            "samples": 14,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": -0.01123046875,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 1",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.00223541259765625,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 2",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.02120208740234375,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_B_01 3",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.09021759033203125,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 4",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02498626708984375,
+            "median": -0.00513458251953125,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 5",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.024993896484375,
+            "median": 0.014129638671875,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_C_01 6",
+            "category": "Rock",
+            "samples": 56,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.09000396728515625,
+            "median": 0.1076202392578125,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 7",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0132293701171875,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Trees/Conifer/Conifer 8",
+            "category": "Tree",
+            "samples": 14,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": -0.01804351806640625,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_A_01 9",
+            "category": "Rock",
+            "samples": 61,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.08998870849609375,
+            "median": 0.126129150390625,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 10",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0076141357421875,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 11",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.024993896484375,
+            "median": 0.0311737060546875,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_B_01 12",
+            "category": "Rock",
+            "samples": 60,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": -0.02066802978515625,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 13",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0032501220703125,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 14",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0185394287109375,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_C_01 15",
+            "category": "Rock",
+            "samples": 58,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.09497833251953125,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Trees/Conifer/Conifer 16",
+            "category": "Tree",
+            "samples": 14,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": -0.01560211181640625,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 17",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.024993896484375,
+            "median": 0.0081939697265625,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_A_01 18",
+            "category": "Rock",
+            "samples": 61,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.09000396728515625,
+            "median": 0.1241912841796875,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 19",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0250091552734375,
+            "median": 0.0223236083984375,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 20",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.0250091552734375,
+            "median": 0.000640869140625,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Rocks/Rock_B_01 21",
+            "category": "Rock",
+            "samples": 62,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.089996337890625,
+            "median": 0.09075927734375,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Grass_A 22",
+            "category": "Shrub",
+            "samples": 31,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02500152587890625,
+            "median": 0.0077667236328125,
+            "support": 0.0,
+            "passed": true
+        },
+        {
+            "name": "2E Details/Heather_A 23",
+            "category": "Shrub",
+            "samples": 38,
+            "beforeMinimum": 0.0,
+            "afterMinimum": -0.02498626708984375,
+            "median": 0.0261077880859375,
+            "support": 0.0,
+            "passed": true
+        }
+    ],
+    "outsideTerrain": 0,
+    "lakeViolations": 0,
+    "largeSlopeViolations": 0,
+    "instances": 20049,
+    "floating": 0,
+    "excessiveBurial": 0,
+    "worstPositiveGap": 0.0,
+    "deepestBurial": 0.1599578857421875
+}

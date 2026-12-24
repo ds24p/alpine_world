@@ -1,0 +1,114 @@
+[
+  {
+    "path": "ProjectSettings\\AudioManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\ClusterInputManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\DynamicsManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\EditorBuildSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\EditorSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\GraphicsSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\InputManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\MemorySettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\MultiplayerManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\NavMeshAreas.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\PackageManagerSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\Physics2DSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\PresetManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\ProjectSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\ProjectVersion.txt",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\QualitySettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\SceneTemplateSettings.json",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\ShaderGraphSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\TagManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\TimeManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\UnityConnectSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\URPProjectSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\VersionControlSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\VFXManager.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\XRSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "ProjectSettings\\Packages\\com.unity.dedicated-server\\MultiplayerRolesSettings.asset",
+    "unchanged": true
+  },
+  {
+    "path": "Packages\\manifest.json",
+    "unchanged": true
+  },
+  {
+    "path": "Packages\\packages-lock.json",
+    "unchanged": true
+  }
+]

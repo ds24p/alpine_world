@@ -1,0 +1,36 @@
+PASS
+Terrain: 16 tiles; 4000 x 4000 m; height 65,07..699,74 m
+Seams: 12312 samples; max mismatch 0,000000 m; max adjacent-cell slope change 85,86 deg (curvature diagnostic, separate from shared-edge height mismatch; inspect crest shading visually)
+Maximum shared-edge surface-weight difference: 0,000000
+Landmarks: 6 lakes, 6 huts, 8 summits, 24 junctions, 10 viewpoints, 16 wildlife areas, 4 passes, 3 cascade candidates
+lake-a: area 25490 m2; floor 86,0 m; water 104,0 m; enclosed; approach 78 m from center
+lake-b: area 32169 m2; floor 118,9 m; water 136,9 m; enclosed; approach 82 m from center
+lake-c: area 36430 m2; floor 137,3 m; water 161,3 m; enclosed; approach 85 m from center
+lake-d: area 56915 m2; floor 134,9 m; water 147,9 m; enclosed; approach 79 m from center
+lake-e: area 52723 m2; floor 174,2 m; water 196,2 m; enclosed; approach 93 m from center
+lake-f: area 9586 m2; floor 340,4 m; water 355,4 m; enclosed; approach 50 m from center
+hut-a: slope 0,00 deg, 20m footprint max 0,09 deg; approach offset 0,6 m
+hut-b: slope 0,00 deg, 20m footprint max 0,51 deg; approach offset 1,8 m
+hut-c: slope 0,00 deg, 20m footprint max 0,00 deg; approach offset 5,1 m
+hut-d: slope 0,00 deg, 20m footprint max 0,00 deg; approach offset 3,6 m
+hut-e: slope 0,00 deg, 20m footprint max 0,00 deg; approach offset 1,6 m
+hut-f: slope 0,00 deg, 20m footprint max 0,00 deg; approach offset 1,3 m
+summit-a: elevation 348,8 m; approximate topographic prominence 52,9 m (7.8m analysis grid); approach offset 3,9 m
+summit-b: elevation 414,1 m; approximate topographic prominence 141,6 m (7.8m analysis grid); approach offset 4,4 m
+summit-c: elevation 409,2 m; approximate topographic prominence 128,5 m (7.8m analysis grid); approach offset 2,8 m
+summit-d: elevation 556,2 m; approximate topographic prominence 55,9 m (7.8m analysis grid); approach offset 4,4 m
+summit-e: elevation 667,7 m; approximate topographic prominence 112,8 m (7.8m analysis grid); approach offset 0,0 m
+summit-f: elevation 647,5 m; approximate topographic prominence 78,6 m (7.8m analysis grid); approach offset 2,0 m
+summit-g: elevation 623,6 m; approximate topographic prominence 50,3 m (7.8m analysis grid); approach offset 2,8 m
+summit-h: elevation 655,3 m; approximate topographic prominence 55,4 m (7.8m analysis grid); approach offset 6,2 m
+Planning corridors: 64; tile crossings 270; max sampled longitudinal grade 25,77 deg; max underlying terrain slope 52,89 deg; water intersections 0
+Corridors are sampled centerline feasibility only, not a walkable finished trail. Cross-slope earthworks, path width, switchback geometry and detailed trail carving remain unvalidated.
+drainage-1: 59 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-2: 39 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-3: 46 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-4: 34 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-5: 31 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+drainage-6: 16 downhill samples; ends in planned lake: False; otherwise terminal depression/catchment candidate, not a simulated flowing stream
+
+Saved terrain vs regenerated field max difference: 5,292892E-05 m
+Planning refresh including field regeneration and validation: 58,08 seconds

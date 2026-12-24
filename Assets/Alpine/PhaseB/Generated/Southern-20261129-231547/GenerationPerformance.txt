@@ -1,0 +1,9 @@
+Build: B10
+Elapsed seconds (construction + validation, excluding screenshots): 15,12
+Observed 50ms sampled process working-set peak bytes: 3445288960
+Observed process private-byte peak: 6349725696
+Process lifetime peak working set (includes previous work): 4840271872
+Heightmap resolution: 1025
+Alphamap resolution: 1024
+Tiles: 4
+Unity allocated bytes at completion: 583092077

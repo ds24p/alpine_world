@@ -1,0 +1,34 @@
+using UnityEngine;
+using UnityEngine.UI;
+namespace AdaptiveAR.Spatial
+{
+    public sealed class RouteDetailCard : MonoBehaviour
+    {
+        public Camera viewer;
+        public Color accent=new Color(.43f,.83f,.76f,1);
+        [Range(.5f,.95f)]public float opacity=.88f;
+        public Vector3 cameraOffset=new Vector3(.35f,-.16f,1.35f);
+        public float widthMetres=.66f;
+        public bool IsOpen => panel&&panel.gameObject.activeSelf;
+        public RouteAnnotationData Selected {get;private set;}
+        RectTransform panel;Text title,body,foot;
+        void Awake(){Prepare();}
+        void Prepare()
+        {
+            if(panel||!viewer)return;panel=MinimalARWidgets.Panel("Route details",viewer.transform,new Vector2(500,290),new Color(.045f,.075f,.085f,opacity),out _);panel.localPosition=cameraOffset;panel.localRotation=Quaternion.identity;panel.localScale=Vector3.one*(widthMetres/500);
+            title=MinimalARWidgets.Text("Destination",panel,new Vector2(450,66),new Vector2(0,99),34,Color.white);title.resizeTextForBestFit=true;title.resizeTextMinSize=26;title.resizeTextMaxSize=34;
+            body=MinimalARWidgets.Text("Available route metadata",panel,new Vector2(450,135),new Vector2(0,-2),26,new Color(.83f,.88f,.88f));
+            foot=MinimalARWidgets.Text("Close hint",panel,new Vector2(450,38),new Vector2(0,-113),22,accent);
+            panel.gameObject.SetActive(false);
+        }
+        public void Open(RouteAnnotationData data)
+        {
+            Prepare();if(!panel)return;Selected=data;title.text=data.title;
+            body.text=data.difficulty+"  ·  "+data.metricScope+"\n"+(data.distanceMeters/1000).ToString("F2")+" km   ·   "+data.walkingMinutes+" min\n+"+data.ascentMeters.ToString("F0")+" m ascent\n"+(data.requiresReview?"Existing trail design review pending":"Estimate: 5 km/h + 600 m ascent/h");
+            foot.text="Esc · Back to trail labels";panel.gameObject.SetActive(true);
+        }
+        public void Close(){if(panel)panel.gameObject.SetActive(false);Selected=null;}
+        void OnDisable(){Close();}
+        void OnDestroy(){if(panel)Destroy(panel.gameObject);}
+    }
+}

@@ -1,0 +1,27 @@
+Cross-slope bound 55
+summit-a reachable=False nearest=109,4447m; summit slope=2,657156
+summit-b reachable=False nearest=120,5412m; summit slope=2,505987
+summit-c reachable=False nearest=116,1412m; summit slope=1,980923
+summit-d reachable=False nearest=206,5609m; summit slope=10,55181
+summit-e reachable=False nearest=199,3814m; summit slope=5,891169
+summit-f reachable=False nearest=166,8522m; summit slope=3,192109
+summit-g reachable=False nearest=152,0053m; summit slope=1,980923
+summit-h reachable=False nearest=226,099m; summit slope=4,196328
+Cross-slope bound 65
+summit-a reachable=False nearest=86,02623m; summit slope=2,657156
+summit-b reachable=False nearest=86,13702m; summit slope=2,505987
+summit-c reachable=False nearest=104,8157m; summit slope=1,980923
+summit-d reachable=False nearest=66,08955m; summit slope=10,55181
+summit-e reachable=False nearest=82,42558m; summit slope=5,891169
+summit-f reachable=True nearest=2,762136m; summit slope=3,192109
+summit-g reachable=False nearest=117,0735m; summit slope=1,980923
+summit-h reachable=True nearest=1,953125m; summit slope=4,196328
+Cross-slope bound 85
+summit-a reachable=False nearest=55,92899m; summit slope=2,657156
+summit-b reachable=False nearest=77,75793m; summit slope=2,505987
+summit-c reachable=False nearest=83,04801m; summit slope=1,980923
+summit-d reachable=False nearest=53,87935m; summit slope=10,55181
+summit-e reachable=True nearest=21,8366m; summit slope=5,891169
+summit-f reachable=True nearest=2,762136m; summit slope=3,192109
+summit-g reachable=False nearest=95,38371m; summit slope=1,980923
+summit-h reachable=True nearest=1,953125m; summit slope=4,196328

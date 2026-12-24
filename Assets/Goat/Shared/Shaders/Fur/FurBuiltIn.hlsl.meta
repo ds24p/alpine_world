@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f22eb364dcb64a98ad8f92141d51474d
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Shared/Shaders/Fur/FurBuiltIn.hlsl
+  uploadId: 1056538

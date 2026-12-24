@@ -1,0 +1,111 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+namespace AdaptiveAR.Spatial
+{
+    [DefaultExecutionOrder(220)]public sealed class UnifiedInformationPresenter:MonoBehaviour
+    {
+        public InformationDensityController density;public DestinationNavigation navigation;public SpatialAnnotationPresenter routes;public Camera viewer;
+        public EnvironmentInformationSource[] sources;public WeatherScenarioData weather;
+        public bool terrainOcclusion=true;public int maximumWorldAnnotations=7,maximumPeakAnnotations=6,maximumNatureAnnotations=4;
+        public float approachSuppressionDistance=45,minimumDistance=6,labelTextPixels=15,maximumLabelWidthPixels=220;
+        public IReadOnlyList<InformationExposure> Exposures=>exposures;
+        public string PresentationContext{get;private set;}
+        readonly List<InformationExposure> exposures=new List<InformationExposure>();readonly List<Rect> occupied=new List<Rect>();readonly List<Item> items=new List<Item>();readonly Vector3[] corners=new Vector3[4];readonly RaycastHit[] hits=new RaycastHit[16];
+        Text weatherText,walkingText,safetyText,gestureText;RectTransform weatherPanel,walkingPanel,safetyPanel,gesturePanel;float nextExposureLog;string fingerprint;
+        public sealed class EnvironmentTarget{public NatureLandmarkData data;public RectTransform panel;public Text hint;public Image background;}
+        readonly List<EnvironmentTarget> targets=new List<EnvironmentTarget>();public IReadOnlyList<EnvironmentTarget> EnvironmentTargets=>targets;
+        sealed class Item{public NatureLandmarkData data;public RectTransform panel;public Text text;public InformationExposure exposure;public float relevance;}
+        void Start(){Rebuild();}
+        public void Rebuild()
+        {
+            foreach(var item in items)if(item.panel)Destroy(item.panel.gameObject);items.Clear();targets.Clear();
+            if(sources!=null)foreach(var source in sources){if(!source)continue;source.Refresh();foreach(var d in source.Landmarks){var panel=Make(d.name,transform,out var text);panel.pivot=new Vector2(.5f,0);var hint=MinimalARWidgets.Text("Inspect landmark",panel,new Vector2(436,26),new Vector2(0,-93),22,new Color(.5f,.86f,.81f),TextAnchor.MiddleRight);targets.Add(new EnvironmentTarget{data=d,panel=panel,hint=hint,background=panel.GetComponent<Image>()});items.Add(new Item{data=d,panel=panel,text=text});}}
+            if(!gesturePanel){gesturePanel=Make("Temple gesture confirmation",viewer.transform,out gestureText);gesturePanel.sizeDelta=new Vector2(460,52);gestureText.rectTransform.sizeDelta=new Vector2(436,46);gestureText.alignment=TextAnchor.MiddleCenter;}
+            if(!weatherPanel){weatherPanel=Make("Weather study conditions",viewer.transform,out weatherText);walkingPanel=Make("Walking guidance",viewer.transform,out walkingText);safetyPanel=Make("Scenario warning",viewer.transform,out safetyText);}
+        }
+        RectTransform Make(string name,Transform parent,out Text text)
+        {
+            var panel=MinimalARWidgets.Panel(name,parent,new Vector2(460,220),new Color(.025f,.075f,.08f,.10f),out var background);background.raycastTarget=false;
+            text=MinimalARWidgets.Text("Information",panel,new Vector2(436,208),Vector2.zero,30,new Color(.96f,.99f,.98f),TextAnchor.UpperLeft);var shadow=text.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(.01f,.025f,.03f,.85f);shadow.effectDistance=new Vector2(1,-1);panel.gameObject.SetActive(false);return panel;
+        }
+        public string ContextNow()=>!navigation.Started?"PRE_HIKE":navigation.ModalOpen?"CHECK_IN":navigation.Completed?"ARRIVAL":navigation.ComparisonOpen?"ROUTE_COMPARISON":navigation.context.Current!=null?"JUNCTION_DECISION":navigation.DistanceToNextJunction<=approachSuppressionDistance?"JUNCTION_APPROACH":"CALM_WALKING";
+        float nextRefresh;int lastLevel=-1;string lastContext;
+        void LateUpdate(){string context=ContextNow();if(Time.unscaledTime>=nextRefresh||lastLevel!=density.Level||lastContext!=context){lastLevel=density.Level;lastContext=context;nextRefresh=Time.unscaledTime+.08f;RefreshPresentation();}}
+        public void RefreshPresentation()
+        {
+            if(!walkingPanel||!viewer)return;exposures.Clear();occupied.Clear();PresentationContext=ContextNow();bool setup=!navigation.Started||navigation.ModalOpen;bool decision=PresentationContext=="JUNCTION_DECISION"||PresentationContext=="ROUTE_COMPARISON";bool approach=PresentationContext=="JUNCTION_APPROACH";int level=density.Level;
+            foreach(var label in routes.Labels)if(label.root.activeSelf){if(label.visible)occupied.Add(routes.ScreenRect(label.panel));InformationDisposition hidden=Enum.TryParse(label.suppressionReason,out InformationDisposition parsed)?parsed:InformationDisposition.OutsideView;Add("route:"+label.data.edgeId,InformationCategory.Navigation,true,label.visible?InformationDisposition.Visible:hidden,label.visible?"Rendered route label":label.suppressionReason,label.title.text+"\n"+label.secondary.text,new[]{"direction",level>=2?"name":"essentialCue",level>=3?"routeMetrics":""});}
+            if(navigation.details.IsOpen)Add(navigation.details.EnvironmentId??"route-details",navigation.details.EnvironmentId==null?InformationCategory.Navigation:navigation.details.EnvironmentCategory,true,navigation.details.IsVisible?InformationDisposition.Visible:InformationDisposition.OutsideView,"World-stable route card",navigation.details.DisplayedText,new[]{"routeDetails"});
+            string walk=UnifiedInformationRules.RelativeArrow(viewer.transform,navigation.RecommendedWalkingDirection)+" "+navigation.DestinationName;
+            if(level>=2&&navigation.HasRemainingMetrics)walk+="\n"+(navigation.RemainingMeters/1000).ToString("F2")+" km remaining";
+            if(level>=3&&navigation.HasRemainingMetrics)walk+=" · "+navigation.RemainingWalkingMinutes+" min";
+            if(level>=4&&navigation.HasRemainingMetrics)walk+="\n"+new[]{"Easy","Moderate","Difficult"}[Mathf.Clamp(navigation.RemainingDifficulty,0,2)]+" · +"+navigation.RemainingAscent.ToString("F0")+" m ahead";
+            if(level>=5&&navigation.NextJunctionId!=null)walk+="\nNext junction in "+navigation.DistanceToNextJunction.ToString("F0")+" m";
+            if(navigation.Completed)walk="Arrived · "+navigation.DestinationName;
+            else if(navigation.OffPlannedRoute)walk=navigation.DestinationName+"\nDifferent trail · choose a route at the next junction";
+            walkingText.text=Hierarchy(walk);bool showWalk=!setup&&!decision;walkingPanel.gameObject.SetActive(showWalk);Personal(walkingPanel,new Vector2(.19f,.86f));
+            Add("walking-guidance",InformationCategory.Navigation,true,showWalk?InformationDisposition.Visible:setup?InformationDisposition.Setup:InformationDisposition.Context,"Junction labels take precedence over walking status",walk,new[]{"destination",level>=2&&navigation.HasRemainingMetrics?"remainingDistance":"",level>=3&&navigation.HasRemainingMetrics?"remainingWalkingMinutes":"",level>=4&&navigation.HasRemainingMetrics?"remainingDifficulty":"",level>=4&&navigation.HasRemainingMetrics?"remainingAscent":"",level>=5&&navigation.NextJunctionId!=null?"nextJunctionDistance":""});if(showWalk)occupied.Add(ScreenRect(walkingPanel));
+            string weatherValue=UnifiedInformationRules.WeatherText(weather,level,out var weatherFields);weatherText.text=Hierarchy(weatherValue)+(weatherValue.Length>0?"\n<size=22>H · Weather details</size>":"");bool weatherAvailable=weather&&(weather.temperatureAvailable||weather.conditionAvailable||weather.windAvailable||weather.visibilityAvailable);bool showWeather=!setup&&!decision&&!approach&&weatherValue.Length>0;
+            weatherPanel.gameObject.SetActive(showWeather);Personal(weatherPanel,new Vector2(.81f,.86f));
+            Add("weather:"+(weather?weather.scenarioId:"unconfigured"),InformationCategory.Weather,weatherAvailable,!weatherAvailable?InformationDisposition.MissingMetadata:setup?InformationDisposition.Setup:level==1?InformationDisposition.Density:decision||approach?InformationDisposition.Context:weatherValue.Length==0?InformationDisposition.MissingMetadata:InformationDisposition.Visible,!weatherAvailable?"No configured study weather":decision||approach?"Navigation priority":"Shared density field rules",weatherValue,weatherFields);if(showWeather)occupied.Add(ScreenRect(weatherPanel));
+            var weatherExposure=exposures.Last(e=>e.id.StartsWith("weather:"));weatherExposure.provenance=weather?"Simulated study weather scenario "+weather.scenarioId:"Unconfigured study weather";weatherExposure.availableFields=weather?new[]{weather.temperatureAvailable?"temperatureCelsius":null,weather.conditionAvailable&&!string.IsNullOrWhiteSpace(weather.condition)?"condition":null,weather.windAvailable?"windKilometresPerHour":null,weather.visibilityAvailable?"visibilityKilometres":null,weather.windDirectionAvailable&&!string.IsNullOrWhiteSpace(weather.windDirection)?"windDirection":null,!string.IsNullOrWhiteSpace(weather.additionalInformation)?"additionalInformation":null}.Where(f=>f!=null).ToArray():Array.Empty<string>();weatherExposure.unavailableFields=new[]{"temperatureCelsius","condition","windKilometresPerHour","visibilityKilometres","windDirection","additionalInformation"}.Except(weatherExposure.availableFields).ToArray();
+            AddMissingWeatherFields(level);
+            bool warning=weather&&!string.IsNullOrWhiteSpace(weather.safetyWarning);safetyText.text=warning?weather.safetyWarning:"";safetyPanel.gameObject.SetActive(warning&&!setup);Personal(safetyPanel,new Vector2(.5f,.72f));if(warning)Add("scenario-warning",InformationCategory.Safety,true,setup?InformationDisposition.Setup:InformationDisposition.Visible,"Safety bypasses optional density reduction",safetyText.text,new[]{"safetyWarning"});
+            if(warning&&!setup)occupied.Add(ScreenRect(safetyPanel));
+            foreach(var item in items){item.panel.gameObject.SetActive(false);item.relevance=Vector3.Angle(viewer.transform.forward,item.data.position-viewer.transform.position)*4+Vector3.Distance(viewer.transform.position,item.data.position)*.02f-item.data.priority;}
+            items.Sort((a,b)=>{int compare=a.relevance.CompareTo(b.relevance);return compare!=0?compare:string.CompareOrdinal(a.data.id,b.data.id);});int total=0,peaks=0,nature=0;
+            foreach(var item in items)
+            {
+                var d=item.data;float distance=Vector3.Distance(viewer.transform.position,d.position);InformationDisposition disposition=InformationDisposition.Visible;string reason="Relevant visible procedural feature";
+                if(!d.available||string.IsNullOrWhiteSpace(d.name)){disposition=InformationDisposition.MissingMetadata;reason="Missing name or feature metadata";}
+                else if(setup){disposition=InformationDisposition.Setup;reason="Questionnaire owns attention";}
+                else if(level==1){disposition=InformationDisposition.Density;reason="Optional information hidden at Level 1";}
+                else if(decision||approach||navigation.details.IsOpen){disposition=InformationDisposition.Context;reason="Navigation decision/detail priority";}
+                else if(distance<minimumDistance||distance>d.maximumDistance){disposition=InformationDisposition.Distance;reason="Outside relevance distance";}
+                else{Vector3 vp=viewer.WorldToViewportPoint(d.position);if(vp.z<=0||vp.x<.025f||vp.x>.975f||vp.y<.03f||vp.y>.94f){disposition=InformationDisposition.OutsideView;reason="Feature outside camera view";}else if(terrainOcclusion&&Occluded(d.position)){disposition=InformationDisposition.Occluded;reason="Feature hidden by terrain";}}
+                bool peak=d.informationCategory==InformationCategory.Peak;int limit=peak?Mathf.Min(maximumPeakAnnotations,UnifiedInformationRules.PeakLimit(level)):Mathf.Min(maximumNatureAnnotations,UnifiedInformationRules.NatureLimit(level));
+                if(disposition==InformationDisposition.Visible&&(total>=maximumWorldAnnotations||(peak?peaks:nature)>=limit||level==2&&total>=1)){disposition=InformationDisposition.Capacity;reason="Category/shared simultaneous annotation budget";}
+                string text=UnifiedInformationRules.LandmarkText(d,level,distance,out var fields);item.text.text=Hierarchy(text);
+                if(disposition==InformationDisposition.Visible)
+                {
+                    item.panel.position=d.position+Vector3.up*(peak?8:3);item.panel.rotation=Quaternion.LookRotation((item.panel.position-viewer.transform.position).normalized,Vector3.up);Size(item.panel);
+                    Rect rect=ScreenRect(item.panel);if(rect.xMin<2||rect.xMax>viewer.pixelWidth-2||rect.yMin<2||rect.yMax>viewer.pixelHeight-2||occupied.Any(r=>r.Overlaps(rect))){disposition=InformationDisposition.Overlap;reason="Screen bounds or higher-priority annotation overlap";}
+                    else{occupied.Add(rect);item.panel.gameObject.SetActive(true);total++;if(peak)peaks++;else nature++;}
+                }
+                item.exposure=Add(d.id,d.informationCategory,d.available,disposition,reason,text,fields);item.exposure.simulated=d.simulated;item.exposure.provenance=d.provenance;
+                item.exposure.availableFields=new[]{!string.IsNullOrWhiteSpace(d.name)?"name":null,!string.IsNullOrWhiteSpace(d.region)?"region":null,"distance",d.hasElevation?"relativeSimulationElevation":null,!peak&&!string.IsNullOrWhiteSpace(d.category)?"category":null,!peak&&!string.IsNullOrWhiteSpace(d.briefDescription)?"briefDescription":null,!peak&&!string.IsNullOrWhiteSpace(d.description)?"description":null}.Where(f=>f!=null).ToArray();item.exposure.unavailableFields=(peak?new[]{"name","relativeSimulationElevation"}:new[]{"name","category","briefDescription","description"}).Except(item.exposure.availableFields).ToArray();
+            }
+            gestureText.text=density.ParticipantFeedback;gesturePanel.gameObject.SetActive(!setup&&Time.unscaledTime<density.ParticipantFeedbackUntil);Personal(gesturePanel,new Vector2(.5f,.18f));
+            if(Time.unscaledTime>=nextExposureLog&&navigation.log.SessionId!=null){nextExposureLog=Time.unscaledTime+.5f;string next=PresentationContext+"|"+level+"|"+string.Join(";",exposures.Select(e=>e.id+":"+e.disposition+":"+string.Join(",",e.fields)));if(next!=fingerprint){fingerprint=next;navigation.log.Record("INFORMATION_PRESENTATION_CHANGED");}}
+        }
+        void AddMissingWeatherFields(int level){if(!weather)return;foreach(var field in new[]{Tuple.Create("temperature",weather.temperatureAvailable),Tuple.Create("condition",weather.conditionAvailable&&!string.IsNullOrWhiteSpace(weather.condition)),Tuple.Create("wind",weather.windAvailable),Tuple.Create("visibility",weather.visibilityAvailable)})if(!field.Item2)Add("weather-field:"+field.Item1,InformationCategory.Weather,false,InformationDisposition.MissingMetadata,"Not supplied by study scenario","",Array.Empty<string>());}
+        bool Occluded(Vector3 p){Vector3 delta=p+Vector3.up-viewer.transform.position;int count=Physics.RaycastNonAlloc(viewer.transform.position,delta.normalized,hits,delta.magnitude-.5f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);for(int i=0;i<count;i++)if(hits[i].collider is TerrainCollider)return true;return false;}
+        void Personal(RectTransform panel,Vector2 viewport){float depth=1.5f;panel.position=viewer.ViewportToWorldPoint(new Vector3(viewport.x,viewport.y,depth));panel.rotation=viewer.transform.rotation;Size(panel);}
+        void Size(RectTransform panel){float depth=Mathf.Max(.1f,Vector3.Dot(panel.position-viewer.transform.position,viewer.transform.forward));float perPixel=2*depth*Mathf.Tan(viewer.fieldOfView*.5f*Mathf.Deg2Rad)/Mathf.Max(1,viewer.pixelHeight);panel.localScale=Vector3.one*perPixel*labelTextPixels/30;Rect rect=ScreenRect(panel);float max=Mathf.Min(maximumLabelWidthPixels,viewer.pixelWidth*.28f);if(rect.width>max)panel.localScale*=max/rect.width;}
+        public Rect ScreenRect(RectTransform panel){panel.GetWorldCorners(corners);Vector2 min=Vector2.one*float.PositiveInfinity,max=Vector2.one*float.NegativeInfinity;for(int i=0;i<4;i++){Vector3 p=viewer.WorldToScreenPoint(corners[i]);min=Vector2.Min(min,p);max=Vector2.Max(max,p);}return Rect.MinMaxRect(min.x,min.y,max.x,max.y);}
+        InformationExposure Add(string id,InformationCategory category,bool available,InformationDisposition disposition,string reason,string text,string[] fields){var e=new InformationExposure{id=id,category=category.ToString(),available=available,disposition=disposition.ToString(),reason=reason,text=disposition==InformationDisposition.Visible?text:null,fields=disposition==InformationDisposition.Visible?fields.Where(f=>!string.IsNullOrEmpty(f)).ToArray():Array.Empty<string>(),availableFields=fields.Where(f=>!string.IsNullOrEmpty(f)).ToArray(),unavailableFields=Array.Empty<string>(),simulated=true};exposures.Add(e);return e;}
+        public PresentedInformationSnapshot CaptureSnapshot(){var visible=exposures.Where(e=>e.disposition=="Visible").ToArray();return new PresentedInformationSnapshot{selectedDensity=density.Level,context=PresentationContext,visibleCategories=visible.Select(e=>e.category).Distinct().ToArray(),counts=Enum.GetNames(typeof(InformationCategory)).Select(c=>new CategoryExposureCount{category=c,visible=visible.Count(e=>e.category==c)}).ToArray(),annotations=exposures.ToArray()};}
+        public Rect[] ActiveWorldRectangles()=>items.Where(i=>i.panel.gameObject.activeSelf).Select(i=>ScreenRect(i.panel)).ToArray();
+        static string Hierarchy(string text){if(string.IsNullOrEmpty(text))return "";int split=text.IndexOf('\n');string head=split<0?text:text.Substring(0,split),body=split<0?"":text.Substring(split+1);return "<b><size=34>"+head+"</size></b>"+(body.Length>0?"\n<size=26>"+body+"</size>":"");}
+        public bool InspectLandmark(string id)
+        {
+            var item=items.Find(i=>i.data.id==id);if(item==null||!item.data.available)return false;var d=item.data;float distance=Vector3.Distance(viewer.transform.position,d.position);var lines=new List<string>();
+            if(!string.IsNullOrWhiteSpace(d.category))lines.Add(d.category);
+            if(d.hasElevation)lines.Add((d.informationCategory==InformationCategory.Peak?"Summit height: ":"Height: ")+d.relativeElevation.ToString("F0")+" m");
+            lines.Add((distance/1000).ToString("F2")+" km away · "+UnifiedInformationRules.Bearing(viewer.transform.position,d.position));
+            if(!string.IsNullOrWhiteSpace(d.region))lines.Add(d.region);
+            string description=!string.IsNullOrWhiteSpace(d.description)?d.description:d.briefDescription;if(!string.IsNullOrWhiteSpace(description))lines.Add(description);
+            if(navigation.Router.nodes.ContainsKey(d.id)&&navigation.NearestEdgeId!=null&&navigation.Router.Find(navigation.Router.edges[navigation.NearestEdgeId].from,d.id)!=null)lines.Add("Connected by hiking trails");
+            navigation.details.OpenEnvironment(d.id,d.informationCategory,d.name,string.Join("\n",lines),d.provenance+"; simulated geographic data; heights relative to simulation origin; bearing uses +Z north; distance is straight-line");return true;
+        }
+        public bool InspectWeather(){if(!weather)return false;string text=UnifiedInformationRules.WeatherText(weather,5,out _);if(string.IsNullOrEmpty(text))return false;navigation.details.OpenEnvironment("weather:"+weather.scenarioId,InformationCategory.Weather,"Weather",text,"Simulated study conditions: "+weather.scenarioId);return true;}
+        public Vector3? VisibleLandmarkPanelPosition(InformationCategory category){var item=items.FirstOrDefault(i=>i.panel.gameObject.activeSelf&&i.data.informationCategory==category);return item==null?(Vector3?)null:item.panel.position+item.panel.up*item.panel.rect.height*item.panel.localScale.x*.5f;}
+    }
+}
+
+
+
+

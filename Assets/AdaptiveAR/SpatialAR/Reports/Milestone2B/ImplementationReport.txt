@@ -1,0 +1,80 @@
+Milestone 2B — Adaptive information density and context-aware hiking assistance
+3 December 2026
+
+Updated scene
+Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity
+Backup: Assets/AdaptiveAR/Backups/AlpineHikingWorld-Before2B.unity
+Exact pre-edit serialized scene/configuration and source copies: Assets/AdaptiveAR/SpatialAR/Backups/Before2B-20261203/
+
+Routing feasibility
+Read RoutingFeasibility.txt, RoutingLimitations.txt and RoutingSnapshot.json in this directory.
+Raw graph topology connects all 109 nodes through 138 edges. Eleven edges have incomplete WalkingSegment status with existing full-width grade/crossfall/profile review reasons. These are excluded from navigation and alternatives. The completed-edge subgraph has 127 usable edges and reaches 101 nodes from the southern entrance. Eight unreachable nodes are listed explicitly in RoutingLimitations.txt; this milestone does not repair or certify them.
+Woodland hut site (hut-d) is a real existing destination. J01 genuinely supports two simple completed-edge routes to that destination. Forced first-edge routing bans revisiting J01, preventing a false alternative that immediately doubles back through the same decision junction.
+J01 shorter route: approximately 1750.4 m, 30 min, 80.3 m ascent, maximum existing edge rating Easy.
+J01 alternative via Hut A: approximately 3337.2 m, 53 min, 119.8 m ascent, maximum existing edge rating Easy.
+Both alternatives share downstream segments; they are not fully edge-disjoint. There is no demonstrated difficulty advantage between these two Easy paths. The implementation offers a genuinely shorter route and displays ascent/difficulty separately; it does not claim that shorter means easier, safer or scenic.
+Metrics use measured 3D polyline distance, directional positive elevation changes, and the existing Naismith-style approximation: 60*(distance/5000 + ascent/600) minutes, rounded up. No descent penalty. Runtime walking speed 8 m/s is deliberately independent of that hiking-time estimate.
+
+Architecture and files
+New runtime components under Assets/AdaptiveAR/SpatialAR/Runtime/:
+HikingRouting.cs: portable read-only node/edge snapshots, ordered paths, deterministic Dijkstra with stable tie-breaking, route validation and forced-first-edge alternatives.
+DestinationNavigation.cs: selected destination, starting-edge projection, route progress, next junction/recommended branch, explicit route choices, arrival/deviation state, questionnaire/check-in state and route-comparison state.
+InformationDensityController.cs: five levels, pure content rules, transparent baseline policy, experiment modes, hysteresis, cooldown and temporary manual override.
+HikingScenarioInterface.cs: transient screen-aligned questionnaire/check-in and brief feedback. Runtime IMGUI uses existing Unity facilities; no UI package was added. Walking annotations and route comparison remain world-space.
+HikingResearchLog.cs: local JSONL events with consistent UTC ISO 8601 timestamps and schemaVersion=1.
+New AlpineRoutingAdapter.cs in Adapters/: translates existing graph, landmarks and completed WalkingSegments without modifying them.
+New Editor/AdaptiveHikingEditor.cs and Editor/AdaptiveHikingValidation.cs: explicit integration/inspection and temporary Play Mode validation.
+New Validation/AdaptiveHikingProbe.cs: synthetic input, scenario state assertions, log checks and screenshots.
+Updated existing AnnotationData.cs, SpatialAnnotationPresenter.cs, MinimalARWidgets.cs, RouteDetailCard.cs and ARInputRouter.cs: optional navigation/density integration, secondary content, compact comparison content and explicit plan/recenter controls. Existing placement resolver, controller and camera are preserved. Old scenes without the new optional components retain the prior presentation behavior.
+
+Navigation behavior
+The scene preselects Woodland hut site and shows it in the pre-hike setup. The selected ID is Inspector-configurable; a destination-picker UI is not added. The initial route is computed from projection onto the real starting edge, comparing costs through both endpoints. Remaining distance accounts for the projected partial edge. PlannedRoute retains full graph edges for topology validation; it is not a fabricated graph node at the player's feet.
+Junction detection is enabled for real junctions along the world rather than restricted to the J01 demo. Its preferred J01/incoming references and existing spawn are retained. The next junction and outgoing recommendation follow the planned ordered path. At junctions, label metrics are recomputed for the selected destination through that actual branch. Basic alternative labels retain the existing immediate destination name (for example Via Hut A site).
+Movement is always free. Deviation is logged and the current plan is retained; there is no automatic steering or silent route replacement. A branch without a completed route cannot be confirmed as a route to the destination.
+R while a route detail card is open explicitly plans that branch. When it is substantially longer than a valid alternative, a compact world-stable comparison offer appears. 1 continues the selected route; 2 inspects the shorter route; 3 explicitly accepts it. Escape dismisses the comparison and retains the selected route. V explicitly requests comparison again. Automatic offers do not repeatedly challenge the same junction/edge/destination choice. High reported fatigue can trigger the same neutral comparison when entering a junction on a longer planned route. Route-assistance behavior is mode-independent and separately configurable.
+
+Questionnaire and check-in
+Mood and physical fatigue are separate integer ratings 1–5, with the exact question wording and descriptive response labels from the specification. Neither is inferred from elapsed time or treated as a direct cognitive-load measure. Confirmation requires both responses. The initial setup temporarily gates walking; the controller is enabled again on submission without altering its configuration.
+A real completed trail sample at approximately (1867.84,111.35,629.99) is the configurable check-in checkpoint. Authoring verified >75m clearance from all junctions. Runtime requires calm navigation context, more than 50m to the next/all nearby junctions, no detail card, no route-comparison decision, and no active questionnaire. The checkpoint has a configurable radius, cooldown and explicit Waiting/Open/Postponed/Submitted states. A submitted update does not prompt again. Postponement defaults to 90s; at most two prompts are allowed. The checkpoint is a configuration position, not a placeholder scene object.
+
+Five density levels
+1 Minimal: planned route arrow and Follow this trail. Nonrecommended branch labels are hidden when a reliable recommendation exists.
+2 Low: meaningful destination name and basic alternative branch labels.
+3 Medium: measured distance and estimated walking minutes for supported routes.
+4 High: maximum source edge difficulty and directional ascent.
+5 Maximum: number of upcoming junction decisions along the computed branch route. This is derived from actual node kinds, not raw diagnostic semantic tags. No fictional POIs or scenic descriptions are added. Where richer source metadata is absent, it is not fabricated.
+Anchors remain 6m outward and 2m above trails, with the existing yaw-facing behavior and projected sizing. Higher levels grow compact secondary content vertically. Width stays capped at 190 pixels; maximum density panel height is separately configurable (104 pixels). Taller labels have a bounded 1m layout allowance, with thin leaders only if needed. Underlying anchors never move when density changes. This is a local layout heuristic, not a global label optimization system.
+
+Adaptation policy and experiment controls
+Configure InformationDensityController on Spatial AR Navigation before Play:
+Manual: scroll controls levels; no automatic density changes.
+Automatic: context controls levels; scroll corrections are disabled with brief feedback.
+UserCorrectableAutomatic (default): context controls levels and scroll corrections establish a temporary override.
+Scroll up/down changes one level per accepted wheel event, clamped to 1–5 with a configurable debounce. It does not change camera FOV or movement. Each actual change is logged with prior/new density, mood, fatigue, current context and override status. Feedback is transient; there is no permanent slider.
+Default baseline: calm trail Level 2; relevant junction approach Level 3; route comparison Level 4. High fatigue limits nonessential detail to Level 2 on calm trails/Level 3 at decisions. Negative reported mood suppresses optional automatic feedback; it does not assert cognitive overload. These are transparent initial research hypotheses, not validated psychological rules.
+Default approach hysteresis enters at 35m and exits at 45m; context must stabilize for 1.5s. Automatic changes have an 8s cooldown. Manual override defaults to 45s. An override can expire while an existing automatic cooldown still applies; automatic changes wait for both. Stable policy decisions log proposed level, contextual factors and whether applied, suppressed by manual mode or deferred by override. UI/content rules and policy calculations remain separate.
+
+Research logging
+HikingResearchLog.loggingEnabled disables local output. Logs are written to Application.persistentDataPath/AdaptiveARResearch/<random-session-id>.jsonl. No network upload occurs. SessionLogPath.txt identifies the last automated run; ValidationSession.jsonl is its exported local copy.
+Events cover session start/end, scenario/destination, initial and updated self-reports, junction entry/exit, route plan/choice/deviation, automatic decisions/changes, manual corrections, alternative offer/view/accept/reject, detail card open/close/recenter and task completion. Rows include schema version, UTC timestamp, anonymous session ID, experiment mode, relevant context, mood/fatigue, density and route edge IDs. No participant name or unnecessary personal identifiers are collected. This is prototype event recording, not an ethics/consent workflow or a validated study analysis system.
+
+Validation
+Final executed run: 100 PASS assertions, Failures: 0. Separate post-Play SESSION_END check: PASS. Unity compiled and ran the final code; no new compilation errors or runtime exceptions occurred in the final run. Earlier harness runs exposed a live-log sharing issue, insufficient input/cooldown settling and high-density overlap; their reports are retained as development history. The final targeting test waits for camera-facing layout to settle before selecting.
+Final preservation: all 126 tracked asset/dependency/input/pipeline hashes match the retained baseline; 16 Terrain and 16 TerrainCollider serialized components, TrailGraph, HikingNetwork, ExpandedWorld, camera, CharacterController, controller, spawn, light and RenderSettings match the exact pre-2B scene. Only AR component configuration/root component membership changed, with five new scenario components. The walking speed remains serialized as 8m/s. See Preservation.json. The baseline uses the retained post-2A.1 terrain state; the older three-TerrainData baseline discrepancy documented in Milestone 2A.1 was not reverted.
+Editor authoring queue flags are disabled for delivery. Test-only mode/timeouts and player repositioning were discarded on leaving Play Mode. The saved scene retains the default user-correctable automatic mode, 45s override and 8s automatic cooldown.
+See RuntimeValidation.txt for final executed assertions; SessionEndValidation.txt checks shutdown logging; Preservation.json checks the environment and serialized components. Earlier harness results are retained separately with their failures, not presented as final passes.
+Tests use actual synthetic Input System W/mouse/scroll/E/Escape events plus direct scenario API calls for questionnaire and comparison state checks. Checkpoint, progress and arrival tests reposition the controller onto real graph locations; they do not prove an uninterrupted full-route traversal. Rendered label/card captures use 1600x1000 and high-density close/far checks use 960x600. Questionnaire/check-in captures use the actual Game view dimensions. The current two-branch J01 case is the visual acceptance scenario; dense higher-degree junction layouts throughout the full world are not exhaustively reviewed.
+
+Exact manual review
+1. Open the existing AlpineHikingWorld scene and press Play. Answer both questionnaire items, then Begin hike. If Unity has released focus, click the Game view to capture the cursor.
+2. Walk toward J01 using WASD and mouse. Speed remains 8m/s. The recommended branch leads to Woodland hut site.
+3. Scroll down to Level 1, then upward through all five levels. In default UserCorrectableAutomatic mode, observe brief You set detail level feedback; the level is held for 45s. After both override and cooldown expire, junction context returns to the policy level. For separate conditions, stop Play, change mode in the Inspector, and restart the same scene.
+4. Look at a label and press E. Inspect the same world-stable detail card; turn/walk to verify stability and use E to recenter. Escape closes it; Escape again releases the cursor.
+5. To exercise a longer route, look at the Via Hut A site branch, E to inspect, then R to plan it. Observe the shorter alternative offer. Press 1 to keep it, or 2 to inspect and 3 to accept the shorter route. Confirm the plan changes only on explicit action. V requests another comparison of the selected plan.
+6. Follow the shorter branch beyond J01 toward the checkpoint listed in Checkpoint.txt. In calm context the check-in appears. Postpone and verify no immediate repeat; return after the cooldown or submit updated separate ratings. It must not open while a detail card/comparison is active or near a junction.
+7. Walk away from the plan and verify deviation feedback without auto-steering. Reach the destination to trigger completion. Full end-to-end walking remains a manual review task.
+8. Inspect the local JSONL session. Exit Play to record SESSION_END. Disable loggingEnabled before Play when logs are unwanted.
+9. Automated rerun: outside Play Mode choose Adaptive AR > Milestone 2B > Run Scenario Checks. Tests temporarily change runtime timeouts/modes, render targets and player positions; these are not saved to the scene.
+
+Known limits
+This is desktop simulated AR, not stereoscopic XR or calibrated optical see-through rendering. Route availability relies on existing completed segment metadata; this milestone does not recertify full-world terrain safety. Shortest path is by distance only; maximum edge rating is displayed separately, not an optimized easiest-route score. No scenic ranking, personal preference learning, participant randomization, statistical analysis or automatic destination switching is implemented. No nearby POI annotation is invented to fill Level 5. The prototype uses a selected destination configured before Play. Alternative prompts use compact spatial cards with keyboard decisions rather than hand/eye tracking. Multi-junction route behavior is implemented, but comprehensive full-network human traversal and study piloting remain necessary.

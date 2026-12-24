@@ -1,0 +1,38 @@
+{
+  "milestone": "Alpine World Environmental and Navigation Visual Polish",
+  "date": "2026-12-06",
+  "backup": "EnvironmentalPolishBackup-20261206-131543/",
+  "instances": 12911,
+  "trees": 1922,
+  "shrubs": 1902,
+  "grass": 7549,
+  "rocks": 1538,
+  "completedSegments": 127,
+  "groundingFailures": 0,
+  "capsuleSamples": 18525,
+  "sceneryBlockers": 0,
+  "signboards": 203,
+  "research": {
+    "assertions": 110,
+    "failures": 0
+  },
+  "adaptation": {
+    "assertions": 16,
+    "failures": 0
+  },
+  "preservationPassed": true,
+  "documentedPresentationFiles": [
+    "Assets/AdaptiveAR/SpatialAR/Runtime/EnvironmentalGazeTargeting.cs",
+    "Assets/AdaptiveAR/SpatialAR/Runtime/MinimalARWidgets.cs",
+    "Assets/AdaptiveAR/SpatialAR/Runtime/SpatialAnnotationPlacement.cs",
+    "Assets/AdaptiveAR/SpatialAR/Runtime/SpatialAnnotationPresenter.cs",
+    "Assets/AdaptiveAR/SpatialAR/Runtime/UnifiedInformationPresenter.cs"
+  ],
+  "screenshotPairs": 9,
+  "remaining": [
+    "Terrain bench walls and some cylindrical silhouettes require local terrain/routing reconciliation.",
+    "Faceted shorelines and the finite world edge remain.",
+    "Distant blue atmospheric horizon is proposed only.",
+    "Visual review is sampled; no standalone performance benchmark was run."
+  ]
+}

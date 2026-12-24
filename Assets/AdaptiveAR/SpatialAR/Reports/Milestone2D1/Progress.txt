@@ -1,0 +1,35 @@
+PASS Normalized gesture threshold serialized
+PASS Walking speed and corridor preserved
+PASS Small wheel deltas accumulate
+PASS Same burst cannot skip levels
+PASS Manual confirmation duration
+PASS Upper density bound
+PASS Lower density bound
+Position 1 (1334.91, 146.20, 765.11) edge=trail-44768-59200-0D1E6D35 context=CALM_WALKING eligible=summit-b,summit-c,summit-e,summit-g,summit-h visible=summit-b,summit-c,summit-e,summit-g,summit-h
+PASS All eligible summits at trail position 1
+PASS Peak density policy 2
+PASS Shared rendered density 2
+PASS Peak density policy 3
+PASS Shared rendered density 3
+PASS Peak density policy 4
+PASS Shared rendered density 4
+PASS Peak density policy 5
+PASS Shared rendered density 5
+PASS Peak names bypass both old caps
+PASS Distant eligible peak ignores proximity cutoff
+PASS Intervening scene geometry hides summit
+PASS Summit returns after occluder removed
+PASS Free look continuously reevaluates summits
+PASS Offset peak label retains gaze targeting
+PASS E opens peak detail card
+Position 2 (789.87, 187.28, 1494.61) edge=trail-77045-118105-337FAAB0 context=CALM_WALKING eligible=summit-f visible=summit-f
+PASS All eligible summits at trail position 2
+Position 3 (2984.54, 315.40, 2422.16) edge=trail-158908-164544-1F4171E0 context=CALM_WALKING eligible=summit-a,summit-d visible=summit-a,summit-d
+PASS All eligible summits at trail position 3
+PASS Junction priority retained
+PASS Environmental discovery restored after junction
+PASS Weather configuration unchanged
+PASS Weather/nature density rules unchanged
+PASS Route alternatives remain graph valid
+PASS Check-in retained
+PASS Pre-hike questionnaire retained

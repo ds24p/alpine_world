@@ -1,0 +1,8 @@
+Representative Editor Play-mode measurements; not a whole-world or standalone-player benchmark.
+Unity 6000.3.3f1; GPU NVIDIA GeForce RTX 5060 Laptop GPU; graphics Direct3D12; instancing=True
+Render resolution 1600 x 1000; vSync=0; targetFrameRate=-1
+Scene renderers=2328; colliders=5081; logical 2F instances=20049
+(910.98, 172.25, 1176.30) edge=trail-77045-79124-558D0F50 frames=257 mean=7,83 ms median=6,49 p95=13,95 FPS=127,7 submittedInstances=403 drawCalls=199
+(1103.89, 209.53, 1748.18) edge=trail-100186-118105-388464A2 frames=308 mean=6,51 ms median=5,39 p95=13,03 FPS=153,6 submittedInstances=231 drawCalls=149
+(1523.72, 120.98, 1739.69) edge=trail-113615-115635-1B0ED7B3 frames=267 mean=7,51 ms median=6,19 p95=14,05 FPS=133,2 submittedInstances=499 drawCalls=281
+Allocated=903 MiB; reserved=1411 MiB; managed=796 MiB; textures=1039 MiB

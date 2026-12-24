@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e7785707467f4d54a504915e9ecb31d6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431972
+  packageName: 'Goat: Realistic Farm Animals Demo'
+  packageVersion: 1.0.0
+  assetPath: Assets/Goat/Demo/Materials/Built-in/Warm limestone.mat
+  uploadId: 1056538

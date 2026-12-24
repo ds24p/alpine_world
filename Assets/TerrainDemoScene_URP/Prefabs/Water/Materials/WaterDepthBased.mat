@@ -149,6 +149,8 @@ Material:
     - _Rim_Falloff: 2.21
     - _Rim_Normal_Mask: 0.63
     - _Rim_Smoothness: 0.1
+    - _ScreenSpaceReflections: 1
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0.979
     - _Speed: 0.02
     - _SrcBlend: 5
@@ -210,4 +212,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  version: 10
+  version: 11

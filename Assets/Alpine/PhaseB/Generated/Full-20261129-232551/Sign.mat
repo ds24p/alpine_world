@@ -32,10 +32,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -153,8 +153,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -210,10 +211,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -331,8 +332,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -388,10 +390,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -509,8 +511,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -566,10 +569,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -687,8 +690,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -744,10 +748,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -865,8 +869,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -922,10 +927,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -1043,8 +1048,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -1100,10 +1106,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -1221,8 +1227,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -1278,10 +1285,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -1399,8 +1406,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -1456,10 +1464,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -1577,8 +1585,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -1634,10 +1643,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -1755,8 +1764,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -1812,10 +1822,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -1933,8 +1943,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -1990,10 +2001,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -2111,8 +2122,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -2168,10 +2180,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -2289,8 +2301,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -2346,10 +2359,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -2467,8 +2480,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -2524,10 +2538,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -2645,8 +2659,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -2702,10 +2717,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -2823,8 +2838,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -2880,10 +2896,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -3001,8 +3017,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -3058,10 +3075,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -3179,8 +3196,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -3236,10 +3254,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -3357,8 +3375,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -3414,10 +3433,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -3535,8 +3554,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -3592,10 +3612,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -3713,8 +3733,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -3770,10 +3791,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -3891,8 +3912,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -3948,10 +3970,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -4069,8 +4091,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -4126,10 +4149,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -4247,8 +4270,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -4304,10 +4328,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -4425,8 +4449,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -4482,10 +4507,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -4603,8 +4628,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -4660,10 +4686,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -4781,8 +4807,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -4838,10 +4865,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -4959,8 +4986,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -5016,10 +5044,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -5137,8 +5165,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -5194,10 +5223,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -5315,8 +5344,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -5372,10 +5402,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -5493,8 +5523,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -5550,10 +5581,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -5671,8 +5702,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -5728,10 +5760,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -5849,8 +5881,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -5906,10 +5939,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -6027,8 +6060,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -6084,10 +6118,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -6205,8 +6239,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -6262,10 +6297,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -6383,8 +6418,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -6440,10 +6476,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -6561,8 +6597,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -6618,10 +6655,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -6739,8 +6776,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -6796,10 +6834,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -6917,8 +6955,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -6974,10 +7013,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -7095,8 +7134,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -7152,10 +7192,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -7273,8 +7313,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -7330,10 +7371,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -7451,8 +7492,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -7508,10 +7550,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -7629,8 +7671,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -7686,10 +7729,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -7807,8 +7850,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -7864,10 +7908,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -7985,8 +8029,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -8042,10 +8087,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -8163,8 +8208,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -8220,10 +8266,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -8341,8 +8387,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -8398,10 +8445,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -8519,8 +8566,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -8576,10 +8624,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -8697,8 +8745,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -8754,10 +8803,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -8875,8 +8924,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -8932,10 +8982,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -9053,8 +9103,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -9110,10 +9161,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -9231,8 +9282,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -9288,10 +9340,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -9409,8 +9461,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -9466,10 +9519,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -9587,8 +9640,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -9644,10 +9698,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -9765,8 +9819,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -9822,10 +9877,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -9943,8 +9998,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -10000,10 +10056,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -10121,8 +10177,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -10178,10 +10235,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -10299,8 +10356,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -10356,10 +10414,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -10477,8 +10535,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -10534,10 +10593,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -10655,8 +10714,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -10712,10 +10772,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -10833,8 +10893,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -10890,10 +10951,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -11011,8 +11072,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -11068,10 +11130,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -11189,8 +11251,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -11246,10 +11309,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -11367,8 +11430,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -11424,10 +11488,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -11545,8 +11609,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -11602,10 +11667,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -11723,8 +11788,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -11780,10 +11846,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -11901,8 +11967,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -11958,10 +12025,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -12079,8 +12146,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -12136,10 +12204,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -12257,8 +12325,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -12314,10 +12383,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -12435,8 +12504,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -12492,10 +12562,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -12613,8 +12683,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -12670,10 +12741,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -12791,8 +12862,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -12848,10 +12920,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -12969,8 +13041,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -13026,10 +13099,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -13147,8 +13220,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -13204,10 +13278,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -13325,8 +13399,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -13382,10 +13457,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -13503,8 +13578,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -13560,10 +13636,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -13681,8 +13757,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -13738,10 +13815,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -13859,8 +13936,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -13916,10 +13994,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -14037,8 +14115,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -14094,10 +14173,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -14215,8 +14294,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -14272,10 +14352,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -14393,8 +14473,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -14450,10 +14531,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -14571,8 +14652,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -14628,10 +14710,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -14749,8 +14831,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -14806,10 +14889,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -14927,8 +15010,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -14984,10 +15068,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -15105,8 +15189,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -15284,10 +15369,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -15405,8 +15490,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -15462,10 +15548,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -15583,8 +15669,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -15640,10 +15727,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -15761,8 +15848,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -15818,10 +15906,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -15939,8 +16027,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -15996,10 +16085,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -16117,8 +16206,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -16174,10 +16264,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -16295,8 +16385,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -16352,10 +16443,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -16473,8 +16564,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -16530,10 +16622,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -16651,8 +16743,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -16708,10 +16801,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -16829,8 +16922,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -16886,10 +16980,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -17007,8 +17101,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -17064,10 +17159,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -17185,8 +17280,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -17242,10 +17338,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -17363,8 +17459,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -17420,10 +17517,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -17541,8 +17638,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -17598,10 +17696,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -17719,8 +17817,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -17776,10 +17875,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -17897,8 +17996,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -17954,10 +18054,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -18075,8 +18175,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -18132,10 +18233,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -18253,8 +18354,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -18310,10 +18412,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -18431,8 +18533,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -18488,10 +18591,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -18609,8 +18712,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -18666,10 +18770,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -18787,8 +18891,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -18844,10 +18949,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -18965,8 +19070,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -19022,10 +19128,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -19143,8 +19249,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -19200,10 +19307,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -19321,8 +19428,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -19378,10 +19486,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -19499,8 +19607,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -19556,10 +19665,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -19677,8 +19786,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -19734,10 +19844,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -19855,8 +19965,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -19912,10 +20023,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -20033,8 +20144,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -20090,10 +20202,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -20211,8 +20323,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -20268,10 +20381,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -20389,8 +20502,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -20446,10 +20560,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -20567,8 +20681,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -20624,10 +20739,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -20745,8 +20860,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -20802,10 +20918,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -20923,8 +21039,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -20980,10 +21097,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -21101,8 +21218,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -21158,10 +21276,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -21279,8 +21397,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -21336,10 +21455,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -21457,8 +21576,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -21514,10 +21634,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -21635,8 +21755,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -21692,10 +21813,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -21813,8 +21934,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -21870,10 +21992,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -21991,8 +22113,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -22048,10 +22171,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -22169,8 +22292,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -22226,10 +22350,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -22347,8 +22471,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -22404,10 +22529,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -22525,8 +22650,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -22582,10 +22708,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -22703,8 +22829,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -22760,10 +22887,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -22881,8 +23008,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -22918,7 +23046,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
-  version: 10
+  version: 11
 --- !u!43 &4991547874741696805
 Mesh:
   m_ObjectHideFlags: 0
@@ -22951,10 +23079,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -23072,8 +23200,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -23129,10 +23258,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -23250,8 +23379,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -23307,10 +23437,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -23428,8 +23558,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -23485,10 +23616,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -23606,8 +23737,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -23663,10 +23795,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -23784,8 +23916,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -23841,10 +23974,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -23962,8 +24095,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -24019,10 +24153,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -24140,8 +24274,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -24197,10 +24332,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -24318,8 +24453,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -24375,10 +24511,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -24496,8 +24632,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -24553,10 +24690,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -24674,8 +24811,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -24731,10 +24869,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -24852,8 +24990,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -24909,10 +25048,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -25030,8 +25169,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -25087,10 +25227,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -25208,8 +25348,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -25265,10 +25406,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -25386,8 +25527,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -25443,10 +25585,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -25564,8 +25706,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -25621,10 +25764,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -25742,8 +25885,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -25799,10 +25943,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -25920,8 +26064,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -25977,10 +26122,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -26098,8 +26243,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -26155,10 +26301,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -26276,8 +26422,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -26333,10 +26480,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -26454,8 +26601,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -26511,10 +26659,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -26632,8 +26780,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -26689,10 +26838,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -26810,8 +26959,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -26867,10 +27017,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -26988,8 +27138,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -27045,10 +27196,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -27166,8 +27317,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -27223,10 +27375,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -27344,8 +27496,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -27401,10 +27554,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -27522,8 +27675,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -27579,10 +27733,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -27700,8 +27854,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -27757,10 +27912,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -27878,8 +28033,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -27935,10 +28091,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -28056,8 +28212,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -28113,10 +28270,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -28234,8 +28391,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -28291,10 +28449,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -28412,8 +28570,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -28469,10 +28628,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -28590,8 +28749,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -28647,10 +28807,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -28768,8 +28928,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -28825,10 +28986,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -28946,8 +29107,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -29003,10 +29165,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -29124,8 +29286,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -29181,10 +29344,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -29302,8 +29465,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -29359,10 +29523,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -29480,8 +29644,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -29537,10 +29702,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -29658,8 +29823,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -29715,10 +29881,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -29836,8 +30002,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1
@@ -29893,10 +30060,10 @@ Mesh:
     m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200020001000000030005000400040005000300
+  m_IndexBuffer: 000001000200020001000000030005000400040005000300y
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 6
@@ -30014,8 +30181,9 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: 1.17, y: 0, z: 0}
     m_Extent: {x: 0.13, y: 0.135, z: 0.031}
-  m_MeshUsageFlags: 0
   m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
   'm_MeshMetrics[0]': 1

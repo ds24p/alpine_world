@@ -23,7 +23,26 @@ namespace AdaptiveAR.SpatialEditor
             scroll=GUILayout.BeginScrollView(scroll);
             var nav=UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();var density=nav?nav.GetComponent<InformationDensityController>():null;
             GUI.enabled=EditorApplication.isPlaying&&density;
-            if(density&&EditorApplication.isPlaying){GUILayout.Label("Current: "+nav.ContextName+" · level "+density.Level+"/5");var mode=(HikingExperimentMode)EditorGUILayout.EnumPopup("Experimental mode",density.mode);if(mode!=density.mode){nav.log.DeveloperEventScope=true;density.mode=mode;nav.log.Record("DEVELOPER_MODE_SELECTION",mode.ToString());}level=density.Level;int next=EditorGUILayout.IntSlider("Active density",density.Level,1,5);if(next!=density.Level){level=next;nav.log.DeveloperEventScope=true;SetDensity(density,level);}if(density.mode==HikingExperimentMode.Automatic)EditorGUILayout.HelpBox("Automatic mode rejects participant scroll. Use Manual or User Correctable Automatic to test wheel corrections.",MessageType.Info);}
+            if (density && EditorApplication.isPlaying)
+            {
+                var mode = (HikingExperimentMode)EditorGUILayout.EnumPopup("Experimental mode", density.mode);
+                if (mode != density.mode)
+                {
+                    nav.log.DeveloperEventScope = true;
+                    density.mode = mode;
+                    nav.log.Record("DEVELOPER_MODE_SELECTION", mode.ToString());
+                }
+                foreach (var category in InformationDensityController.Categories)
+                {
+                    int current = density.LevelFor(category);
+                    int next = EditorGUILayout.IntSlider("Active " + category, current, 1, 5);
+                    if (next != current)
+                    {
+                        nav.log.DeveloperEventScope = true;
+                        density.SetDeveloperLevel(category, next);
+                    }
+                }
+            }
             else level=EditorGUILayout.IntSlider("Scenario density",level,1,5);
             if(density&&EditorApplication.isPlaying){DrawAdaptationInspector(nav,density);reportFatigue=EditorGUILayout.IntSlider("Fatigue (1 none; 5 extreme)",reportFatigue,1,5);if(GUILayout.Button("Submit development check-in")){nav.log.DeveloperEventScope=true;nav.SubmitFatigue(reportFatigue);density.TickPolicy();}foreach(string demo in new[]{"Low fatigue","High fatigue","Junction priority","Off-trail priority"})if(GUILayout.Button("Adaptation · "+demo))RunAdaptationScenario(demo);}
             if(GUILayout.Button("Reset to questionnaire",GUILayout.Height(28)))RunScenario("Initial questionnaire",level);
@@ -42,10 +61,19 @@ namespace AdaptiveAR.SpatialEditor
             EditorGUILayout.LabelField("Last activity transition", $"{nav.motor.LastActivityTransition} · {nav.motor.LastActivityTransitionTime:F1} s");
             EditorGUILayout.LabelField("Perceived fatigue", context.PerceivedFatigue?.ToString() ?? "Unset");
             EditorGUILayout.LabelField("Navigation context", density.NavigationContext);
-            EditorGUILayout.LabelField("Candidate / applied density", density.CandidateDensity + " / " + density.Level);
-            EditorGUILayout.LabelField("Manual override", density.OverrideActive
-                ? Mathf.Max(0, density.OverrideUntil - Time.unscaledTime).ToString("F1") + " s remaining" : "Inactive");
-            EditorGUILayout.LabelField("Session preference", $"{density.SessionPreferenceEstimate:F2} · offset {density.SessionPreferenceOffset} · {density.AcceptedCorrectionCount} accepted corrections");
+            EditorGUILayout.LabelField("Head-directed category", density.SelectedCategory?.ToString() ?? "None");
+            foreach (var category in InformationDensityController.Categories)
+                EditorGUILayout.LabelField(category + " candidate / applied",
+                    $"{density.Candidates.For(category)} / {density.Applied.For(category)} · budget {density.BudgetFor(category)} · override {density.OverrideRemaining(category, Time.unscaledTime):F1} s");
+            var snapshot = density.presentation.CaptureSnapshot();
+            EditorGUILayout.LabelField("Environment eligible / rendered", $"{snapshot.environmentEligible} / {snapshot.environmentRendered}");
+            EditorGUILayout.LabelField("Supplementary Trail eligible / rendered", $"{snapshot.trailEligible} / {snapshot.trailRendered}");
+            foreach (var item in snapshot.annotations)
+            {
+                if (item.densityCategory == null) continue;
+                string result = item.disposition == "Visible" ? string.Join(", ", item.fields) : item.reason;
+                EditorGUILayout.LabelField(item.id, result);
+            }
             EditorGUILayout.HelpBox(density.DecisionExplanation, MessageType.None);
         }
         public static void RunAdaptationScenario(string name){var nav=UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();var d=nav.GetComponent<InformationDensityController>();d.mode=HikingExperimentMode.Automatic;RunScenario("Calm walking",3);nav.SubmitFatigue(name=="High fatigue"?5:1);if(name=="Junction priority")RunScenario("Junction J01",3);if(name=="Off-trail priority"){var e=nav.Router.edges[nav.NearestEdgeId];TrailMovementConstraint.Project(e,nav.motor.transform.position,out _,out var tangent,out _);var body=nav.motor.GetComponent<CharacterController>();for(int i=0;i<100;i++)body.Move(Vector3.Cross(Vector3.up,tangent)*.12f+Vector3.down*.12f);}d.TickPolicy();nav.log.Record("DEVELOPER_ADAPTATION_SCENARIO",name);}

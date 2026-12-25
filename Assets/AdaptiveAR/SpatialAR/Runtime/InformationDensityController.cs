@@ -23,92 +23,278 @@ namespace AdaptiveAR.Spatial
             return level;
         }
     }
-    public sealed class InformationDensityController:MonoBehaviour
+
+    public enum DensityCategory { Environment, Trail }
+
+    [Serializable]
+    public struct DensityLevels
     {
-        public DestinationNavigation navigation;public HikingResearchLog log;
+        public int environment, trail;
+        public DensityLevels(int environment, int trail)
+        {
+            this.environment = Mathf.Clamp(environment, 1, 5);
+            this.trail = Mathf.Clamp(trail, 1, 5);
+        }
+        public int For(DensityCategory category) => category == DensityCategory.Environment ? environment : trail;
+    }
+
+    [Serializable]
+    public sealed class DensityBudget
+    {
+        [Min(0)] public int level1, level2, level3, level4, level5;
+        public DensityBudget(int first)
+        {
+            level1 = first; level2 = first + 1; level3 = first + 2; level4 = first + 3; level5 = first + 4;
+        }
+        public void Validate()
+        {
+            level1 = Mathf.Max(0, level1);
+            level2 = Mathf.Max(level1, level2);
+            level3 = Mathf.Max(level2, level3);
+            level4 = Mathf.Max(level3, level4);
+            level5 = Mathf.Max(level4, level5);
+        }
+        public int At(int level) => level switch { 1 => level1, 2 => level2, 3 => level3, 4 => level4, _ => level5 };
+    }
+
+    public sealed class InformationDensityController : MonoBehaviour
+    {
+        public DestinationNavigation navigation;
+        public HikingResearchLog log;
         public UnifiedInformationPresenter presentation;
-        public HikingExperimentMode mode=HikingExperimentMode.UserCorrectableAutomatic;
-        [Range(1,5)]public int initialLevel=2;
-        public float manualOverrideSeconds=45,automaticCooldownSeconds=8,contextHoldSeconds=1.5f,scrollCooldownSeconds=.15f;
-        [Tooltip("Accumulated wheel ticks, in normalized Input System units.")]public float gestureThreshold=.8f,gestureQuietSeconds=.22f,gestureConfirmationSeconds=1.5f;
-        [Range(1,5)]public int highFatigueThreshold=4;
-        public int Level{get;private set;}=2;public float OverrideUntil{get;private set;}public bool OverrideActive=>mode==HikingExperimentMode.UserCorrectableAutomatic&&Time.unscaledTime<OverrideUntil;
-        public int CandidateDensity{get;private set;}=2;public string DecisionExplanation{get;private set;}="Awaiting initial self-report";public string NavigationContext{get;private set;}="PRE_HIKE";
-        readonly Queue<int> acceptedDirections=new Queue<int>();
-        public int AcceptedCorrectionCount=>acceptedDirections.Count;
-        public float SessionPreferenceEstimate{get{int sum=0;foreach(int value in acceptedDirections)sum+=value;return acceptedDirections.Count==0?0:(float)sum/acceptedDirections.Count;}}
-        public int SessionPreferenceOffset=>acceptedDirections.Count>=3&&Mathf.Abs(SessionPreferenceEstimate)>=.6f?Math.Sign(SessionPreferenceEstimate):0;
-        public string Feedback{get;private set;}public float FeedbackUntil{get;private set;}
-        public string ParticipantFeedback{get;private set;}public float ParticipantFeedbackUntil{get;private set;}
-        public event Action Changed;
-        float nextScroll,nextDecision,candidateSince,nextPolicyPoll;int candidate=-1;string lastPolicy;bool lastAutomatic;
-        float gestureAccum,lastGestureInput=float.NegativeInfinity;int gestureDirection;bool gestureLatched;
-        void Awake(){Level=Mathf.Clamp(initialLevel,1,5);}
+        public HikingExperimentMode mode = HikingExperimentMode.UserCorrectableAutomatic;
+        [SerializeField] DensityLevels initialLevels = new DensityLevels(2, 2);
+        [SerializeField] DensityBudget environmentBudget = new DensityBudget(1);
+        [SerializeField] DensityBudget supplementaryTrailBudget = new DensityBudget(0);
+        public float manualOverrideSeconds = 45, automaticCooldownSeconds = 8, contextHoldSeconds = 1.5f, scrollCooldownSeconds = .15f;
+        public float gestureThreshold = .8f, gestureQuietSeconds = .22f, gestureConfirmationSeconds = 1.5f;
+        [Range(1,5)] public int highFatigueThreshold = 4;
+        public static readonly IReadOnlyList<DensityCategory> Categories = System.Array.AsReadOnly(new[] { DensityCategory.Environment, DensityCategory.Trail });
+
+        sealed class CategoryState
+        {
+            public int applied, candidate;
+            public float overrideUntil, nextDecision, candidateSince;
+        }
+        readonly CategoryState environment = new CategoryState();
+        readonly CategoryState trail = new CategoryState();
+        CategoryState State(DensityCategory category) => category == DensityCategory.Environment ? environment : trail;
+        public DensityLevels Applied => new DensityLevels(environment.applied, trail.applied);
+        public DensityLevels Candidates => new DensityLevels(environment.candidate, trail.candidate);
+        public int LevelFor(DensityCategory category) => State(category).applied;
+        public float OverrideRemaining(DensityCategory category, float now) =>
+            mode == HikingExperimentMode.UserCorrectableAutomatic ? Mathf.Max(0f, State(category).overrideUntil - now) : 0f;
+        public int BudgetFor(DensityCategory category) =>
+            (category == DensityCategory.Environment ? environmentBudget : supplementaryTrailBudget).At(LevelFor(category));
+        public string DecisionExplanation { get; private set; } = "Awaiting initial self-report";
+        public string NavigationContext { get; private set; } = "PRE_HIKE";
+        public string Feedback { get; private set; }
+        public string ParticipantFeedback { get; private set; }
+        public float ParticipantFeedbackUntil { get; private set; }
+        public DensityCategory? SelectedCategory { get; private set; }
+        public event Action<DensityCategory, int, int> CategoryChanged;
+
+        ARInputRouter input;
+        DensityCategory? burstCategory;
+        float nextScroll, nextPolicyPoll, gestureAccum, lastGestureInput = float.NegativeInfinity;
+        int gestureDirection;
+        bool gestureLatched;
+        const float WheelNoise = .01f;
+
+        void OnValidate()
+        {
+            initialLevels = new DensityLevels(initialLevels.environment, initialLevels.trail);
+            environmentBudget?.Validate();
+            supplementaryTrailBudget?.Validate();
+        }
+
+        void Awake()
+        {
+            OnValidate();
+            input = GetComponent<ARInputRouter>();
+            foreach (var category in Categories)
+                State(category).applied = State(category).candidate = initialLevels.For(category);
+        }
+
         void Update()
         {
-            if(!navigation||!navigation.Started||navigation.ModalOpen)return;
-            if(Mouse.current!=null)
+            if (!navigation || !navigation.Started || navigation.ModalOpen)
             {
-                float raw=Mouse.current.scroll.ReadValue().y;
-                if(Mathf.Abs(raw)>.001f)
+                SelectedCategory = null;
+                ResetGesture();
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            if (now - lastGestureInput >= gestureQuietSeconds) ResetGesture();
+            bool suppressGameplayInput = input && input.SuppressGameplayInput();
+            bool hud = input && input.HudInteractionActive;
+            bool transition = input && input.HudTransitionThisFrame;
+            var target = hud
+                ? (input.PointerHudTarget() == UnifiedInformationPresenter.HudPanel.Navigation ? (DensityCategory?)DensityCategory.Trail : null)
+                : Application.isFocused && input ? input.ResolveDensityTarget() : null;
+            if (transition || hud && !target.HasValue) ResetGesture();
+            SelectedCategory = now - lastGestureInput < gestureQuietSeconds ? burstCategory : target;
+            float scroll = Mouse.current == null ? 0f : NormalizeWheel(Mouse.current.scroll.ReadValue().y);
+            if (!transition && Mathf.Abs(scroll) >= WheelNoise)
+            {
+                if (hud)
+                    ProcessScroll(scroll, now, target, "hud-wheel");
+                else if (!suppressGameplayInput && Application.isFocused && Cursor.lockState == CursorLockMode.Locked)
+                    ProcessScroll(scroll, now, target);
+                else
                 {
-                    float normalized=NormalizeWheel(raw);
-                    log.Record("DENSITY_SCROLL_INPUT","raw="+raw+"; normalized="+normalized+"; behavior="+InputSystem.settings.scrollDeltaBehavior+"; focus="+Application.isFocused+"; cursor="+Cursor.lockState);
-                    if(Cursor.lockState==CursorLockMode.Locked&&Application.isFocused)ProcessScroll(normalized,Time.unscaledTime);
-                    else log.Record("MANUAL_DENSITY_GESTURE_REJECTED","Gameplay focus/cursor unavailable");
+                    ResetGesture();
+                    log?.RecordDensityInteraction(null, 0, 0, false, "wheel", "Gameplay focus or cursor unavailable");
                 }
             }
-            if(Time.unscaledTime>=nextPolicyPoll){nextPolicyPoll=Time.unscaledTime+.2f;TickPolicy();}
+
+            if (now < nextPolicyPoll) return;
+            nextPolicyPoll = now + .2f;
+            TickPolicy();
         }
-        public static float NormalizeWheel(float raw)=>InputSystem.settings.scrollDeltaBehavior==InputSettings.ScrollDeltaBehavior.KeepPlatformSpecificInputRange&&(Application.platform==RuntimePlatform.WindowsPlayer||Application.platform==RuntimePlatform.WindowsEditor)?raw/120f:raw;
-        public void ManualStep(int direction)
+
+        void ResetGesture()
         {
-            if(mode==HikingExperimentMode.Automatic){Feedback="Automatic condition · manual correction disabled";FeedbackUntil=Time.unscaledTime+2;log.Record("MANUAL_DENSITY_UNAVAILABLE");return;}
-            int previous=Level;Level=Mathf.Clamp(Level+Math.Sign(direction),1,5);if(Level==previous)return;
-            if(mode==HikingExperimentMode.UserCorrectableAutomatic){acceptedDirections.Enqueue(Math.Sign(Level-previous));if(acceptedDirections.Count>8)acceptedDirections.Dequeue();log.Record("SESSION_PREFERENCE_UPDATED","Accepted corrections="+AcceptedCorrectionCount+"; mean direction="+SessionPreferenceEstimate+"; density offset="+SessionPreferenceOffset);}
-            ParticipantFeedback=LevelIndicator(Level);ParticipantFeedbackUntil=Time.unscaledTime+gestureConfirmationSeconds;
-            bool correction=mode==HikingExperimentMode.UserCorrectableAutomatic&&(lastAutomatic||OverrideActive);OverrideUntil=Time.unscaledTime+manualOverrideSeconds;lastAutomatic=false;Feedback="You set detail level "+Level;FeedbackUntil=Time.unscaledTime+3;Changed?.Invoke();presentation?.RefreshPresentation();log.RecordDensityChange("MANUAL_DENSITY_CORRECTION","manual","Temporary override "+manualOverrideSeconds+" seconds",previous,correction);
+            burstCategory = null;
+            gestureAccum = 0f;
+            gestureDirection = 0;
+            gestureLatched = false;
+            lastGestureInput = float.NegativeInfinity;
         }
-        public static string LevelIndicator(int level)=>new string('●',level)+new string('○',5-level)+"   "+level+"/5";
-        public bool ProcessScroll(float delta,float now)
+
+        public static float NormalizeWheel(float raw) =>
+            InputSystem.settings.scrollDeltaBehavior == InputSettings.ScrollDeltaBehavior.KeepPlatformSpecificInputRange &&
+            (Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor)
+                ? raw / 120f : raw;
+
+        public bool ProcessScroll(float delta, float now, DensityCategory? target, string source = "wheel")
         {
-            if(now-lastGestureInput>=gestureQuietSeconds){gestureAccum=0;gestureLatched=false;gestureDirection=0;}
-            if(Mathf.Abs(delta)<.01f)return false;int sign=Math.Sign(delta);if(gestureDirection!=0&&sign!=gestureDirection){gestureAccum=0;gestureLatched=false;}gestureDirection=sign;lastGestureInput=now;
-            if(gestureLatched||now<nextScroll){log.Record("MANUAL_DENSITY_GESTURE_REJECTED",gestureLatched?"Same gesture burst":"Gesture cooldown");return false;}gestureAccum+=delta;if(Mathf.Abs(gestureAccum)<gestureThreshold){log.Record("MANUAL_DENSITY_GESTURE_PENDING","Accumulating normalized wheel delta="+gestureAccum);return false;}gestureLatched=true;nextScroll=now+scrollCooldownSeconds;int previous=Level;log.Record("MANUAL_DENSITY_GESTURE",sign>0?"Forward temple swipe (scroll up)":"Backward temple swipe (scroll down)",null,previous);ManualStep(sign);bool accepted=Level!=previous;log.Record(accepted?"MANUAL_DENSITY_GESTURE_ACCEPTED":"MANUAL_DENSITY_GESTURE_REJECTED",mode==HikingExperimentMode.Automatic?"Automatic mode policy":accepted?(sign>0?"Forward temple swipe (scroll up)":"Backward temple swipe (scroll down)"):"Density bound",null,previous);return accepted;
+            if (Mathf.Abs(delta) < WheelNoise) return false;
+            if (now - lastGestureInput >= gestureQuietSeconds)
+            {
+                ResetGesture();
+                burstCategory = target;
+            }
+            lastGestureInput = now;
+            SelectedCategory = burstCategory;
+            if (!burstCategory.HasValue || gestureLatched || now < nextScroll)
+            {
+                int level = burstCategory.HasValue ? LevelFor(burstCategory.Value) : 0;
+                log?.RecordDensityInteraction(burstCategory, level, level, false, source,
+                    !burstCategory.HasValue ? "No density target at burst start" : gestureLatched ? "Same gesture burst" : "Gesture cooldown");
+                return false;
+            }
+
+            int direction = Math.Sign(delta);
+            if (gestureDirection != direction) gestureAccum = 0f;
+            gestureDirection = direction;
+            gestureAccum += delta;
+            if (Mathf.Abs(gestureAccum) + .00001f < gestureThreshold) return false;
+            gestureLatched = true;
+            nextScroll = now + scrollCooldownSeconds;
+            return ManualStep(burstCategory.Value, direction, now, source);
         }
-        #if UNITY_EDITOR
-        public void SetDeveloperLevel(int value){int previous=Level;Level=Mathf.Clamp(value,1,5);if(mode==HikingExperimentMode.UserCorrectableAutomatic)OverrideUntil=Time.unscaledTime+manualOverrideSeconds;Changed?.Invoke();log.RecordDensityChange("DEVELOPER_DENSITY_SELECTION","developer","Scenario tester",previous,false);}
-        #endif
+
+        public bool ManualStep(DensityCategory category, int direction, float now, string source)
+        {
+            var state = State(category);
+            int previous = state.applied;
+            int next = Mathf.Clamp(previous + Math.Sign(direction), 1, 5);
+            if (mode == HikingExperimentMode.Automatic || next == previous)
+            {
+                Feedback = mode == HikingExperimentMode.Automatic ? "Automatic condition · manual correction disabled" : "Density limit";
+                log?.RecordDensityInteraction(category, previous, previous, false, source, Feedback);
+                return false;
+            }
+
+            if (mode == HikingExperimentMode.UserCorrectableAutomatic) state.overrideUntil = now + manualOverrideSeconds;
+            Apply(category, next);
+            ParticipantFeedback = category + " " + LevelIndicator(next);
+            ParticipantFeedbackUntil = now + gestureConfirmationSeconds;
+            Feedback = ParticipantFeedback;
+            log?.RecordDensityInteraction(category, previous, next, true, source, "Manual density step");
+            return true;
+        }
+
+        static string LevelIndicator(int level) => new string('●', level) + new string('○', 5 - level) + "   " + level + "/5";
+
+        void Apply(DensityCategory category, int level)
+        {
+            var state = State(category);
+            int previous = state.applied;
+            state.applied = Mathf.Clamp(level, 1, 5);
+            if (previous != state.applied) CategoryChanged?.Invoke(category, previous, state.applied);
+        }
+
+#if UNITY_EDITOR
+        public void SetDeveloperLevel(DensityCategory category, int level)
+        {
+            var state = State(category);
+            int previous = state.applied;
+            if (mode == HikingExperimentMode.UserCorrectableAutomatic)
+                state.overrideUntil = Time.unscaledTime + manualOverrideSeconds;
+            Apply(category, level);
+            log?.RecordDensityChange("DEVELOPER_DENSITY_SELECTION", "developer", "Scenario tester", previous, false, category);
+        }
+
+        // Historical scenarios explicitly set both channels to the same starting value.
+        public void SetDeveloperLevel(int level)
+        {
+            foreach (var category in Categories) SetDeveloperLevel(category, level);
+        }
+
+#endif
+        // Compatibility entry points for the historical single-channel validation probes.
+        public void ManualStep(int direction) => ManualStep(DensityCategory.Trail, direction, Time.unscaledTime, "developer");
+        public bool ProcessScroll(float delta, float now) => ProcessScroll(delta, now, DensityCategory.Trail);
+        public int Level => Applied.trail;
+        public int CandidateDensity => Candidates.trail;
+        public float OverrideUntil => trail.overrideUntil;
+        public bool OverrideActive => OverrideRemaining(DensityCategory.Trail, Time.unscaledTime) > 0;
+
         public void TickPolicy()
         {
-            float distance = navigation.DistanceToNextJunction;
             var context = navigation.CurrentContext;
             var constraints = new DensityNavigationConstraints
             {
                 comparison = navigation.ComparisonOpen, offTrail = navigation.OffTrail,
                 routeDeviation = navigation.OffPlannedRoute, arrived = navigation.Completed
             };
-            int proposed = HikingDensityPolicy.Decide(context, constraints, SessionPreferenceOffset, highFatigueThreshold, out string reason);
-            CandidateDensity = proposed;
+            int proposed = HikingDensityPolicy.Decide(context, constraints, 0, highFatigueThreshold, out string reason);
             DecisionExplanation = reason;
             NavigationContext = constraints.offTrail ? "OFF_TRAIL" : constraints.comparison ? "ROUTE_COMPARISON" :
                 context.TrailContext == TrailContext.Junction ? "JUNCTION_APPROACH_OR_DECISION" :
                 constraints.routeDeviation ? "ROUTE_DEVIATION" : constraints.arrived ? "ARRIVAL" : "CALM_TRAIL";
-            if(candidate!=proposed){candidate=proposed;candidateSince=Time.unscaledTime;}
-            if(Time.unscaledTime-candidateSince<contextHoldSeconds||Time.unscaledTime<nextDecision)return;
-            // Log each stable policy decision/override disposition once, not every frame.
-            string decisionKey=proposed+"|"+OverrideActive+"|"+mode+"|"+context.PerceivedFatigue+"|"+NavigationContext+"|"+SessionPreferenceOffset;
-            if(lastPolicy!=decisionKey){log.Record("AUTOMATIC_DENSITY_DECISION",reason+"; proposed="+proposed+"; distance="+distance.ToString("F1",System.Globalization.CultureInfo.InvariantCulture)+"; "+(mode==HikingExperimentMode.Manual?"manual condition, not applied":OverrideActive?"manual override respected":"eligible"));lastPolicy=decisionKey;}
-            if(mode==HikingExperimentMode.Manual||OverrideActive||Level==proposed)return;
-            int previous=Level;Level=proposed;ParticipantFeedbackUntil=0;lastAutomatic=true;nextDecision=Time.unscaledTime+automaticCooldownSeconds;Feedback=reason;FeedbackUntil=Time.unscaledTime+3;Changed?.Invoke();presentation?.RefreshPresentation();log.RecordDensityChange("AUTOMATIC_DENSITY_CHANGE","automatic",reason,previous,false);
+            float now = Time.unscaledTime;
+            foreach (var category in Categories)
+            {
+                var state = State(category);
+                if (state.candidate != proposed)
+                {
+                    state.candidate = proposed;
+                    state.candidateSince = now;
+                    log?.Record("AUTOMATIC_DENSITY_DECISION", category + " " + proposed + " · " + reason);
+                }
+                if (mode == HikingExperimentMode.Manual || OverrideRemaining(category, now) > 0 ||
+                    now - state.candidateSince < contextHoldSeconds || now < state.nextDecision || state.applied == proposed)
+                    continue;
+
+                int previous = state.applied;
+                Apply(category, proposed);
+                state.nextDecision = now + automaticCooldownSeconds;
+                log?.RecordDensityChange("AUTOMATIC_DENSITY_CHANGE", "automatic", reason, previous, false, category);
+            }
         }
     }
+
     public static class DensityContentRules
     {
-        public static string Primary(int level,bool recommended,string destination,string branchName)=>level==1?(recommended?"Follow this trail":"Trail option"):recommended?destination:branchName;
+        public static string Primary(int level,bool recommended,string destination,string branchName)=>recommended?destination:branchName;
         public static string Secondary(int level,RouteAnnotationData d)
         {
-            if(level<3)return "";string text=(d.distanceMeters/1000).ToString("F2")+" km · "+d.walkingMinutes+" min";
+            if(level<2)return "";string text=(d.distanceMeters/1000).ToString("F2")+" km";
+            if(level>=3)text+=" · "+d.walkingMinutes+" min";
             if(level>=4)text+="\n"+d.difficulty+" · +"+d.ascentMeters.ToString("F0")+" m";
             if(level>=5&&!string.IsNullOrEmpty(d.contextDescription))text+="\n"+d.contextDescription;return text;
         }

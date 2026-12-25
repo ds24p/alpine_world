@@ -33,9 +33,9 @@ namespace Alpine
             new GeographyLandmark { id="lake-a", displayName="Lake A", kind=GeographyKind.LakeBasin, normalizedPosition=new Vector2(.33f,.34f), basinRadii=new Vector2(115,85) },
             new GeographyLandmark { id="lake-b", displayName="Lake B", kind=GeographyKind.LakeBasin, normalizedPosition=new Vector2(.71f,.51f), basinRadii=new Vector2(130,95) },
             new GeographyLandmark { id="lake-c", displayName="Lake C", kind=GeographyKind.LakeBasin, normalizedPosition=new Vector2(.47f,.77f), basinRadii=new Vector2(140,95), basinDepth=24 },
-            new GeographyLandmark { id="summit-a", displayName="Summit A", kind=GeographyKind.Summit, normalizedPosition=new Vector2(.14f,.36f) },
-            new GeographyLandmark { id="summit-b", displayName="Summit B", kind=GeographyKind.Summit, normalizedPosition=new Vector2(.85f,.80f) },
-            new GeographyLandmark { id="summit-c", displayName="Summit C", kind=GeographyKind.Summit, normalizedPosition=new Vector2(.23f,.86f) },
+            new GeographyLandmark { id="summit-a", displayName="Kesselgratspitze", kind=GeographyKind.Summit, normalizedPosition=new Vector2(.14f,.36f) },
+            new GeographyLandmark { id="summit-b", displayName="Falkenschartenhorn", kind=GeographyKind.Summit, normalizedPosition=new Vector2(.85f,.80f) },
+            new GeographyLandmark { id="summit-c", displayName="Silberkammspitze", kind=GeographyKind.Summit, normalizedPosition=new Vector2(.23f,.86f) },
             new GeographyLandmark { id="hut-a", displayName="Hut A site", kind=GeographyKind.HutSite, normalizedPosition=new Vector2(.68f,.25f) },
             new GeographyLandmark { id="hut-b", displayName="Hut B site", kind=GeographyKind.HutSite, normalizedPosition=new Vector2(.30f,.52f) },
             new GeographyLandmark { id="hut-c", displayName="Hut C site", kind=GeographyKind.HutSite, normalizedPosition=new Vector2(.76f,.67f) }

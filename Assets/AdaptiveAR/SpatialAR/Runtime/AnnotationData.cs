@@ -23,6 +23,7 @@ namespace AdaptiveAR.Spatial
     public abstract class JunctionDataSource : MonoBehaviour
     {
         public abstract IReadOnlyList<JunctionAnnotationData> Junctions { get; }
+        public virtual IReadOnlyList<Renderer> SignRenderers => Array.Empty<Renderer>();
         public abstract void RefreshReadOnlySnapshot();
     }
     public static class TrailPolyline

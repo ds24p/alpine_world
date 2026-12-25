@@ -106442,7 +106442,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 477355189}
-  m_Text: 'Summit C
+  m_Text: 'Silberkammspitze
 
     1,29 km  40 min  Difficult'
   m_OffsetZ: 0
@@ -138789,7 +138789,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 620086872}
-  m_Text: 'Far Northeast Peak
+  m_Text: 'Nebelgratspitze
 
     0,67 km  18 min  Difficult'
   m_OffsetZ: 0
@@ -161928,7 +161928,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 724166692}
-  m_Text: 'Summit B
+  m_Text: 'Falkenschartenhorn
 
     0,93 km  26 min  Difficult'
   m_OffsetZ: 0
@@ -175571,7 +175571,7 @@ MonoBehaviour:
     kind: 1
     position: {x: 1992.1875, y: 111.00531, z: 1679.6875}
   - id: summit-a
-    displayName: Summit A
+    displayName: Kesselgratspitze
     kind: 4
     position: {x: 1281.25, y: 341.26227, z: 1703.125}
   - id: merge-113615
@@ -175735,7 +175735,7 @@ MonoBehaviour:
     kind: 1
     position: {x: 1078.125, y: 263.4133, z: 2585.9375}
   - id: summit-b
-    displayName: Summit B
+    displayName: Falkenschartenhorn
     kind: 4
     position: {x: 2671.875, y: 413.984, z: 2625}
   - id: merge-173789
@@ -175743,7 +175743,7 @@ MonoBehaviour:
     kind: 1
     position: {x: 3085.9375, y: 299.17596, z: 2640.625}
   - id: summit-c
-    displayName: Summit C
+    displayName: Silberkammspitze
     kind: 4
     position: {x: 1460.9375, y: 409.19855, z: 2726.5625}
   - id: merge-179688
@@ -175863,7 +175863,7 @@ MonoBehaviour:
     kind: 1
     position: {x: 1390.625, y: 523.92114, z: 3570.3125}
   - id: summit-h
-    displayName: Far Northeast Peak
+    displayName: Nebelgratspitze
     kind: 4
     position: {x: 3664.0625, y: 655.2646, z: 3625}
   - id: summit-f
@@ -456564,7 +456564,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1327410816}
-  m_Text: 'Summit A
+  m_Text: 'Kesselgratspitze
 
     0,66 km  20 min  Difficult'
   m_OffsetZ: 0
@@ -469407,7 +469407,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1387668880}
-  m_Text: 'Summit A
+  m_Text: 'Kesselgratspitze
 
     0,66 km  20 min  Difficult'
   m_OffsetZ: 0
@@ -519077,7 +519077,7 @@ MonoBehaviour:
     approachDistance: 1.2884705
     reachable: 1
   - id: summit-a
-    name: Summit A
+    name: Kesselgratspitze
     region: Heritage
     kind: 3
     position: {x: 1277.3438, y: 348.825, z: 1703.125}
@@ -519090,7 +519090,7 @@ MonoBehaviour:
     approachDistance: 3.90625
     reachable: 1
   - id: summit-b
-    name: Summit B
+    name: Falkenschartenhorn
     region: Heritage
     kind: 3
     position: {x: 2673.8281, y: 414.06946, z: 2621.0938}
@@ -519103,7 +519103,7 @@ MonoBehaviour:
     approachDistance: 4.36732
     reachable: 1
   - id: summit-c
-    name: Summit C
+    name: Silberkammspitze
     region: Heritage
     kind: 3
     position: {x: 1462.8906, y: 409.19855, z: 2728.5156}
@@ -519168,7 +519168,7 @@ MonoBehaviour:
     approachDistance: 2.762136
     reachable: 1
   - id: summit-h
-    name: Far Northeast Peak
+    name: Nebelgratspitze
     region: North
     kind: 3
     position: {x: 3662.1094, y: 655.2646, z: 3623.0469}
@@ -720642,7 +720642,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1729689622}
-  m_Text: 'Summit B
+  m_Text: 'Falkenschartenhorn
 
     0,93 km  26 min  Difficult'
   m_OffsetZ: 0
@@ -754555,7 +754555,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1874984738}
-  m_Text: 'Summit C
+  m_Text: 'Silberkammspitze
 
     1,29 km  40 min  Difficult'
   m_OffsetZ: 0
@@ -770761,7 +770761,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1948933559}
-  m_Text: 'Far Northeast Peak
+  m_Text: 'Nebelgratspitze
 
     0,67 km  18 min  Difficult'
   m_OffsetZ: 0
@@ -777532,7 +777532,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   volumeAnchorOverride: {fileID: 0}
-  antialiasing: 0
+  antialiasing: 3
   SMAAQuality: 2
   dithering: 0
   stopNaNs: 0

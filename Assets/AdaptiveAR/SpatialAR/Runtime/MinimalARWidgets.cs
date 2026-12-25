@@ -28,11 +28,14 @@ namespace AdaptiveAR.Spatial
     }
     public sealed class SpatialRouteLabel
     {
+        public bool eligible;
         public RouteAnnotationData data;public Vector3 anchor,surface,tangent;public bool resolved,visible;
         public GameObject root;public RectTransform panel;public Image background;public Text hint;public CanvasGroup group;public DirectionArrowGraphic bearing;
         public LineRenderer arrow,leader;public float layoutLift;
         public Text title,secondary;public bool poseInitialized;public Vector3 layoutOffset,desiredLayoutOffset;
         public string suppressionReason;
+        public int placementSlot;
+        public float lastOccluded;
         public readonly Vector3[] arrowPositions=new Vector3[5];
         public void SetTarget(bool target,float opacity)
         {background.color=new Color(.025f,.075f,.08f,Mathf.Clamp01(Mathf.Max(.72f,opacity)+(target ? .10f : 0)));hint.text="";}

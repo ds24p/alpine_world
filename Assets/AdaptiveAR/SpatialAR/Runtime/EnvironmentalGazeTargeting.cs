@@ -5,7 +5,7 @@ namespace AdaptiveAR.Spatial
     {
         public UnifiedInformationPresenter information;public HeadDirectedTargeting routes;public RouteDetailCard details;public DestinationNavigation navigation;
         public UnifiedInformationPresenter.EnvironmentTarget Target{get;private set;}
-        public bool CanInspect=>navigation.Started&&!navigation.ModalOpen&&navigation.CurrentContext.TrailContext==TrailContext.NonJunction&&!navigation.ComparisonOpen;
+        public bool CanInspect=>navigation.Started&&!navigation.ModalOpen;
         void LateUpdate()
         {
             if(!CanInspect&&details.EnvironmentId!=null)details.Close();Target=null;

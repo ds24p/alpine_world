@@ -51,25 +51,28 @@ namespace AdaptiveAR.SpatialEditor
             if (EditorApplication.isPlaying && nav)
             {
                 var density = nav.GetComponent<InformationDensityController>();
-                GUILayout.Label(density.mode + " · L" + density.Level + " · " + nav.ContextName);
-                GUILayout.BeginHorizontal();
-                for (int i = 1; i <= 5; i++) if (GUILayout.Button("L" + i)) SetLevel(i);
-                GUILayout.EndHorizontal();
+                GUILayout.Label(density.mode + " · " + nav.ContextName);
+                foreach (var category in InformationDensityController.Categories)
+                {
+                    int current = density.LevelFor(category);
+                    int nextLevel = EditorGUILayout.IntSlider(category.ToString(), current, 1, 5);
+                    if (nextLevel != current) SetLevel(category, nextLevel);
+                }
             }
             if (GUILayout.Button("Show Game View · maximize")) ShowGameView();
-            GUILayout.Label("WASD · mouse look · wheel L1–L5\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
+            GUILayout.Label("WASD · aim + scroll · hold Z Environment / X Trail\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
             GUILayout.Label("Developer-only controls. Existing navigation, movement and event logging are used.", EditorStyles.miniLabel);
         }
 
-        public static void SetLevel(int level)
+        public static void SetLevel(DensityCategory category, int level)
         {
             var nav = UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();
             if (!EditorApplication.isPlaying || !nav) return;
             nav.log.DeveloperEventScope = true;
             var density = nav.GetComponent<InformationDensityController>();
             density.mode = HikingExperimentMode.Manual;
-            density.SetDeveloperLevel(level);
-            nav.log.Record("MIDTERM_DEMO_DENSITY", "Explicit presenter control L" + level);
+            density.SetDeveloperLevel(category, level);
+            nav.log.Record("MIDTERM_DEMO_DENSITY", "Explicit presenter control " + category + " L" + level);
         }
 
         [MenuItem("Adaptive AR/Midterm Demo/Start or restart _F8")]
@@ -142,7 +145,7 @@ namespace AdaptiveAR.SpatialEditor
             foreach (var tester in Resources.FindObjectsOfTypeAll<HikingScenarioTester>()) tester.Close();
             foreach (var controls in Resources.FindObjectsOfTypeAll<MidtermDemoWindow>()) controls.Close();
             EditorWindow.GetWindow(Type.GetType("UnityEditor.GameView,UnityEditor")).Focus();
-            MidtermDemoPresentation.WriteDiagnostic("Prepared.txt", "Position=" + nav.motor.transform.position + "\nCamera=" + Camera.main.transform.rotation + "\nDestination=" + nav.destinationId + "\nMode=" + density.mode + " L" + density.Level);
+            MidtermDemoPresentation.WriteDiagnostic("Prepared.txt", "Position=" + nav.motor.transform.position + "\nCamera=" + Camera.main.transform.rotation + "\nDestination=" + nav.destinationId + "\nMode=" + density.mode + " Environment L" + density.Applied.environment + " · Trail L" + density.Applied.trail);
         }
 
         static void ShowGameView()

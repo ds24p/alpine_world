@@ -5,26 +5,31 @@ using UnityEngine;
 using UnityEngine.UI;
 namespace AdaptiveAR.Spatial
 {
-    [DefaultExecutionOrder(220)]public sealed class UnifiedInformationPresenter:MonoBehaviour
+    // Finalize presentation after route layout and before either gaze check.
+    [DefaultExecutionOrder(75)]public sealed class UnifiedInformationPresenter:MonoBehaviour
     {
         public InformationDensityController density;public DestinationNavigation navigation;public SpatialAnnotationPresenter routes;public Camera viewer;
         public EnvironmentInformationSource[] sources;public WeatherScenarioData weather;
-        public bool terrainOcclusion=true;public int maximumWorldAnnotations=7,maximumPeakAnnotations=6,maximumNatureAnnotations=4;
+        public bool terrainOcclusion=true;
         public float minimumDistance=6,labelTextPixels=15,maximumLabelWidthPixels=220;
         public IReadOnlyList<InformationExposure> Exposures=>exposures;
         public string PresentationContext{get;private set;}
-        int essentialRectangles;readonly List<InformationExposure> exposures=new List<InformationExposure>();readonly List<Rect> occupied=new List<Rect>();readonly List<Item> items=new List<Item>();readonly Vector3[] corners=new Vector3[4];readonly RaycastHit[] hits=new RaycastHit[16];
+        readonly List<InformationExposure> exposures=new List<InformationExposure>();readonly List<Rect> occupied=new List<Rect>();readonly List<Item> items=new List<Item>();readonly Vector3[] corners=new Vector3[4];readonly RaycastHit[] hits=new RaycastHit[16];
+        readonly List<RectTransform> protectedPanels = new List<RectTransform>();
         Text weatherText,walkingText,safetyText,gestureText;RectTransform weatherPanel,walkingPanel,safetyPanel,gesturePanel;float nextExposureLog;string fingerprint;
         public sealed class EnvironmentTarget{public NatureLandmarkData data;public RectTransform panel;public Text hint;public Image background;}
         readonly List<EnvironmentTarget> targets=new List<EnvironmentTarget>();public IReadOnlyList<EnvironmentTarget> EnvironmentTargets=>targets;
-        sealed class Item{public NatureLandmarkData data;public RectTransform panel,leader;public Text text;public InformationExposure exposure;public float relevance;}
+        sealed class Item{public NatureLandmarkData data;public RectTransform panel,leader,anchorMarker;public Text text;public InformationExposure exposure;public float relevance;public int placementSlot;public float lastOccluded=float.NegativeInfinity;}
+        static Sprite summitMarker, nearbyMarker;
+        const float OcclusionRevealDelay = .12f;
+        const float VisibleRelevanceBonus = 12f; // Equivalent to three degrees in the heading score.
         void Start(){Rebuild();}
         public void Rebuild()
         {
             foreach(var item in items)if(item.panel)Destroy(item.panel.gameObject);items.Clear();targets.Clear();
             if(sources!=null)foreach(var source in sources){if(!source)continue;source.Refresh();foreach(var d in source.Landmarks){var panel=Make(d.name,transform,out var text);panel.pivot=new Vector2(.5f,0);var hint=MinimalARWidgets.Text("Inspect landmark",panel,new Vector2(436,26),new Vector2(0,-93),22,new Color(.5f,.86f,.81f),TextAnchor.MiddleRight);targets.Add(new EnvironmentTarget{data=d,panel=panel,hint=hint,background=panel.GetComponent<Image>()});items.Add(new Item{data=d,panel=panel,text=text});}}
             if(!gesturePanel){gesturePanel=Make("Temple gesture confirmation",viewer.transform,out gestureText);gesturePanel.sizeDelta=new Vector2(460,52);gestureText.rectTransform.sizeDelta=new Vector2(436,46);gestureText.alignment=TextAnchor.MiddleCenter;}
-            if(!weatherPanel){weatherPanel=Make("Weather study conditions",viewer.transform,out weatherText);walkingPanel=Make("Walking guidance",viewer.transform,out walkingText);safetyPanel=Make("Scenario warning",viewer.transform,out safetyText);}
+            if(!weatherPanel){weatherPanel=Make("Weather study conditions",viewer.transform,out weatherText);weatherPanel.sizeDelta=new Vector2(348,116);weatherText.rectTransform.sizeDelta=new Vector2(328,106);walkingPanel=Make("Walking guidance",viewer.transform,out walkingText);safetyPanel=Make("Scenario warning",viewer.transform,out safetyText);}
         }
         RectTransform Make(string name,Transform parent,out Text text)
         {
@@ -32,14 +37,92 @@ namespace AdaptiveAR.Spatial
             text=MinimalARWidgets.Text("Information",panel,new Vector2(436,208),Vector2.zero,30,new Color(.96f,.99f,.98f),TextAnchor.UpperLeft);var shadow=text.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(.01f,.025f,.03f,.85f);shadow.effectDistance=new Vector2(1,-1);panel.gameObject.SetActive(false);return panel;
         }
         public string ContextNow()=>!navigation.Started?"PRE_HIKE":navigation.ModalOpen?"CHECK_IN":navigation.OffTrail?"OFF_TRAIL":navigation.Completed?"ARRIVAL":navigation.ComparisonOpen?"ROUTE_COMPARISON":navigation.context.Current!=null?"JUNCTION_DECISION":navigation.CurrentContext.TrailContext==TrailContext.Junction?"JUNCTION_APPROACH":"CALM_WALKING";
-        float nextRefresh;int lastLevel=-1;string lastContext;
-        void LateUpdate(){string context=ContextNow();if(Time.unscaledTime>=nextRefresh||lastLevel!=density.Level||lastContext!=context){lastLevel=density.Level;lastContext=context;nextRefresh=Time.unscaledTime+.08f;RefreshPresentation();}}
+        float nextRefresh; DensityLevels lastLevels; string lastContext;
+        void LateUpdate()
+        {
+            string context = ContextNow();
+            if (Time.unscaledTime < nextRefresh && lastLevels.environment == density.Applied.environment &&
+                lastLevels.trail == density.Applied.trail && lastContext == context && ReprojectVisibleSummits()) return;
+            lastLevels = density.Applied;
+            lastContext = context;
+            nextRefresh = Time.unscaledTime + .08f;
+            RefreshPresentation();
+        }
+
+        void ReservePanel(RectTransform panel)
+        {
+            protectedPanels.Add(panel);
+            occupied.Add(ScreenRect(panel));
+        }
+
+        bool ReprojectVisibleSummits()
+        {
+            if (!viewer || !items.Any(IsVisibleSummit)) return true;
+
+            occupied.Clear();
+            foreach (var panel in protectedPanels)
+                if (panel && panel.gameObject.activeInHierarchy) occupied.Add(ScreenRect(panel));
+            foreach (var label in routes.Labels)
+                if (label.visible && label.root.activeSelf) occupied.Add(routes.ScreenRect(label.panel));
+            foreach (var item in items)
+                if (item.data.informationCategory != InformationCategory.Peak && item.panel.gameObject.activeSelf)
+                    occupied.Add(ScreenRect(item.panel));
+
+            // Keep the accepted slot and follow the distant anchor before targeting and rendering this frame.
+            foreach (var item in items)
+            {
+                if (!IsVisibleSummit(item)) continue;
+                if (!AnchorInView(item.data.position)) return false;
+                Vector3 anchor = viewer.WorldToScreenPoint(item.data.position + Vector3.up * 8);
+                Rect initial = PrepareEnvironmentProjection(item.panel, anchor, SummitPanelDepth);
+                if (PlaceEnvironmentSlot(item, true, anchor, SummitPanelDepth, initial, item.placementSlot, out Rect bounds)
+                    != InformationDisposition.Visible) return false;
+                occupied.Add(bounds);
+            }
+            return true;
+        }
+
+        static bool IsVisibleSummit(Item item) =>
+            item.data.informationCategory == InformationCategory.Peak && item.panel.gameObject.activeSelf;
+
         public void RefreshPresentation()
         {
-            if(!walkingPanel||!viewer)return;exposures.Clear();occupied.Clear();RefreshTrailCorridors();PresentationContext=ContextNow();bool setup=!navigation.Started||navigation.ModalOpen;bool decision=PresentationContext=="JUNCTION_DECISION"||PresentationContext=="ROUTE_COMPARISON";bool approach=PresentationContext=="JUNCTION_APPROACH";int level=density.Level;
-            foreach(var label in routes.Labels)if(label.root.activeSelf){if(label.visible)occupied.Add(routes.ScreenRect(label.panel));InformationDisposition hidden=Enum.TryParse(label.suppressionReason,out InformationDisposition parsed)?parsed:InformationDisposition.OutsideView;Add("route:"+label.data.edgeId,InformationCategory.Navigation,true,label.visible?InformationDisposition.Visible:hidden,label.visible?"Rendered route label":label.suppressionReason,label.title.text+"\n"+label.secondary.text,new[]{"direction",level>=2?"name":"essentialCue",level>=3?"routeMetrics":""});}
-            if(navigation.details.IsOpen)Add(navigation.details.EnvironmentId??"route-details",navigation.details.EnvironmentId==null?InformationCategory.Navigation:navigation.details.EnvironmentCategory,true,navigation.details.IsVisible?InformationDisposition.Visible:InformationDisposition.OutsideView,"World-stable route card",navigation.details.DisplayedText,new[]{"routeDetails"});
-            string walk=UnifiedInformationRules.RelativeArrow(viewer.transform,navigation.RecommendedWalkingDirection)+" "+navigation.DestinationName;
+            if(!walkingPanel||!viewer)return;exposures.Clear();occupied.Clear();protectedPanels.Clear();RefreshTrailCorridors();PresentationContext=ContextNow();bool setup=!navigation.Started||navigation.ModalOpen;bool decision=PresentationContext=="JUNCTION_DECISION"||PresentationContext=="ROUTE_COMPARISON";
+            int level = density.Applied.trail;
+            int environmentLevel = density.Applied.environment;
+            int environmentBudget = density.BudgetFor(DensityCategory.Environment);
+
+            foreach (var label in routes.Labels)
+            {
+                if (!label.root.activeSelf) continue;
+                if (label.visible) occupied.Add(routes.ScreenRect(label.panel));
+                var hidden = Enum.TryParse(label.suppressionReason, out InformationDisposition parsed) ? parsed : InformationDisposition.OutsideView;
+                var fields = new List<string> { "direction", "destinationOrBranch" };
+                if (level >= 2) fields.Add("distance");
+                if (level >= 3) fields.Add("walkingMinutes");
+                if (level >= 4) { fields.Add("difficulty"); fields.Add("ascent"); }
+                if (level >= 5 && !string.IsNullOrWhiteSpace(label.data.contextDescription)) fields.Add("junctionsAhead");
+                var exposure = Add("route:" + label.data.edgeId, InformationCategory.Navigation, true,
+                    label.visible ? InformationDisposition.Visible : hidden,
+                    label.visible ? "Rendered route label" : label.suppressionReason,
+                    label.title.text + "\n" + label.secondary.text, fields.ToArray());
+                exposure.densityCategory = DensityCategory.Trail.ToString();
+                exposure.exposureRole = routes.IsEssential(label) ? "EssentialNavigation" : "Optional";
+                exposure.eligible = label.eligible;
+            }
+
+            if (navigation.details.IsOpen)
+            {
+                Add(navigation.details.EnvironmentId ?? "route-details",
+                    navigation.details.EnvironmentId == null ? InformationCategory.Navigation : navigation.details.EnvironmentCategory,
+                    true, navigation.details.IsVisible ? InformationDisposition.Visible : InformationDisposition.OutsideView,
+                    "On-demand detail or route comparison", navigation.details.DisplayedText, new[] { "details" }).exposureRole = "OnDemand";
+                if (navigation.details.IsVisible) ReservePanel(navigation.details.Panel);
+            }
+            Vector3 direction = navigation.RecommendedWalkingDirection;
+            var recommendedBranch = navigation.context.Current?.branches.Find(b => b.edgeId == navigation.RecommendedEdgeId);
+            if (recommendedBranch != null) direction = TrailPolyline.Sample(recommendedBranch.outwardPolyline, 8, out _) - viewer.transform.position;
+            string walk = UnifiedInformationRules.RelativeArrow(viewer.transform, direction) + " " + navigation.DestinationName;
             if(level>=2&&navigation.HasRemainingMetrics)walk+="\n"+(navigation.RemainingMeters/1000).ToString("F2")+" km remaining";
             if(level>=3&&navigation.HasRemainingMetrics)walk+=" · "+navigation.RemainingWalkingMinutes+" min";
             if(level>=4&&navigation.HasRemainingMetrics)walk+="\n"+new[]{"Easy","Moderate","Difficult"}[Mathf.Clamp(navigation.RemainingDifficulty,0,2)]+" · +"+navigation.RemainingAscent.ToString("F0")+" m ahead";
@@ -47,45 +130,86 @@ namespace AdaptiveAR.Spatial
             if(navigation.Completed)walk="Arrived · "+navigation.DestinationName;
             else if(navigation.OffTrail)walk=navigation.DestinationName+"\nRoute paused · return to the marked path";
             else if(navigation.OffPlannedRoute)walk=navigation.DestinationName+"\nDifferent trail · choose a route at the next junction";
-            walkingText.text=Hierarchy(walk);bool showWalk=!setup&&!decision;walkingPanel.gameObject.SetActive(showWalk);Personal(walkingPanel,new Vector2(.19f,.86f));
-            Add("walking-guidance",InformationCategory.Navigation,true,showWalk?InformationDisposition.Visible:setup?InformationDisposition.Setup:InformationDisposition.Context,"Junction labels take precedence over walking status",walk,new[]{"destination",level>=2&&navigation.HasRemainingMetrics?"remainingDistance":"",level>=3&&navigation.HasRemainingMetrics?"remainingWalkingMinutes":"",level>=4&&navigation.HasRemainingMetrics?"remainingDifficulty":"",level>=4&&navigation.HasRemainingMetrics?"remainingAscent":"",level>=5&&navigation.NextJunctionId!=null?"nextJunctionDistance":""});if(showWalk)occupied.Add(ScreenRect(walkingPanel));
-            string weatherValue=UnifiedInformationRules.WeatherText(weather,level,out var weatherFields);weatherText.text=Hierarchy(weatherValue)+(weatherValue.Length>0?"\n<size=22>H · Weather details</size>":"");bool weatherAvailable=weather&&(weather.temperatureAvailable||weather.conditionAvailable||weather.windAvailable||weather.visibilityAvailable);bool showWeather=!setup&&!decision&&!approach&&weatherValue.Length>0;
+            walkingText.text=Hierarchy(walk);bool showWalk = !setup && (!decision || !navigation.ComparisonOpen &&
+                !routes.Labels.Any(label => label.visible && routes.IsEssential(label)));walkingPanel.gameObject.SetActive(showWalk);Personal(walkingPanel,new Vector2(.19f,.86f));
+            Add("walking-guidance",InformationCategory.Navigation,true,showWalk?InformationDisposition.Visible:setup?InformationDisposition.Setup:InformationDisposition.Context,"Junction labels take precedence over walking status",walk,new[]{"destination",level>=2&&navigation.HasRemainingMetrics?"remainingDistance":"",level>=3&&navigation.HasRemainingMetrics?"remainingWalkingMinutes":"",level>=4&&navigation.HasRemainingMetrics?"remainingDifficulty":"",level>=4&&navigation.HasRemainingMetrics?"remainingAscent":"",level>=5&&navigation.NextJunctionId!=null?"nextJunctionDistance":""}).exposureRole = "EssentialNavigation";if(showWalk)ReservePanel(walkingPanel);
+            string weatherValue=UnifiedInformationRules.WeatherText(weather,3,out var weatherFields);weatherText.text=Hierarchy(weatherValue)+(weatherValue.Length>0?"\n<size=22>H · Weather details</size>":"");bool weatherAvailable=weather&&(weather.temperatureAvailable||weather.conditionAvailable||weather.windAvailable||weather.visibilityAvailable);bool showWeather=!setup&&weatherValue.Length>0;
             weatherPanel.gameObject.SetActive(showWeather);Personal(weatherPanel,new Vector2(.81f,.86f));
-            Add("weather:"+(weather?weather.scenarioId:"unconfigured"),InformationCategory.Weather,weatherAvailable,!weatherAvailable?InformationDisposition.MissingMetadata:setup?InformationDisposition.Setup:level==1?InformationDisposition.Density:decision||approach?InformationDisposition.Context:weatherValue.Length==0?InformationDisposition.MissingMetadata:InformationDisposition.Visible,!weatherAvailable?"No configured study weather":decision||approach?"Navigation priority":"Shared density field rules",weatherValue,weatherFields);if(showWeather)occupied.Add(ScreenRect(weatherPanel));
+            Add("weather:"+(weather?weather.scenarioId:"unconfigured"),InformationCategory.Weather,weatherAvailable,!weatherAvailable?InformationDisposition.MissingMetadata:setup?InformationDisposition.Setup:weatherValue.Length==0?InformationDisposition.MissingMetadata:InformationDisposition.Visible,!weatherAvailable?"No configured study weather":"Fixed simulated conditions",weatherValue,weatherFields);if(showWeather)ReservePanel(weatherPanel);
             var weatherExposure=exposures.Last(e=>e.id.StartsWith("weather:"));weatherExposure.provenance=weather?"Simulated study weather scenario "+weather.scenarioId:"Unconfigured study weather";weatherExposure.availableFields=weather?new[]{weather.temperatureAvailable?"temperatureCelsius":null,weather.conditionAvailable&&!string.IsNullOrWhiteSpace(weather.condition)?"condition":null,weather.windAvailable?"windKilometresPerHour":null,weather.visibilityAvailable?"visibilityKilometres":null,weather.windDirectionAvailable&&!string.IsNullOrWhiteSpace(weather.windDirection)?"windDirection":null,!string.IsNullOrWhiteSpace(weather.additionalInformation)?"additionalInformation":null}.Where(f=>f!=null).ToArray():Array.Empty<string>();weatherExposure.unavailableFields=new[]{"temperatureCelsius","condition","windKilometresPerHour","visibilityKilometres","windDirection","additionalInformation"}.Except(weatherExposure.availableFields).ToArray();
-            AddMissingWeatherFields(level);
-            var outlook=GetComponent<WeatherOutlookView>();if(outlook){outlook.Refresh();bool visible=outlook.VisibleHours>0;Add("weather-outlook",InformationCategory.Weather,weather&&weather.upcomingHours!=null,visible?InformationDisposition.Visible:InformationDisposition.Density,"Authored simulated study outlook",visible?weather.OutlookText(outlook.VisibleHours):"",visible?new[]{"hour","condition","temperatureCelsius","upcomingHours:"+outlook.VisibleHours}:Array.Empty<string>());if(visible)occupied.Add(ScreenRect(outlook.Panel));}
-            bool warning=weather&&!string.IsNullOrWhiteSpace(weather.safetyWarning);safetyText.text=warning?weather.safetyWarning:"";safetyPanel.gameObject.SetActive(warning&&!setup);Personal(safetyPanel,new Vector2(.5f,.72f));if(warning)Add("scenario-warning",InformationCategory.Safety,true,setup?InformationDisposition.Setup:InformationDisposition.Visible,"Safety bypasses optional density reduction",safetyText.text,new[]{"safetyWarning"});
-            if(warning&&!setup)occupied.Add(ScreenRect(safetyPanel));
-            if(navigation.TrailState&&navigation.TrailState.WarningDisplayed)occupied.Add(ScreenRect(navigation.TrailState.WarningPanel));essentialRectangles=occupied.Count;foreach(var item in items){item.panel.gameObject.SetActive(false);item.relevance=Vector3.Angle(viewer.transform.forward,item.data.position-viewer.transform.position)*4+Vector3.Distance(viewer.transform.position,item.data.position)*.02f-item.data.priority;}
-            // Stable ID ordering for peaks prevents relevance-order swapping during free look.
-            items.Sort((a,b)=>{bool ap=a.data.informationCategory==InformationCategory.Peak,bp=b.data.informationCategory==InformationCategory.Peak;if(ap!=bp)return ap?-1:1;if(ap)return string.CompareOrdinal(a.data.id,b.data.id);int compare=a.relevance.CompareTo(b.relevance);return compare!=0?compare:string.CompareOrdinal(a.data.id,b.data.id);});int total=0,nature=0;
-            foreach(var item in items)
+            AddMissingWeatherFields();
+            var outlook=GetComponent<WeatherOutlookView>();if(outlook){outlook.Refresh();bool visible=outlook.VisibleHours>0;Add("weather-outlook",InformationCategory.Weather,weather&&weather.upcomingHours!=null,visible?InformationDisposition.Visible:InformationDisposition.Context,"Authored simulated study outlook",visible?weather.OutlookText(outlook.VisibleHours):"",visible?new[]{"hour","condition","temperatureCelsius","upcomingHours:"+outlook.VisibleHours}:Array.Empty<string>());if(visible)ReservePanel(outlook.Panel);}
+            bool warning=weather&&!string.IsNullOrWhiteSpace(weather.safetyWarning);safetyText.text=warning?weather.safetyWarning:"";safetyPanel.gameObject.SetActive(warning&&!setup);Personal(safetyPanel,new Vector2(.5f,.72f));if(warning)Add("scenario-warning",InformationCategory.Safety,true,setup?InformationDisposition.Setup:InformationDisposition.Visible,"Safety bypasses optional density reduction",safetyText.text,new[]{"safetyWarning"}).exposureRole = "Safety";
+            if(warning&&!setup)ReservePanel(safetyPanel);
+            if (navigation.TrailState && navigation.TrailState.WarningDisplayed)
             {
-                var d=item.data;bool peak=d.informationCategory==InformationCategory.Peak;float distance=Vector3.Distance(viewer.transform.position,d.position);InformationDisposition disposition=InformationDisposition.Visible;string reason="Relevant visible procedural feature";
-                if(!d.available||string.IsNullOrWhiteSpace(d.name)){disposition=InformationDisposition.MissingMetadata;reason="Missing name or feature metadata";}
-                else if(setup){disposition=InformationDisposition.Setup;reason="Questionnaire owns attention";}
-                else if(level==1||peak&&level<3){disposition=InformationDisposition.Density;reason=peak?"Ambient peaks begin at Level 3":"Optional information hidden at Level 1";}
-                else if(decision||approach||navigation.details.IsOpen){disposition=InformationDisposition.Context;reason="Navigation decision/detail priority";}
-                else if(!peak&&(distance<minimumDistance||distance>d.maximumDistance)){disposition=InformationDisposition.Distance;reason="Outside relevance distance";}
-                else{Vector3 vp=viewer.WorldToViewportPoint(d.position);float margin=peak?0:.025f;if(vp.z<=0||vp.x<margin||vp.x>1-margin||vp.y<(peak?0:.03f)||vp.y>(peak?1:.94f)){disposition=InformationDisposition.OutsideView;reason="Feature outside camera view";}else if(peak?PeakOccluded(d.position):terrainOcclusion&&Occluded(d.position)){disposition=InformationDisposition.Occluded;reason=peak?"Summit hidden by intervening terrain/geometry":"Feature hidden by terrain";}}
-                int limit=Mathf.Min(maximumNatureAnnotations,UnifiedInformationRules.NatureLimit(level));
-                if(!peak&&disposition==InformationDisposition.Visible&&(total>=maximumWorldAnnotations||nature>=limit||level==2&&total>=1)){disposition=InformationDisposition.Capacity;reason="Category/shared simultaneous annotation budget";}
-                string text=UnifiedInformationRules.LandmarkText(d,level,distance,out var fields);item.text.text=Hierarchy(text);
-                if(disposition==InformationDisposition.Visible)
-                {
-                    item.panel.position=d.position+Vector3.up*(peak?8:3);item.panel.rotation=Quaternion.LookRotation((item.panel.position-viewer.transform.position).normalized,Vector3.up);Size(item.panel);
-                    if(peak){bool condensed=LayoutPeak(item);if(condensed){text=d.name;fields=new[]{"name"};}occupied.Add(ScreenRect(item.panel));item.panel.gameObject.SetActive(true);reason=condensed?"Crowded view: condensed name; E retains complete summit details":"Geometrically visible summit; no peak count/distance cap";}
-                    else{Rect rect=ScreenRect(item.panel);if(rect.xMin<2||rect.xMax>viewer.pixelWidth-2||rect.yMin<2||rect.yMax>viewer.pixelHeight-2||occupied.Any(r=>r.Overlaps(rect))){disposition=InformationDisposition.Overlap;reason="Screen bounds or higher-priority annotation overlap";}
-                    else{occupied.Add(rect);item.panel.gameObject.SetActive(true);total++;nature++;}}
-                }
-                item.exposure=Add(d.id,d.informationCategory,d.available,disposition,reason,text,fields);item.exposure.simulated=d.simulated;item.exposure.provenance=d.provenance;
-                item.exposure.availableFields=new[]{!string.IsNullOrWhiteSpace(d.name)?"name":null,!string.IsNullOrWhiteSpace(d.region)?"region":null,"distance",d.hasElevation?"relativeSimulationElevation":null,!peak&&!string.IsNullOrWhiteSpace(d.category)?"category":null,!peak&&!string.IsNullOrWhiteSpace(d.briefDescription)?"briefDescription":null,!peak&&!string.IsNullOrWhiteSpace(d.description)?"description":null}.Where(f=>f!=null).ToArray();item.exposure.unavailableFields=(peak?new[]{"name","relativeSimulationElevation"}:new[]{"name","category","briefDescription","description"}).Except(item.exposure.availableFields).ToArray();
+                ReservePanel(navigation.TrailState.WarningPanel);
+                Add("off-trail-warning", InformationCategory.Safety, true, InformationDisposition.Visible,
+                    "Corridor departure", navigation.TrailState.WarningText,
+                    navigation.TrailState.ReturnGuidanceAvailable ? new[] { "warning", "returnBearing" } : new[] { "warning" }).exposureRole = "Safety";
             }
-            gestureText.text=density.ParticipantFeedback;gesturePanel.gameObject.SetActive(!setup&&Time.unscaledTime<density.ParticipantFeedbackUntil);Personal(gesturePanel,new Vector2(.5f,.18f));
-            if(Time.unscaledTime>=nextExposureLog&&navigation.log.SessionId!=null){nextExposureLog=Time.unscaledTime+.5f;string next=PresentationContext+"|"+level+"|"+string.Join(";",exposures.Select(e=>e.id+":"+e.disposition+":"+string.Join(",",e.fields)));if(next!=fingerprint){fingerprint=next;navigation.log.Record("INFORMATION_PRESENTATION_CHANGED");}}
+
+            foreach (var item in items)
+            {
+                Vector3 delta = item.data.position - viewer.transform.position;
+                item.relevance = Vector3.Angle(viewer.transform.forward, delta) * 4 + delta.magnitude * .02f - item.data.priority;
+                if (item.panel.gameObject.activeSelf) item.relevance -= VisibleRelevanceBonus;
+            }
+            items.Sort((a,b) => {
+                int compare = a.relevance.CompareTo(b.relevance);
+                return compare != 0 ? compare : string.CompareOrdinal(a.data.id,b.data.id);
+            });
+
+            int rendered = 0;
+            foreach (var item in items)
+            {
+                var d = item.data;
+                bool peak = d.informationCategory == InformationCategory.Peak;
+                float distance = Vector3.Distance(viewer.transform.position, d.position);
+                var disposition = EnvironmentEligibility(d, peak, distance, setup);
+                if (disposition == InformationDisposition.Occluded) item.lastOccluded = Time.unscaledTime;
+                if (disposition == InformationDisposition.Visible && Time.unscaledTime - item.lastOccluded < OcclusionRevealDelay)
+                    disposition = InformationDisposition.Occluded;
+                bool eligible = disposition == InformationDisposition.Visible;
+                string reason = disposition.ToString();
+                string content = UnifiedInformationRules.LandmarkText(d, environmentLevel, distance, out var fields);
+                if (eligible && rendered >= environmentBudget)
+                {
+                    disposition = InformationDisposition.Capacity;
+                    reason = "Combined Environment annotation budget";
+                }
+                else if (eligible)
+                {
+                    item.text.text = Hierarchy(content);
+                    disposition = PlaceEnvironment(item, peak);
+                    reason = disposition == InformationDisposition.Visible ? "Readable environment annotation" :
+                        "No readable placement: " + disposition;
+                    if (disposition == InformationDisposition.Visible)
+                    {
+                        occupied.Add(ScreenRect(item.panel));
+                        rendered++;
+                    }
+                }
+                item.panel.gameObject.SetActive(disposition == InformationDisposition.Visible);
+                if (setup) { item.placementSlot = 0; item.lastOccluded = float.NegativeInfinity; }
+                var exposure = Add(d.id, d.informationCategory, d.available, disposition, reason, content, fields);
+                item.exposure = exposure;
+                exposure.densityCategory = DensityCategory.Environment.ToString();
+                exposure.exposureRole = "Optional";
+                exposure.eligible = eligible;
+                exposure.simulated = d.simulated;
+                exposure.provenance = d.provenance;
+                UnifiedInformationRules.LandmarkText(d, 5, distance, out exposure.availableFields);
+            }
+
+            gestureText.text = density.SelectedCategory.HasValue
+                ? $"{density.SelectedCategory} · {density.LevelFor(density.SelectedCategory.Value)}/5"
+                : density.ParticipantFeedback;
+            gesturePanel.gameObject.SetActive(!setup && (density.SelectedCategory.HasValue || Time.unscaledTime < density.ParticipantFeedbackUntil));
+            Personal(gesturePanel, new Vector2(.5f,.18f));
+            if(Time.unscaledTime>=nextExposureLog&&navigation.log.SessionId!=null){nextExposureLog=Time.unscaledTime+.5f;string next=PresentationContext+"|"+environmentLevel+"|"+level+"|"+string.Join(";",exposures.Select(e=>e.id+":"+e.disposition+":"+string.Join(",",e.fields)));if(next!=fingerprint){fingerprint=next;navigation.log.Record("INFORMATION_PRESENTATION_CHANGED");}}
         }
-        void AddMissingWeatherFields(int level){if(!weather)return;foreach(var field in new[]{Tuple.Create("temperature",weather.temperatureAvailable),Tuple.Create("condition",weather.conditionAvailable&&!string.IsNullOrWhiteSpace(weather.condition)),Tuple.Create("wind",weather.windAvailable),Tuple.Create("visibility",weather.visibilityAvailable)})if(!field.Item2)Add("weather-field:"+field.Item1,InformationCategory.Weather,false,InformationDisposition.MissingMetadata,"Not supplied by study scenario","",Array.Empty<string>());}
+        void AddMissingWeatherFields(){if(!weather)return;foreach(var field in new[]{Tuple.Create("temperature",weather.temperatureAvailable),Tuple.Create("condition",weather.conditionAvailable&&!string.IsNullOrWhiteSpace(weather.condition)),Tuple.Create("wind",weather.windAvailable),Tuple.Create("visibility",weather.visibilityAvailable)})if(!field.Item2)Add("weather-field:"+field.Item1,InformationCategory.Weather,false,InformationDisposition.MissingMetadata,"Not supplied by study scenario","",Array.Empty<string>());}
         bool Occluded(Vector3 p){Vector3 delta=p+Vector3.up-viewer.transform.position;int count=Physics.RaycastNonAlloc(viewer.transform.position,delta.normalized,hits,delta.magnitude-.5f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);for(int i=0;i<count;i++)if(hits[i].collider is TerrainCollider)return true;return false;}
         public bool PeakOccluded(Vector3 summit)
         {
@@ -94,25 +218,186 @@ namespace AdaptiveAR.Spatial
             Vector3 delta=summit+Vector3.up*.8f-viewer.transform.position;
             return Physics.Raycast(viewer.transform.position,delta.normalized,Mathf.Max(0,delta.magnitude-2),Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
         }
-        bool LayoutPeak(Item item,bool condensed=false)
+        InformationDisposition EnvironmentEligibility(NatureLandmarkData data, bool peak, float distance, bool setup)
         {
-            // Optical AR labels live on a near annotation plane, projected from the real world anchor.
-            // Eligibility raycasts, rather than a displaced panel's depth, determine summit occlusion.
-            var panel=item.panel;Vector3 projected=viewer.WorldToScreenPoint(panel.position);panel.position=viewer.ScreenToWorldPoint(new Vector3(projected.x,projected.y,2));panel.rotation=viewer.transform.rotation;panel.sizeDelta=new Vector2(460,condensed||density.Level==3?78:190);item.text.rectTransform.sizeDelta=new Vector2(436,panel.sizeDelta.y-12);if(condensed)item.text.text=Hierarchy(item.data.name);var target=targets.Find(t=>t.panel==panel);target.hint.rectTransform.anchoredPosition=new Vector2(0,-panel.sizeDelta.y*.5f+12);
-            Size(panel);Rect initial=ScreenRect(panel);Vector3 anchor=viewer.WorldToScreenPoint(item.data.position);float width=initial.width,height=initial.height;float depth=Vector3.Dot(panel.position-viewer.transform.position,viewer.transform.forward);
-            Vector2 desired=new Vector2(Mathf.Clamp(anchor.x,2+width*.5f,viewer.pixelWidth-2-width*.5f),Mathf.Clamp(anchor.y+12,2,viewer.pixelHeight-height-2));Vector2 best=desired;float bestCost=float.PositiveInfinity;
-            // Search only above and near the actual summit. Never scatter cards onto a distant screen grid.
-            // Crowding uses a named compact badge plus the existing E detail interaction, never a peak cap.
-            desired.y=Mathf.Clamp(anchor.y+18,2,viewer.pixelHeight-height-2);
-            var candidates=new List<Vector2>{desired};for(int row=0;row<5;row++)foreach(int col in new[]{0,-1,1,-2,2})candidates.Add(new Vector2(Mathf.Clamp(desired.x+col*width*.55f,width*.5f+2,viewer.pixelWidth-width*.5f-2),Mathf.Clamp(desired.y+row*(height+7),2,viewer.pixelHeight-height-2)));
-            foreach(Vector2 p in candidates){var rect=new Rect(p.x-width*.5f,p.y,width,height);float overlap=0;foreach(var r in occupied){float x=Mathf.Max(0,Mathf.Min(rect.xMax,r.xMax)-Mathf.Max(rect.xMin,r.xMin));float y=Mathf.Max(0,Mathf.Min(rect.yMax,r.yMax)-Mathf.Max(rect.yMin,r.yMin));overlap+=x*y;}float trail=TrailOverlap(rect);float essential=0;for(int n=0;n<essentialRectangles;n++){var r=occupied[n];essential+=Mathf.Max(0,Mathf.Min(rect.xMax,r.xMax)-Mathf.Max(rect.xMin,r.xMin))*Mathf.Max(0,Mathf.Min(rect.yMax,r.yMax)-Mathf.Max(rect.yMin,r.yMin));}float cost=essential*1e12f+trail*1e9f+overlap*1e6f+(p-desired).sqrMagnitude;if(cost<bestCost){bestCost=cost;best=p;}}
-            var chosen=new Rect(best.x-width*.5f,best.y,width,height);if(!condensed&&density.Level>3&&(TrailOverlap(chosen)>0||occupied.Any(r=>r.Overlaps(chosen))))return LayoutPeak(item,true);
-            panel.position=viewer.ScreenToWorldPoint(new Vector3(best.x,best.y,depth));
-            target.background.color=new Color(.025f,.075f,.08f,.66f);
-            target.hint.text="";
-            if(!item.leader){item.leader=MinimalARWidgets.Rect("Summit association",panel,Vector2.one,Vector2.zero);item.leader.anchorMin=item.leader.anchorMax=panel.pivot;var image=item.leader.gameObject.AddComponent<Image>();image.color=new Color(.65f,.92f,.86f,.55f);image.raycastTarget=false;item.leader.SetAsFirstSibling();}
-            Vector3 source=panel.InverseTransformPoint(viewer.ScreenToWorldPoint(new Vector3(anchor.x,anchor.y,depth)));Vector2 end=new Vector2(0,0),start=new Vector2(source.x,source.y),line=end-start;item.leader.anchoredPosition=(start+end)*.5f;item.leader.sizeDelta=new Vector2(line.magnitude,2);item.leader.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(line.y,line.x)*Mathf.Rad2Deg);item.leader.gameObject.SetActive(line.magnitude>8);return condensed;
+            if (!data.available || string.IsNullOrWhiteSpace(data.name) && string.IsNullOrWhiteSpace(data.commonName))
+                return InformationDisposition.MissingMetadata;
+            if (setup) return InformationDisposition.Setup;
+            if (!peak && (distance < minimumDistance || distance > data.maximumDistance)) return InformationDisposition.Distance;
+            if (!AnchorInView(data.position)) return InformationDisposition.OutsideView;
+            return peak ? (PeakOccluded(data.position) ? InformationDisposition.Occluded : InformationDisposition.Visible) :
+                terrainOcclusion && Occluded(data.position) ? InformationDisposition.Occluded : InformationDisposition.Visible;
         }
+
+        bool AnchorInView(Vector3 position)
+        {
+            Vector3 viewport = viewer.WorldToViewportPoint(position);
+            return viewport.z > 0 && viewport.x >= 0 && viewport.x <= 1 && viewport.y >= 0 && viewport.y <= 1;
+        }
+
+        const float SummitPanelDepth = 2f;
+
+        static readonly Vector2[] landmarkOffsets = {
+            Vector2.zero, Vector2.up, Vector2.left, Vector2.right,
+            Vector2.up + Vector2.left, Vector2.up + Vector2.right, Vector2.up * 2
+        };
+
+        InformationDisposition PlaceEnvironment(Item item, bool peak)
+        {
+            RectTransform panel = item.panel;
+            Vector3 anchor = viewer.WorldToScreenPoint(item.data.position + Vector3.up * (peak ? 8 : 3));
+            float depth = peak ? SummitPanelDepth : anchor.z;
+            if (depth <= .1f) return InformationDisposition.OutsideView;
+            float bodyHeight = Mathf.Max(0, item.text.cachedTextGeneratorForLayout.GetPreferredHeight(
+                item.text.text, item.text.GetGenerationSettings(new Vector2(436, 0))));
+            panel.sizeDelta = new Vector2(460, Mathf.Max(62, bodyHeight + 20));
+            item.text.rectTransform.sizeDelta = new Vector2(436, panel.sizeDelta.y - 12);
+            item.text.rectTransform.anchoredPosition = Vector2.zero;
+            Rect initial = PrepareEnvironmentProjection(panel, anchor, depth);
+            var rejected = InformationDisposition.Overlap;
+            for (int attempt = -1; attempt < landmarkOffsets.Length; attempt++)
+            {
+                if (attempt == item.placementSlot) continue;
+                int slot = attempt < 0 ? item.placementSlot : attempt;
+                var result = PlaceEnvironmentSlot(item, peak, anchor, depth, initial, slot, out _);
+                if (result == InformationDisposition.Visible) return result;
+                if (result == InformationDisposition.Occluded) rejected = result;
+            }
+            return rejected;
+        }
+
+        Rect PrepareEnvironmentProjection(RectTransform panel, Vector3 anchor, float depth)
+        {
+            panel.SetPositionAndRotation(viewer.ScreenToWorldPoint(new Vector3(anchor.x, anchor.y, depth)), viewer.transform.rotation);
+            Size(panel);
+            return ScreenRect(panel);
+        }
+
+        InformationDisposition PlaceEnvironmentSlot(Item item, bool peak, Vector3 anchor, float depth, Rect initial, int slot, out Rect bounds)
+        {
+            Vector2 offset = landmarkOffsets[slot];
+            float x = Mathf.Clamp(anchor.x + offset.x * (initial.width * .6f + 6), initial.width * .5f + 2, viewer.pixelWidth - initial.width * .5f - 2);
+            float y = Mathf.Clamp(anchor.y + offset.y * (initial.height + 5), 2, Mathf.Max(2, viewer.pixelHeight - initial.height - 2));
+            var panel = item.panel;
+            panel.position = viewer.ScreenToWorldPoint(new Vector3(x, y, depth));
+            bounds = ScreenRect(panel);
+            if (bounds.xMin < 2 || bounds.xMax > viewer.pixelWidth - 2 ||
+                bounds.yMin < 2 || bounds.yMax > viewer.pixelHeight - 2 ||
+                routes.OverlapsProjectedSign(bounds) || TrailOverlap(bounds) > 0) return InformationDisposition.Overlap;
+            foreach (var reserved in occupied)
+                if (reserved.Overlaps(bounds)) return InformationDisposition.Overlap;
+            if (terrainOcclusion && routes.PanelOccluded(panel, routes.placement.surfaceMask, routes.placement.ignoredPlayer))
+                return InformationDisposition.Occluded;
+
+            UpdateLandmarkAnchor(item, bounds, depth, peak);
+            item.placementSlot = slot;
+            return InformationDisposition.Visible;
+        }
+
+        void UpdateLandmarkAnchor(Item item, Rect bounds, float depth, bool peak)
+        {
+            var panel = item.panel;
+            if (!item.leader)
+            {
+                item.leader = MinimalARWidgets.Rect("Landmark association", panel, Vector2.one, Vector2.zero);
+                item.leader.anchorMin = item.leader.anchorMax = panel.pivot;
+                var image = item.leader.gameObject.AddComponent<Image>();
+                image.color = new Color(.9f,.9f,.88f,.28f);
+                image.raycastTarget = false;
+                item.leader.SetAsFirstSibling();
+
+                item.anchorMarker = MinimalARWidgets.Rect("Landmark anchor", panel, Vector2.one, Vector2.zero);
+                item.anchorMarker.anchorMin = item.anchorMarker.anchorMax = panel.pivot;
+                var markerImage = item.anchorMarker.gameObject.AddComponent<Image>();
+                markerImage.sprite = GetAnchorSprite(peak);
+                markerImage.raycastTarget = false;
+                item.anchorMarker.SetSiblingIndex(1);
+            }
+
+            Vector3 projected = viewer.WorldToScreenPoint(item.data.position);
+            Vector2 point = projected;
+            Vector2 edge = new Vector2(Mathf.Clamp(point.x, bounds.xMin, bounds.xMax),
+                Mathf.Clamp(point.y, bounds.yMin, bounds.yMax));
+            Vector2 gap = edge - point;
+            bool showMarker = gap.magnitude >= 6f;
+            item.anchorMarker.gameObject.SetActive(showMarker);
+            item.leader.gameObject.SetActive(showMarker && gap.magnitude > 24f);
+            if (!showMarker) return;
+
+            float unitsPerPixel = panel.rect.width / Mathf.Max(1f, bounds.width);
+            Vector2 source = panel.InverseTransformPoint(viewer.ScreenToWorldPoint(new Vector3(point.x, point.y, depth)));
+            item.anchorMarker.anchoredPosition = source;
+            item.anchorMarker.sizeDelta = Vector2.one * (peak ? 8f : 11f) * unitsPerPixel;
+            if (!item.leader.gameObject.activeSelf) return;
+
+            Vector2 start = point + gap.normalized * (peak ? 5f : 7f);
+            Vector2 startLocal = panel.InverseTransformPoint(viewer.ScreenToWorldPoint(new Vector3(start.x, start.y, depth)));
+            Vector2 endLocal = panel.InverseTransformPoint(viewer.ScreenToWorldPoint(new Vector3(edge.x, edge.y, depth)));
+            Vector2 line = endLocal - startLocal;
+            item.leader.anchoredPosition = (startLocal + endLocal) * .5f;
+            item.leader.sizeDelta = new Vector2(line.magnitude, unitsPerPixel);
+            item.leader.localRotation = Quaternion.Euler(0,0,Mathf.Atan2(line.y,line.x)*Mathf.Rad2Deg);
+        }
+
+        static Sprite GetAnchorSprite(bool peak)
+        {
+            var cached = peak ? summitMarker : nearbyMarker;
+            if (cached) return cached;
+
+            const int size = 32;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+                { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float radius = new Vector2(x - 15.5f, y - 15.5f).magnitude;
+                float shape = peak ? radius : Mathf.Abs(radius - 10f);
+                float light = 1f - Mathf.InverseLerp(peak ? 7f : 1.5f, peak ? 9f : 2.8f, shape);
+                float alpha = 1f - Mathf.InverseLerp(peak ? 10f : 4f, peak ? 13f : 5.5f, shape);
+                var shade = Color.Lerp(new Color(.1f,.1f,.1f), new Color(.94f,.94f,.91f), light);
+                shade.a = alpha * .85f;
+                texture.SetPixel(x, y, shade);
+            }
+            texture.Apply();
+            cached = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(.5f,.5f));
+            cached.hideFlags = HideFlags.HideAndDontSave;
+            if (peak) summitMarker = cached;
+            else nearbyMarker = cached;
+            return cached;
+        }
+
+        internal enum HudPanel { None, Navigation, Weather }
+        Outline navigationHover, weatherHover;
+
+        internal HudPanel HudPanelAt(Vector2 screenPosition)
+        {
+            if (ContainsPointer(walkingPanel, screenPosition)) return HudPanel.Navigation;
+            if (ContainsPointer(weatherPanel, screenPosition)) return HudPanel.Weather;
+            return HudPanel.None;
+        }
+
+        bool ContainsPointer(RectTransform panel, Vector2 screenPosition) =>
+            panel && panel.gameObject.activeInHierarchy && viewer &&
+            RectTransformUtility.RectangleContainsScreenPoint(panel, screenPosition, viewer);
+
+        internal void ShowHudHover(HudPanel target)
+        {
+            SetHudOutline(walkingPanel, ref navigationHover, target == HudPanel.Navigation);
+            SetHudOutline(weatherPanel, ref weatherHover, target == HudPanel.Weather);
+        }
+
+        static void SetHudOutline(RectTransform panel, ref Outline outline, bool hovered)
+        {
+            if (hovered && !outline)
+            {
+                outline = panel.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(.55f, .9f, .86f, .65f);
+                outline.effectDistance = new Vector2(3f, -3f);
+                outline.useGraphicAlpha = false;
+            }
+            if (outline) outline.enabled = hovered;
+        }
+
         // Protect the visible, nearby completed corridors, including branches outside the selected route.
         // Screen rectangles conservatively cover short projected cross-sections; no terrain data is changed.
         public readonly List<Rect> ProjectedTrailCorridors=new List<Rect>();
@@ -134,19 +419,30 @@ namespace AdaptiveAR.Spatial
         void Size(RectTransform panel){float depth=Mathf.Max(.1f,Vector3.Dot(panel.position-viewer.transform.position,viewer.transform.forward));float perPixel=2*depth*Mathf.Tan(viewer.fieldOfView*.5f*Mathf.Deg2Rad)/Mathf.Max(1,viewer.pixelHeight);panel.localScale=Vector3.one*perPixel*labelTextPixels/30;Rect rect=ScreenRect(panel);float max=Mathf.Min(maximumLabelWidthPixels,viewer.pixelWidth*.28f);if(rect.width>max)panel.localScale*=max/rect.width;}
         public Rect ScreenRect(RectTransform panel){panel.GetWorldCorners(corners);Vector2 min=Vector2.one*float.PositiveInfinity,max=Vector2.one*float.NegativeInfinity;for(int i=0;i<4;i++){Vector3 p=viewer.WorldToScreenPoint(corners[i]);min=Vector2.Min(min,p);max=Vector2.Max(max,p);}return Rect.MinMaxRect(min.x,min.y,max.x,max.y);}
         InformationExposure Add(string id,InformationCategory category,bool available,InformationDisposition disposition,string reason,string text,string[] fields){var e=new InformationExposure{id=id,category=category.ToString(),available=available,disposition=disposition.ToString(),reason=reason,text=disposition==InformationDisposition.Visible?text:null,fields=disposition==InformationDisposition.Visible?fields.Where(f=>!string.IsNullOrEmpty(f)).ToArray():Array.Empty<string>(),availableFields=fields.Where(f=>!string.IsNullOrEmpty(f)).ToArray(),unavailableFields=Array.Empty<string>(),simulated=true};exposures.Add(e);return e;}
-        public PresentedInformationSnapshot CaptureSnapshot(){var visible=exposures.Where(e=>e.disposition=="Visible").ToArray();return new PresentedInformationSnapshot{selectedDensity=density.Level,context=PresentationContext,visibleCategories=visible.Select(e=>e.category).Distinct().ToArray(),counts=Enum.GetNames(typeof(InformationCategory)).Select(c=>new CategoryExposureCount{category=c,visible=visible.Count(e=>e.category==c)}).ToArray(),annotations=exposures.ToArray()};}
+        public PresentedInformationSnapshot CaptureSnapshot(){var visible=exposures.Where(e=>e.disposition=="Visible").ToArray();return new PresentedInformationSnapshot{selectedDensity=density.Applied.trail,levels=density.Applied,
+            environmentBudget=density.BudgetFor(DensityCategory.Environment),trailBudget=density.BudgetFor(DensityCategory.Trail),
+            environmentEligible=exposures.Count(e=>e.densityCategory=="Environment"&&e.eligible),
+            environmentRendered=visible.Count(e=>e.densityCategory=="Environment"&&e.exposureRole=="Optional"),
+            trailEligible=exposures.Count(e=>e.densityCategory=="Trail"&&e.exposureRole=="Optional"&&e.eligible),
+            trailRendered=visible.Count(e=>e.densityCategory=="Trail"&&e.exposureRole=="Optional"),context=PresentationContext,visibleCategories=visible.Select(e=>e.category).Distinct().ToArray(),counts=Enum.GetNames(typeof(InformationCategory)).Select(c=>new CategoryExposureCount{category=c,visible=visible.Count(e=>e.category==c)}).ToArray(),annotations=exposures.ToArray()};}
         public Rect[] ActiveWorldRectangles()=>items.Where(i=>i.panel.gameObject.activeSelf).Select(i=>ScreenRect(i.panel)).ToArray();
         static string Hierarchy(string text){if(string.IsNullOrEmpty(text))return "";int split=text.IndexOf('\n');string head=split<0?text:text.Substring(0,split),body=split<0?"":text.Substring(split+1);return "<b><size=34>"+head+"</size></b>"+(body.Length>0?"\n<size=26>"+body+"</size>":"");}
         public bool InspectLandmark(string id)
         {
-            var item=items.Find(i=>i.data.id==id);if(item==null||!item.data.available)return false;var d=item.data;float distance=Vector3.Distance(viewer.transform.position,d.position);var lines=new List<string>();
-            if(!string.IsNullOrWhiteSpace(d.category))lines.Add(d.category);
-            if(d.hasElevation)lines.Add((d.informationCategory==InformationCategory.Peak?"Summit height: ":"Height: ")+d.relativeElevation.ToString("F0")+" m");
-            lines.Add((distance/1000).ToString("F2")+" km away · "+UnifiedInformationRules.Bearing(viewer.transform.position,d.position));
-            if(!string.IsNullOrWhiteSpace(d.region))lines.Add(d.region);
-            string description=!string.IsNullOrWhiteSpace(d.description)?d.description:d.briefDescription;if(!string.IsNullOrWhiteSpace(description))lines.Add(description);
-            if(navigation.Router.nodes.ContainsKey(d.id)&&navigation.NearestEdgeId!=null&&navigation.Router.Find(navigation.Router.edges[navigation.NearestEdgeId].from,d.id)!=null)lines.Add("Connected by hiking trails");
-            navigation.details.OpenEnvironment(d.id,d.informationCategory,d.name,string.Join("\n",lines),d.provenance+"; simulated geographic data; heights relative to simulation origin; bearing uses +Z north; distance is straight-line");return true;
+            var item = items.Find(i=>i.data.id==id);
+            if (item == null || !item.data.available) return false;
+            var data = item.data;
+            float distance = Vector3.Distance(viewer.transform.position, data.position);
+            var lines = UnifiedInformationRules.LandmarkText(data, 5, distance, out var fields).Split('\n').Skip(1).ToList();
+            string bearing = UnifiedInformationRules.Bearing(viewer.transform.position, data.position);
+            lines.Add(fields.Contains("distance") ? bearing : (distance/1000).ToString("F2") + " km away · " + bearing);
+            if (navigation.Router.nodes.ContainsKey(data.id) && navigation.NearestEdgeId != null &&
+                navigation.Router.Find(navigation.Router.edges[navigation.NearestEdgeId].from,data.id)!=null)
+                lines.Add("Connected by hiking trails");
+            string title = string.IsNullOrWhiteSpace(data.commonName) ? data.name : data.commonName;
+            navigation.details.OpenEnvironment(data.id, data.informationCategory, title, string.Join("\n", lines),
+                data.provenance + "; simulated geographic data; heights relative to simulation origin; bearing uses +Z north; distance is straight-line");
+            return true;
         }
         public bool InspectWeather(){if(!weather)return false;string text=UnifiedInformationRules.WeatherText(weather,5,out _)+"\n"+weather.OutlookText();if(string.IsNullOrEmpty(text))return false;navigation.details.OpenEnvironment("weather:"+weather.scenarioId,InformationCategory.Weather,"Weather",text,"Simulated study conditions: "+weather.scenarioId);return true;}
         public Vector3? VisibleLandmarkPanelPosition(InformationCategory category){var item=items.FirstOrDefault(i=>i.panel.gameObject.activeSelf&&i.data.informationCategory==category);return item==null?(Vector3?)null:item.panel.position+item.panel.up*item.panel.rect.height*item.panel.localScale.x*.5f;}

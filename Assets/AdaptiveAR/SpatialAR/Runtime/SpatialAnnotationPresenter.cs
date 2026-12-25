@@ -30,10 +30,28 @@ namespace AdaptiveAR.Spatial
         readonly List<SpatialRouteLabel> arranged=new List<SpatialRouteLabel>(8);
         readonly Vector3[] corners=new Vector3[4];
         readonly RaycastHit[] hits=new RaycastHit[16];
+        static readonly float[] panelSamples = { .15f, .5f, .85f };
+        static readonly Vector2[] layoutOffsets = {
+            Vector2.zero, Vector2.up, Vector2.left, Vector2.right,
+            Vector2.up + Vector2.left, Vector2.up + Vector2.right, Vector2.up * 2f, Vector2.down
+        };
+        readonly List<Rect> placedPanels = new List<Rect>(8);
+        readonly List<Rect> projectedSigns = new List<Rect>(12);
+        public bool OverlapsProjectedSign(Rect rect) => projectedSigns.Any(sign => sign.Overlaps(rect));
         Transform worldRoot;
 
-        void OnEnable(){context.Entered+=Enter;context.Exited+=Leave;if(density)density.Changed+=RefreshContent;if(navigation)navigation.RouteChanged+=RefreshContent;if(context.Current!=null)Enter();}
-        void OnDisable(){if(context){context.Entered-=Enter;context.Exited-=Leave;}if(density)density.Changed-=RefreshContent;if(navigation)navigation.RouteChanged-=RefreshContent;Leave();}
+        public bool IsEssential(SpatialRouteLabel label) =>
+            !navigation || string.IsNullOrEmpty(navigation.RecommendedEdgeId) ||
+            label.data.edgeId == navigation.RecommendedEdgeId;
+
+        void OnDensityChanged(DensityCategory category, int previous, int next)
+        {
+            if (category == DensityCategory.Trail) RefreshContent();
+        }
+
+
+        void OnEnable(){context.Entered+=Enter;context.Exited+=Leave;if(density)density.CategoryChanged+=OnDensityChanged;if(navigation)navigation.RouteChanged+=RefreshContent;if(context.Current!=null)Enter();}
+        void OnDisable(){if(context){context.Entered-=Enter;context.Exited-=Leave;}if(density)density.CategoryChanged-=OnDensityChanged;if(navigation)navigation.RouteChanged-=RefreshContent;Leave();}
         public void RefreshContent(){if(context.Current==null)return;foreach(var v in pool)if(v.root.activeSelf){var source=context.Current.branches.Find(b=>b.edgeId==v.data.edgeId);if(source!=null)v.data=navigation?navigation.Describe(source):source;SetContent(v);}}
         void Enter()
         {
@@ -45,6 +63,8 @@ namespace AdaptiveAR.Spatial
                 var v=pool[i];v.data=navigation?navigation.Describe(routes[i]):routes[i];v.root.name="AR branch — "+v.data.edgeId;
                 v.anchor=placement.Position(v.data,out v.surface,out v.tangent,out v.resolved);
                 v.root.transform.position=v.anchor;v.layoutOffset=Vector3.zero;v.poseInitialized=false;
+                v.placementSlot = 0;
+                v.lastOccluded = float.NegativeInfinity;
                 SetContent(v);v.root.SetActive(true);v.SetTarget(false,opacity);
             }
             for(int i=routes.Count;i<pool.Count;i++)pool[i].root.SetActive(false);
@@ -52,7 +72,7 @@ namespace AdaptiveAR.Spatial
         void SetContent(SpatialRouteLabel v)
         {
             // Preserve full route names. A bounded two-line heading is measured before sizing the card.
-            int level=density?density.Level:2;bool recommended=navigation&&v.data.edgeId==navigation.RecommendedEdgeId;
+            int level=density?density.Applied.trail:2;bool recommended=navigation&&v.data.edgeId==navigation.RecommendedEdgeId;
             string branchName=context.Current?.branches.Find(b=>b.edgeId==v.data.edgeId)?.title??v.data.title;
             string text=density?DensityContentRules.Primary(level,recommended,navigation.DestinationName,"Via "+branchName):v.data.title;
             v.title.text=text;
@@ -100,17 +120,26 @@ namespace AdaptiveAR.Spatial
             foreach(var v in pool)
             {
                 if(!v.root.activeSelf)continue;
-                if(density&&density.Level==1&&navigation&&navigation.RecommendedEdgeId!=null&&v.data.edgeId!=navigation.RecommendedEdgeId){v.suppressionReason="Density";v.visible=false;v.panel.gameObject.SetActive(false);v.arrow.enabled=false;v.leader.enabled=false;continue;}
                 Vector3 viewport=viewer.WorldToViewportPoint(v.anchor);float distance=Vector3.Distance(viewer.transform.position,v.anchor);
                 bool visible=!(navigation&&navigation.OffTrail)&&viewport.z>0&&viewport.x>.015f&&viewport.x<.985f&&viewport.y>.015f&&viewport.y<.985f&&distance>=minimumVisibilityDistance&&distance<=maximumVisibilityDistance;
                 v.suppressionReason=distance<minimumVisibilityDistance||distance>maximumVisibilityDistance?"Distance":"OutsideView";
-                if(visible&&terrainOcclusion)
+                if(visible&&terrainOcclusion&&!IsEssential(v))
                 {
                     int count=Physics.RaycastNonAlloc(viewer.transform.position,(v.anchor-viewer.transform.position).normalized,hits,distance-.12f,placement.surfaceMask,QueryTriggerInteraction.Ignore);
                     for(int i=0;i<count;i++){if(placement.ignoredPlayer&&hits[i].transform.IsChildOf(placement.ignoredPlayer))continue;v.suppressionReason="Occluded";visible=false;break;}
+                    if (!visible) v.lastOccluded = Time.unscaledTime;
+                    else if (Time.unscaledTime - v.lastOccluded < .12f)
+                    {
+                        v.suppressionReason = "Occluded";
+                        visible = false;
+                    }
                 }
-                v.visible=visible;v.panel.gameObject.SetActive(visible);v.arrow.enabled=visible;v.leader.enabled=false;
-                if(!visible)continue;
+                v.eligible=visible;
+                if (!visible)
+                {
+                    Hide(v, v.suppressionReason);
+                    continue;
+                }
                 v.group.alpha=details&&details.IsOpen ? .22f : 1f;
                 var tint=v.background.color;tint.a=Mathf.Max(.72f,tint.a);v.background.color=tint;
                 Vector3 basePosition=v.anchor+Vector3.up*.18f;
@@ -121,34 +150,168 @@ namespace AdaptiveAR.Spatial
                 FitProjection(v);
                 v.desiredLayoutOffset=Vector3.zero;arranged.Add(v);
             }
-            // Share a small correction between overlapping labels, rather than making one jump high.
-            for(int i=0;i<arranged.Count;i++)for(int j=i+1;j<arranged.Count;j++)
+            // Required cues reserve screen space before supplementary branches.
+            arranged.Sort((a, b) =>
             {
-                var a=arranged[i];var b=arranged[j];Rect ra=ScreenRect(a.panel),rb=ScreenRect(b.panel);if(!ra.Overlaps(rb))continue;
-                float sign=ra.center.x<=rb.center.x?-1:1;
-                float lift=density&&density.Level>=3?maximumDensityLayoutOffset:maximumLayoutLift;
-                a.desiredLayoutOffset=viewer.transform.right*(sign*lift);b.desiredLayoutOffset=-a.desiredLayoutOffset;
-                a.panel.position=a.anchor+Vector3.up*.18f+a.desiredLayoutOffset;b.panel.position=b.anchor+Vector3.up*.18f+b.desiredLayoutOffset;
-                if(ScreenRect(a.panel).Overlaps(ScreenRect(b.panel))){a.desiredLayoutOffset-=Vector3.up*(lift*.4f);b.desiredLayoutOffset+=Vector3.up*(lift*.4f);a.panel.position=a.anchor+Vector3.up*.18f+a.desiredLayoutOffset;b.panel.position=b.anchor+Vector3.up*.18f+b.desiredLayoutOffset;}
-            }
-            foreach(var v in arranged)
+                int priority = IsEssential(b).CompareTo(IsEssential(a));
+                return priority != 0 ? priority : string.CompareOrdinal(a.data.edgeId, b.data.edgeId);
+            });
+            placedPanels.Clear();
+            RefreshProjectedSigns();
+            if (density && density.presentation) density.presentation.RefreshTrailCorridors();
+            int optionalRendered = 0;
+            int optionalBudget = density ? density.BudgetFor(DensityCategory.Trail) : int.MaxValue;
+            foreach (var label in arranged)
             {
-                v.layoutOffset=v.poseInitialized?Vector3.MoveTowards(v.layoutOffset,v.desiredLayoutOffset,3*Time.unscaledDeltaTime):v.desiredLayoutOffset;
-                v.panel.position=v.anchor+Vector3.up*.18f+v.layoutOffset;
-                // Recheck the actual quad after orientation/layout, not its radial distance.
-                ClampProjection(v);
-                // Keep the readable quad off the visible walking surface while retaining the branch anchor.
-                if(density&&density.presentation){density.presentation.RefreshTrailCorridors();var corridors=density.presentation.ProjectedTrailCorridors;
-                    for(int step=0;step<4&&corridors.Any(r=>r.Overlaps(ScreenRect(v.panel)));step++)v.panel.position+=Vector3.up*.25f;
-                    v.layoutOffset=v.panel.position-(v.anchor+Vector3.up*.18f);
+                bool essential = IsEssential(label);
+                if (!essential && optionalRendered >= optionalBudget)
+                {
+                    Hide(label, "Capacity");
+                    continue;
                 }
-                Rect rect=ScreenRect(v.panel);
-                if(v.layoutOffset.sqrMagnitude>.01f){v.leader.enabled=true;v.leader.positionCount=2;v.leader.SetPosition(0,v.anchor);v.leader.SetPosition(1,v.panel.position);}
-                if(rect.xMin<2||rect.xMax>viewer.pixelWidth-2||rect.yMin<2||rect.yMax>viewer.pixelHeight-2)
-                {v.suppressionReason="Overlap";v.visible=false;v.panel.gameObject.SetActive(false);v.arrow.enabled=false;v.leader.enabled=false;continue;}
-                DrawArrow(v,Vector3.Distance(viewer.transform.position,v.anchor));v.poseInitialized=true;
+
+                bool placed = TryPlace(label);
+                if (!placed && !essential)
+                {
+                    Hide(label, label.suppressionReason);
+                    continue;
+                }
+
+                if (!placed) PlaceRequiredOverlay(label);
+                placedPanels.Add(ScreenRect(label.panel));
+                label.visible = true;
+                label.panel.gameObject.SetActive(true);
+                label.arrow.enabled = true;
+                if (!essential) optionalRendered++;
+                Vector3 displacement = label.panel.position - label.anchor;
+                label.leader.enabled = displacement.sqrMagnitude > .08f;
+                if (label.leader.enabled)
+                {
+                    label.leader.enabled = true;
+                    label.leader.positionCount = 2;
+                    label.leader.SetPosition(0, label.anchor);
+                    label.leader.SetPosition(1, label.panel.position);
+                }
+                DrawArrow(label, Vector3.Distance(viewer.transform.position, label.anchor));
+                label.poseInitialized = true;
             }
         }
+
+        bool TryPlace(SpatialRouteLabel label)
+        {
+            Vector3 origin = label.anchor + Vector3.up * .18f;
+            float lift = density && density.Applied.trail >= 3 ? maximumDensityLayoutOffset : maximumLayoutLift;
+            label.suppressionReason = "Overlap";
+            for (int attempt = -1; attempt < layoutOffsets.Length; attempt++)
+            {
+                if (attempt == label.placementSlot) continue;
+                int slot = attempt < 0 ? label.placementSlot : attempt;
+                var offset = layoutOffsets[slot];
+                label.panel.position = origin + (viewer.transform.right * offset.x + Vector3.up * offset.y) * lift;
+                ClampProjection(label);
+                Rect bounds = ScreenRect(label.panel);
+                if (!FitsScreen(bounds) || placedPanels.Any(r => r.Overlaps(bounds))) continue;
+                if (OverlapsProjectedSign(bounds)) { label.suppressionReason = "Occluded"; continue; }
+                if (density && density.presentation && density.presentation.ProjectedTrailCorridors.Any(r => r.Overlaps(bounds))) continue;
+                if (terrainOcclusion && PanelOccluded(label.panel, placement.surfaceMask, placement.ignoredPlayer))
+                {
+                    label.suppressionReason = "Occluded";
+                    continue;
+                }
+                label.layoutOffset = label.panel.position - origin;
+                label.placementSlot = slot;
+                return true;
+            }
+            return false;
+        }
+
+        void PlaceRequiredOverlay(SpatialRouteLabel label)
+        {
+            // Reserve a camera-facing cue if the world-space panel cannot clear a board.
+            Vector3 screen = viewer.WorldToViewportPoint(label.anchor);
+            label.panel.rotation = viewer.transform.rotation;
+            float x = Mathf.Clamp(screen.x, .14f, .86f);
+            float y = Mathf.Clamp(screen.y + .12f, .12f, .88f);
+            foreach (var offset in layoutOffsets)
+                if (TryOverlayPosition(label, x + offset.x * .14f, y + offset.y * .12f)) return;
+
+            // Crowded junctions may have several nearby physical boards. Search the view
+            // before settling for the anchor-associated position. Required choices stay visible.
+            for (int row = 1; row <= 5; row++)
+            for (int column = 1; column <= 5; column++)
+                if (TryOverlayPosition(label, column / 6f, row / 6f)) return;
+            TryOverlayPosition(label, x, y);
+        }
+
+        bool TryOverlayPosition(SpatialRouteLabel label, float x, float y)
+        {
+            label.panel.position = viewer.ViewportToWorldPoint(new Vector3(
+                Mathf.Clamp(x, .14f, .86f), Mathf.Clamp(y, .12f, .88f), .42f));
+            FitProjection(label);
+            ClampProjection(label);
+            Rect bounds = ScreenRect(label.panel);
+            return FitsScreen(bounds) && !OverlapsProjectedSign(bounds) &&
+                !placedPanels.Any(r => r.Overlaps(bounds)) &&
+                !PanelOccluded(label.panel, placement.surfaceMask, placement.ignoredPlayer);
+        }
+
+        void RefreshProjectedSigns()
+        {
+            projectedSigns.Clear();
+            if (context.Current == null || !context.source) return;
+
+            foreach (var sign in context.source.SignRenderers)
+            {
+                if (!sign || !sign.enabled || !sign.gameObject.activeInHierarchy) continue;
+                Bounds bounds = sign.bounds;
+                if ((bounds.center - viewer.transform.position).sqrMagnitude > maximumVisibilityDistance * maximumVisibilityDistance)
+                    continue;
+                Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+                Vector2 max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+                bool inFront = true;
+                for (int corner = 0; corner < 8; corner++)
+                {
+                    Vector3 localized = new Vector3((corner & 1) == 0 ? bounds.min.x : bounds.max.x,
+                        (corner & 2) == 0 ? bounds.min.y : bounds.max.y, (corner & 4) == 0 ? bounds.min.z : bounds.max.z);
+                    Vector3 screen = viewer.WorldToScreenPoint(localized);
+                    if (screen.z <= 0f) { inFront = false; break; }
+                    min = Vector2.Min(min, screen);
+                    max = Vector2.Max(max, screen);
+                }
+                if (inFront && max.x > 0 && max.y > 0 && min.x < viewer.pixelWidth && min.y < viewer.pixelHeight)
+                    projectedSigns.Add(Rect.MinMaxRect(min.x - 3, min.y - 3, max.x + 3, max.y + 3));
+            }
+        }
+
+        public bool PanelOccluded(RectTransform panel, int mask, Transform ignore)
+        {
+            Rect rect = panel.rect;
+            foreach (float x in panelSamples)
+            foreach (float y in panelSamples)
+            {
+                Vector3 point = panel.TransformPoint(new Vector3(Mathf.Lerp(rect.xMin, rect.xMax, x),
+                    Mathf.Lerp(rect.yMin, rect.yMax, y), 0f));
+                Vector3 delta = point - viewer.transform.position;
+                int count = Physics.RaycastNonAlloc(viewer.transform.position, delta.normalized, hits,
+                    Mathf.Max(0, delta.magnitude - .04f), mask, QueryTriggerInteraction.Ignore);
+                for (int i = 0; i < count; i++)
+                    if (!ignore || !hits[i].transform.IsChildOf(ignore)) return true;
+            }
+            return false;
+        }
+
+        bool FitsScreen(Rect rect) => rect.xMin >= 2 && rect.xMax <= viewer.pixelWidth - 2 &&
+            rect.yMin >= 2 && rect.yMax <= viewer.pixelHeight - 2;
+
+        static void Hide(SpatialRouteLabel label, string reason)
+        {
+            label.visible = false;
+            label.suppressionReason = reason;
+            label.panel.gameObject.SetActive(false);
+            label.arrow.enabled = false;
+            label.leader.enabled = false;
+        }
+
         void FitProjection(SpatialRouteLabel v)
         {
             float old=v.panel.localScale.x;

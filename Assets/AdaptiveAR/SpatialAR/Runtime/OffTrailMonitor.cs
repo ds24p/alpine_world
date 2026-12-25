@@ -10,6 +10,7 @@ namespace AdaptiveAR.Spatial
         public float departureMargin=.65f,returnMargin=.15f,stabilizationSeconds=.4f,pollSeconds=.1f;
         public bool IsOffTrail{get;private set;}public bool WarningDisplayed=>panel&&panel.gameObject.activeSelf;
         public RectTransform WarningPanel=>panel;
+        public string WarningText => text ? text.text : null;
         public float CorridorDistance{get;private set;}public float OffTrailDuration=>IsOffTrail?Time.unscaledTime-departed:0;
         public Vector3 NearestPoint{get;private set;}public string NearestEdge{get;private set;}
         public bool ReturnGuidanceAvailable{get;private set;}public Vector3 ReturnPoint{get;private set;}

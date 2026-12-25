@@ -22,14 +22,14 @@ namespace Alpine.Expansion.Editor
             Add(s,"hut-d","Woodland hut site",PlannedKind.Hut,1020,960,"South");
             Add(s,"hut-e","East valley hut site",PlannedKind.Hut,3350,2180,"East");
             Add(s,"hut-f","Northern refuge site",PlannedKind.Hut,2680,3220,"North");
-            Add(s,"summit-a","Summit A",PlannedKind.Summit,1285,1703,"Heritage");
-            Add(s,"summit-b","Summit B",PlannedKind.Summit,2695,2615,"Heritage");
-            Add(s,"summit-c","Summit C",PlannedKind.Summit,1453,2719,"Heritage");
+            Add(s,"summit-a","Kesselgratspitze",PlannedKind.Summit,1285,1703,"Heritage");
+            Add(s,"summit-b","Falkenschartenhorn",PlannedKind.Summit,2695,2615,"Heritage");
+            Add(s,"summit-c","Silberkammspitze",PlannedKind.Summit,1453,2719,"Heritage");
             Add(s,"summit-d","Western Schist Peak",PlannedKind.Summit,520,2200,"West");
             Add(s,"summit-e","Northwest Horn",PlannedKind.Summit,650,3370,"West");
             Add(s,"summit-f","Northern Crown",PlannedKind.Summit,1850,3650,"North");
             Add(s,"summit-g","Eastern Limestone Peak",PlannedKind.Summit,3530,2780,"East");
-            Add(s,"summit-h","Far Northeast Peak",PlannedKind.Summit,3660,3620,"North");
+            Add(s,"summit-h","Nebelgratspitze",PlannedKind.Summit,3660,3620,"North");
             float[,] junctions={{1950,600},{1600,900},{2150,1120},{2450,1300},{1850,1460},{1990,1680},{2070,1960},{1950,2220},{2200,2410},{1600,2350},{1160,2150},{900,1800},{740,1170},{1070,680},{2750,1450},{3040,1800},{3190,2200},{3000,2500},{3100,2920},{2660,3050},{2270,3200},{1580,3200},{1120,2920},{1350,3550}};
             for(int i=0;i<24;i++)Add(s,"junction-"+(i+1).ToString("00"),"J"+(i+1).ToString("00"),PlannedKind.Junction,junctions[i,0],junctions[i,1],Region(junctions[i,0],junctions[i,1]));
             float[,] views={{1200,1500},{1500,2250},{2280,2490},{840,2070},{950,3150},{2100,3470},{2790,3380},{3310,2610},{3750,3220},{950,1200}};

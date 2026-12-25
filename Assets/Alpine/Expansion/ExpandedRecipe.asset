@@ -152,7 +152,7 @@ MonoBehaviour:
     rotation: 0
     shapePhase: 0
   - id: summit-a
-    name: Summit A
+    name: Kesselgratspitze
     region: Heritage
     kind: 3
     point: {x: 1285, y: 1703}
@@ -161,7 +161,7 @@ MonoBehaviour:
     rotation: 0
     shapePhase: 0
   - id: summit-b
-    name: Summit B
+    name: Falkenschartenhorn
     region: Heritage
     kind: 3
     point: {x: 2695, y: 2615}
@@ -170,7 +170,7 @@ MonoBehaviour:
     rotation: 0
     shapePhase: 0
   - id: summit-c
-    name: Summit C
+    name: Silberkammspitze
     region: Heritage
     kind: 3
     point: {x: 1453, y: 2719}
@@ -215,7 +215,7 @@ MonoBehaviour:
     rotation: 0
     shapePhase: 0
   - id: summit-h
-    name: Far Northeast Peak
+    name: Nebelgratspitze
     region: North
     kind: 3
     point: {x: 3660, y: 3620}

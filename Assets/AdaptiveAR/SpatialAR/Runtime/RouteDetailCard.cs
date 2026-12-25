@@ -13,6 +13,7 @@ namespace AdaptiveAR.Spatial
         public float desiredPixelWidth=280,maximumViewportWidthFraction=.34f,maximumViewportHeightFraction=.28f;
         public float maximumWorldWidth=1.1f,minimumReadingDistance=.75f;
         public bool IsOpen=>opened;
+        public RectTransform Panel => panel;
         public bool IsVisible=>panel&&panel.gameObject.activeSelf;
         public RouteAnnotationData Selected {get;private set;}
         public Vector3 WorldPosition=>panel?panel.position:Vector3.zero;

@@ -4,9 +4,18 @@ using UnityEngine;
 namespace AdaptiveAR.Spatial
 {
     public enum InformationCategory{Navigation,Weather,Peak,Nature,Environment,Safety}
+    public enum EnvironmentLandmarkKind { Other, Summit, Lake, Viewpoint, Vegetation, Geology }
     [Serializable]public sealed class NatureLandmarkData
     {
         public string id,name,category,briefDescription,description,provenance,region;
+        public EnvironmentLandmarkKind kind;
+        public string commonName, scientificName, habitat, characteristics;
+        public bool hasProminence, hasWaterLevel, hasBasinDimensions, hasDepth;
+        public float prominence, waterLevel, depth;
+        public Vector2 basinDimensions;
+        public EnvironmentLandmarkKind Kind => kind != EnvironmentLandmarkKind.Other ? kind :
+            category == "Vegetation" ? EnvironmentLandmarkKind.Vegetation :
+            category == "Rock formation" ? EnvironmentLandmarkKind.Geology : EnvironmentLandmarkKind.Other;
         public Vector3 position;public InformationCategory informationCategory=InformationCategory.Nature;
         public bool available=true,simulated=true,hasElevation;public float relativeElevation;
         public int priority=50;public float maximumDistance=1800;
@@ -16,26 +25,57 @@ namespace AdaptiveAR.Spatial
     public enum InformationDisposition{Visible,MissingMetadata,Density,Context,Distance,OutsideView,Occluded,Capacity,Overlap,Setup}
     [Serializable]public sealed class InformationExposure
     {
-        public string id,category,disposition,reason,text,provenance;public string[] fields,availableFields,unavailableFields;public bool available,simulated;
+        public string id,category,disposition,reason,text,provenance;public string[] fields,availableFields,unavailableFields;public bool available,simulated,eligible; public string densityCategory, exposureRole;
     }
     [Serializable]public sealed class CategoryExposureCount{public string category;public int visible;}
     [Serializable]public sealed class PresentedInformationSnapshot
-    {public string context;public int selectedDensity;public string[] visibleCategories;public CategoryExposureCount[] counts;public InformationExposure[] annotations;}
+    {public string context; public DensityLevels levels; public int environmentBudget, trailBudget, environmentEligible, environmentRendered, trailEligible, trailRendered; public int selectedDensity;public string[] visibleCategories;public CategoryExposureCount[] counts;public InformationExposure[] annotations;}
     /// <summary>Pure category/content rules. Availability and visibility/occlusion are evaluated elsewhere.</summary>
     public static class UnifiedInformationRules
     {
-        // Peaks use geometric eligibility, not an annotation-count budget, from Level 3.
-        public static int PeakLimit(int level)=>level<3?0:int.MaxValue;
-        public static int NatureLimit(int level)=>level<=1?0:level==2?1:level==3?1:level==4?2:4;
-        public static string LandmarkText(NatureLandmarkData d,int level,float distance,out string[] fields)
+        public static string LandmarkText(NatureLandmarkData d, int level, float distance, out string[] fields)
         {
-            var f=new List<string>{"name"};string text=d.name;
-            if(level>=4){if(d.informationCategory==InformationCategory.Peak&&d.hasElevation){text+="\n"+d.relativeElevation.ToString("F0")+" m";f.Add("relativeSimulationElevation");}else if(!string.IsNullOrEmpty(d.category)){text+="\n"+d.category;f.Add("category");}}
-            if(level>=(d.informationCategory==InformationCategory.Peak?4:3)){text+="\n"+(distance/1000).ToString("F2")+" km away";f.Add("distance");}
-            if(d.informationCategory!=InformationCategory.Peak&&level>=4){string description=level>=5&&!string.IsNullOrEmpty(d.description)?d.description:d.briefDescription;if(!string.IsNullOrEmpty(description)){text+="\n"+description;f.Add(level>=5?"description":"briefDescription");}}
-            if(level>=5&&!string.IsNullOrWhiteSpace(d.region)){text+="\n"+d.region;f.Add("region");}
-            fields=f.ToArray();return text;
+            var labels = new List<string>();
+            var values = new List<string>();
+            void Add(string field, string value)
+            {
+                if (string.IsNullOrWhiteSpace(value)) return;
+                labels.Add(field);
+                values.Add(value);
+            }
+
+            Add("name", string.IsNullOrWhiteSpace(d.commonName) ? d.name : d.commonName);
+            if (level >= 3)
+            {
+                if (d.Kind == EnvironmentLandmarkKind.Summit || d.Kind == EnvironmentLandmarkKind.Viewpoint)
+                    Add("distance", (distance / 1000).ToString("F2") + " km away");
+                else
+                    Add("category", d.category);
+                if (d.Kind == EnvironmentLandmarkKind.Vegetation) Add("scientificName", d.scientificName);
+            }
+            if (level >= 4)
+            {
+                if (d.Kind == EnvironmentLandmarkKind.Summit && d.hasElevation)
+                    Add("relativeSimulationElevation", d.relativeElevation.ToString("F0") + " m · simulated elevation");
+                if (d.Kind == EnvironmentLandmarkKind.Lake && d.hasWaterLevel)
+                    Add("simulationWaterLevel", d.waterLevel.ToString("F0") + " m · simulated water level");
+                if (d.Kind == EnvironmentLandmarkKind.Lake && d.hasBasinDimensions)
+                    Add("simulationBasinDimensions", $"{d.basinDimensions.x:F0} × {d.basinDimensions.y:F0} m · simulated basin");
+                Add("region", d.region);
+                Add("briefDescription", d.briefDescription);
+            }
+            if (level >= 5)
+            {
+                if (d.hasProminence) Add("simulationProminence", d.prominence.ToString("F0") + " m · simulated prominence");
+                if (d.hasDepth) Add("simulationDepth", d.depth.ToString("F0") + " m · simulated depth");
+                if (d.description != d.briefDescription) Add("description", d.description);
+                Add("habitat", d.habitat);
+                Add("characteristics", d.characteristics);
+            }
+            fields = labels.ToArray();
+            return string.Join("\n", values);
         }
+
         public static string WeatherText(WeatherScenarioData data,int level,out string[] fields)
         {
             var f=new List<string>();string text="";if(!data||level<2){fields=f.ToArray();return text;}

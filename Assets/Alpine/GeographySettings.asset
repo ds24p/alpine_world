@@ -51,19 +51,19 @@ MonoBehaviour:
     basinRadii: {x: 140, y: 95}
     basinDepth: 24
   - id: summit-a
-    displayName: Summit A
+    displayName: Kesselgratspitze
     kind: 2
     normalizedPosition: {x: 0.14, y: 0.36}
     basinRadii: {x: 0, y: 0}
     basinDepth: 18
   - id: summit-b
-    displayName: Summit B
+    displayName: Falkenschartenhorn
     kind: 2
     normalizedPosition: {x: 0.85, y: 0.8}
     basinRadii: {x: 0, y: 0}
     basinDepth: 18
   - id: summit-c
-    displayName: Summit C
+    displayName: Silberkammspitze
     kind: 2
     normalizedPosition: {x: 0.23, y: 0.86}
     basinRadii: {x: 0, y: 0}

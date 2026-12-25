@@ -5,6 +5,11 @@ namespace AdaptiveAR.Exploration
 {
     public enum PhysicalActivity { StandingStill, Moving }
 
+    public interface IHikingInputGate
+    {
+        bool SuppressGameplayInput();
+    }
+
     /// <summary>Render-pipeline and environment independent, free walking with native capsule collision.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(CharacterController))]
     public sealed class HikingFirstPersonController : MonoBehaviour
@@ -18,6 +23,11 @@ namespace AdaptiveAR.Exploration
         [Range(30, 89)] public float pitchLimit = 85;
         public LayerMask groundMask = Physics.DefaultRaycastLayers;
         public bool lockCursorOnEnable = true;
+        [Header("Continuous movement")]
+        [Min(0f)] public float movementAccelerationDelay = 1f;
+        [Min(.01f)] public float movementRampDuration = 4f;
+        [Min(1f)] public float maximumMovementMultiplier = 2.5f;
+
         [Tooltip("Optional input coordinator. When active, it owns Escape; movement and mouse look remain here.")]
         public MonoBehaviour cursorInputOwner;
         [Tooltip("Optional pre-collision corridor filter. Does not own gravity or mouse look.")]
@@ -47,7 +57,9 @@ namespace AdaptiveAR.Exploration
         CharacterController body;
         InputActionAsset instance;
         InputAction move, look;
-        float pitch, verticalSpeed;
+        float pitch, verticalSpeed, movementHeldSeconds;
+        bool waitForMovementRelease;
+        int ignoreLookThroughFrame = -1;
         Vector3 planarVelocity;
         readonly RaycastHit[] groundHits = new RaycastHit[12];
 
@@ -68,6 +80,9 @@ namespace AdaptiveAR.Exploration
             pitch = Mathf.DeltaAngle(0, cameraRoot.localEulerAngles.x);
             planarVelocity = Vector3.zero;
             verticalSpeed = 0;
+            movementHeldSeconds = 0f;
+            waitForMovementRelease = false;
+            ignoreLookThroughFrame = -1;
             ResetActivity("Motor enabled");
             if (lockCursorOnEnable) CaptureCursor();
         }
@@ -90,16 +105,41 @@ namespace AdaptiveAR.Exploration
         {
             if (!body.enabled || !instance)
             {
+                movementHeldSeconds = 0f;
+                planarVelocity = Vector3.zero;
                 ResetActivity("Movement unavailable");
                 return;
             }
             float dt = Mathf.Min(Time.deltaTime, .05f);
-            if (!(cursorInputOwner && cursorInputOwner.isActiveAndEnabled) && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ReleaseCursor();
-            else if (Cursor.lockState != CursorLockMode.Locked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) CaptureCursor();
+            bool hasInputOwner = cursorInputOwner && cursorInputOwner.isActiveAndEnabled;
+            bool suspended = hasInputOwner && cursorInputOwner is IHikingInputGate gate && gate.SuppressGameplayInput();
+            if (!suspended)
+            {
+                if (!hasInputOwner && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ReleaseCursor();
+                else if (Cursor.lockState != CursorLockMode.Locked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) CaptureCursor();
+            }
 
-            bool captured = Cursor.lockState == CursorLockMode.Locked;
-            Vector2 input = captured ? Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1) : Vector2.zero;
-            if (captured)
+            bool captured = !suspended && Cursor.lockState == CursorLockMode.Locked;
+            Vector2 requested = suspended || captured ? Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1) : Vector2.zero;
+            if (suspended)
+            {
+                waitForMovementRelease = requested.sqrMagnitude > 0f;
+                ignoreLookThroughFrame = Time.frameCount + 1;
+            }
+            else if (captured && requested.sqrMagnitude == 0f)
+                waitForMovementRelease = false;
+            Vector2 input = captured && !waitForMovementRelease ? requested : Vector2.zero;
+            Vector3 beforeMove = transform.position;
+            bool externallyMoved = hasMeasuredPosition &&
+                (beforeMove - lastMeasuredPosition).sqrMagnitude >= externalDisplacementResetMeters * externalDisplacementResetMeters;
+            bool hasMovement = input.sqrMagnitude > 0f;
+            if (externallyMoved || !hasMovement || !(move.activeControl?.device is Keyboard))
+                movementHeldSeconds = 0f;
+            else
+                movementHeldSeconds += dt;
+            float ramp = Mathf.Clamp01((movementHeldSeconds - movementAccelerationDelay) / Mathf.Max(.01f, movementRampDuration));
+            float speedMultiplier = Mathf.SmoothStep(1f, Mathf.Max(1f, maximumMovementMultiplier), ramp);
+            if (captured && Time.frameCount > ignoreLookThroughFrame)
             {
                 Vector2 delta = look.ReadValue<Vector2>() * mouseSensitivity;
                 // Mouse delta is measured in pixels per input update, not degrees per second.
@@ -112,17 +152,16 @@ namespace AdaptiveAR.Exploration
             ProbeGround();
             Vector3 forward = Vector3.ProjectOnPlane(cameraRoot.forward, Vector3.up).normalized;
             Vector3 right = Vector3.Cross(Vector3.up, forward);
-            Vector3 desired = (right * input.x + forward * input.y) * walkingSpeed;
-            planarVelocity = Vector3.MoveTowards(planarVelocity, desired, acceleration * dt);
+            Vector3 desired = (right * input.x + forward * input.y) * (walkingSpeed * speedMultiplier);
+            planarVelocity = hasMovement && !externallyMoved
+                ? Vector3.MoveTowards(planarVelocity, desired, acceleration * dt)
+                : Vector3.zero;
             if (Grounded && verticalSpeed < 0) verticalSpeed = -2f;
             verticalSpeed = Mathf.Max(verticalSpeed + gravity * dt, -45f);
             // CharacterController resolves steps and walkable slopes. No raycast teleporting or route following.
             Vector3 horizontal = planarVelocity * dt;
             if(horizontalMovementConstraint && horizontalMovementConstraint.isActiveAndEnabled && horizontalMovementConstraint is IHorizontalMovementConstraint constraint)
                 horizontal = constraint.Constrain(transform.position,horizontal,body.radius);
-            Vector3 beforeMove = transform.position;
-            bool externallyMoved = hasMeasuredPosition &&
-                (beforeMove - lastMeasuredPosition).sqrMagnitude >= externalDisplacementResetMeters * externalDisplacementResetMeters;
             CollisionFlags flags = body.Move(horizontal + Vector3.up * verticalSpeed * dt);
             if (!captured)
                 ResetActivity("Gameplay input suspended");
@@ -155,11 +194,18 @@ namespace AdaptiveAR.Exploration
         }
 
         public void CaptureCursor() { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
-        public void ReleaseCursor() { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+        public void ReleaseCursor()
+        {
+            movementHeldSeconds = 0f;
+            planarVelocity = Vector3.zero;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
         public void ResetMotion()
         {
             verticalSpeed = 0;
             planarVelocity = Vector3.zero;
+            movementHeldSeconds = 0f;
             ResetActivity("Motion reset");
         }
 

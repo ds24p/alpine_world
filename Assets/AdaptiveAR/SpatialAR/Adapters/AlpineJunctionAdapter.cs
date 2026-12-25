@@ -14,7 +14,16 @@ namespace AdaptiveAR.AlpineAdapter
         public HikingNetwork network;
         readonly List<JunctionAnnotationData> snapshot=new List<JunctionAnnotationData>();
         public override IReadOnlyList<JunctionAnnotationData> Junctions { get { if(snapshot.Count==0)RefreshReadOnlySnapshot();return snapshot; } }
-        void Awake(){RefreshReadOnlySnapshot();}
+        Renderer[] signRenderers = System.Array.Empty<Renderer>();
+        public override IReadOnlyList<Renderer> SignRenderers => signRenderers;
+
+        void Awake()
+        {
+            RefreshReadOnlySnapshot();
+            signRenderers = FindObjectsByType<HikingSignpost>(FindObjectsSortMode.None)
+                .SelectMany(sign => (sign.transform.parent ? sign.transform.parent : sign.transform).GetComponentsInChildren<Renderer>())
+                .Distinct().ToArray();
+        }
         public override void RefreshReadOnlySnapshot()
         {
             snapshot.Clear();if(!graph)return;

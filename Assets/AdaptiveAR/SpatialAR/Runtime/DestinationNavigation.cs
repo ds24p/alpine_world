@@ -54,7 +54,28 @@ namespace AdaptiveAR.Spatial
         public string CheckInState{get;private set;}="Waiting";
         float nextProjection,nextCheckIn;string lastNearest,lastChoice,lastDeviation;bool wasCardOpen;int checkInPrompts;
         readonly HashSet<string> challenged=new HashSet<string>();
-        void Awake(){Router=new HikingRouter(source);}
+        static readonly (string label, string destination)[] hikeChoices =
+        {
+            ("Short", "hut-d"), ("Medium", "lake-f"), ("Long", "summit-e")
+        };
+        public readonly struct HikeOption
+        {
+            public readonly string Label, DestinationId, DestinationName;
+            public readonly float Distance;
+            public readonly string MovingTime;
+
+            public HikeOption(string label, HikingRouteNode destination, float distance, string movingTime)
+            {
+                Label = label;
+                DestinationId = destination.id;
+                DestinationName = destination.name;
+                Distance = distance;
+                MovingTime = movingTime;
+            }
+        }
+
+        string defaultScenarioId, defaultDestinationId;
+        void Awake(){Router=new HikingRouter(source);defaultScenarioId=scenarioId;defaultDestinationId=destinationId;}
         void Start(){log.Begin();log.Record("STUDY_DISCLOSURE",HikingScenarioInterface.StudyDisclosure);OpenQuestionnaire(false);context.Entered+=Entered;context.Exited+=Exited;}
         void OnDestroy(){context.Entered-=Entered;context.Exited-=Exited;}
         void Entered(){EvaluateProgress();log.Record("JUNCTION_ENTER");RouteChanged?.Invoke();}
@@ -67,15 +88,64 @@ namespace AdaptiveAR.Spatial
             if(!Started&&!PlanFromPosition())return false;
             bool initial=!Started;PerceivedFatigue=fatigue;Started=true;ModalOpen=false;UpdateTrailContext();if(!initial)CheckInState="Submitted";log.Record(initial?"INITIAL_SELF_REPORT":"UPDATED_SELF_REPORT","Explicit perceived fatigue self-report");motor.enabled=true;motor.CaptureCursor();RouteChanged?.Invoke();return true;
         }
+        public List<HikeOption> GetHikeOptions()
+        {
+            var options = new List<HikeOption>(hikeChoices.Length);
+            ProjectNearest(out var edge, out float arc, out float lateral);
+            if (edge == null || lateral > routeLateralTolerance) return options;
+            foreach (var choice in hikeChoices)
+            {
+                if (!Router.nodes.TryGetValue(choice.destination, out var node) || !node.destination) continue;
+                if (FindInitialRoute(edge, arc, node.id, out _, out float distance) == null) continue;
+                float baseSpeed = Mathf.Max(.1f, motor.walkingSpeed);
+                float multiplier = Mathf.Max(1f, motor.maximumMovementMultiplier);
+                float rampOverhead = (motor.movementAccelerationDelay + motor.movementRampDuration * .5f) * (1f - 1f / multiplier);
+                float baseMinutes = distance / baseSpeed / 60f;
+                float fastMinutes = Mathf.Min(baseMinutes, (distance / (baseSpeed * multiplier) + rampOverhead) / 60f);
+                options.Add(new HikeOption(choice.label, node, distance, $"~{fastMinutes:0.#}–{baseMinutes:0.#} min moving"));
+            }
+            return options;
+        }
+
+        public bool BeginSelectedHike(string selectedDestinationId, int fatigue)
+        {
+            if (Started || !ModalOpen || fatigue < 1 || fatigue > 5) return false;
+            var options = GetHikeOptions();
+            int index = options.FindIndex(option => option.DestinationId == selectedDestinationId);
+            if (index < 0) return false;
+            string priorScenario = scenarioId, priorDestination = destinationId;
+            var selected = options[index];
+            scenarioId = "hike-" + selected.Label.ToLowerInvariant();
+            destinationId = selected.DestinationId;
+            if (!SubmitFatigue(fatigue))
+            {
+                scenarioId = priorScenario;
+                destinationId = priorDestination;
+                return false;
+            }
+            log.Record("HIKE_SELECTED", selected.Label + " hike");
+            return true;
+        }
         public void PostponeCheckIn(){if(!Started||!ModalOpen)return;ModalOpen=false;CheckInState="Postponed";nextCheckIn=Time.unscaledTime+checkInCooldownSeconds;log.Record("CHECK_IN_POSTPONED");motor.enabled=true;motor.CaptureCursor();}
         public bool CanCheckIn()=>Started&&!Completed&&!ModalOpen&&context.Current==null&&DistanceToNextJunction>junctionExclusionMeters&&!details.IsOpen&&!ComparisonOpen&&Time.unscaledTime>=nextCheckIn&&Router.nodes.Values.Where(n=>n.kind=="Junction").All(n=>Vector3.Distance(n.position,motor.transform.position)>junctionExclusionMeters);
         public void EvaluateCheckIn(){if(!checkInEnabled||CheckInState=="Submitted"||checkInPrompts>=maximumCheckInPrompts)return;if(Vector3.Distance(checkInPosition,motor.transform.position)<=checkInRadius&&CanCheckIn())OpenQuestionnaire(true);}
         bool PlanFromPosition()
         {
             ProjectNearest(out var edge,out float arc,out float lateral);if(edge==null||lateral>routeLateralTolerance){Notify("Stand on a completed trail before starting.");return false;}
-            var a=Router.Find(edge.from,destinationId);var b=Router.Find(edge.to,destinationId);float ca=a==null?float.PositiveInfinity:a.distance+arc,cb=b==null?float.PositiveInfinity:b.distance+edge.Length-arc;
-            if(float.IsInfinity(ca)&&float.IsInfinity(cb)){Notify("No completed route to this destination.");return false;}
-            bool forward=cb<=ca;PlannedRoute=forward?b:a;PlannedRoute.nodes.Insert(0,forward?edge.from:edge.to);PlannedRoute.edges.Insert(0,edge.id);Router.Measure(PlannedRoute);log.Record("ROUTE_PLANNED","Start projected onto real trail",edge.id);EvaluateProgress();return true;
+            var route=FindInitialRoute(edge,arc,destinationId,out bool forward,out _);
+            if(route==null){Notify("No completed route to this destination.");return false;}
+            PlannedRoute=route;PlannedRoute.nodes.Insert(0,forward?edge.from:edge.to);PlannedRoute.edges.Insert(0,edge.id);Router.Measure(PlannedRoute);log.Record("ROUTE_PLANNED","Start projected onto real trail",edge.id);EvaluateProgress();return true;
+        }
+        HikingRoute FindInitialRoute(HikingRouteEdge edge, float arc, string target, out bool forward, out float distance)
+        {
+            var from = Router.Find(edge.from, target);
+            var to = Router.Find(edge.to, target);
+            float edgeLength = edge.Length;
+            float viaFrom = from == null ? float.PositiveInfinity : from.distance + arc;
+            float viaTo = to == null ? float.PositiveInfinity : to.distance + edgeLength - arc;
+            forward = viaTo <= viaFrom;
+            distance = Mathf.Min(viaFrom, viaTo);
+            return forward ? to : from;
         }
         void ProjectNearest(out HikingRouteEdge best,out float arc,out float lateral)
         {best=null;arc=0;lateral=float.PositiveInfinity;foreach(var e in Router.edges.Values){if(!e.usable)continue;float p=TrailPolyline.Project(e.points,motor.transform.position,out float separation);if(separation<lateral){best=e;arc=p;lateral=separation;}}}
@@ -145,7 +215,7 @@ namespace AdaptiveAR.Spatial
         public void DetailRecentered(){log.Record("DETAIL_CARD_RECENTER");}
         public void Notify(string message){Notice=message;NoticeUntil=Time.unscaledTime+4;}
         #if UNITY_EDITOR
-        public void ResetForDeveloper(){log.DeveloperEventScope=true;log.Record("DEVELOPER_RESET");Started=Completed=ComparisonOpen=false;ModalOpen=false;PerceivedFatigue=null;PlannedRoute=null;DistanceToNextJunction=float.PositiveInfinity;UpdateTrailContext();ShorterAlternative=null;CheckInState="Waiting";checkInPrompts=0;nextCheckIn=0;challenged.Clear();lastNearest=lastChoice=lastDeviation=null;details.Close();OpenQuestionnaire(false);}
+        public void ResetForDeveloper(){log.DeveloperEventScope=true;log.Record("DEVELOPER_RESET");Started=Completed=ComparisonOpen=false;ModalOpen=false;PerceivedFatigue=null;PlannedRoute=null;scenarioId=defaultScenarioId;destinationId=defaultDestinationId;DistanceToNextJunction=float.PositiveInfinity;UpdateTrailContext();ShorterAlternative=null;CheckInState="Waiting";checkInPrompts=0;nextCheckIn=0;challenged.Clear();lastNearest=lastChoice=lastDeviation=null;details.Close();OpenQuestionnaire(false);}
         public void SetDeveloperRoute(HikingRoute route){if(!Router.Validate(route))throw new InvalidOperationException("Invalid developer path");PlannedRoute=route;Completed=false;ShorterAlternative=null;ComparisonOpen=false;details.Close();RouteChanged?.Invoke();}
         #endif
     }

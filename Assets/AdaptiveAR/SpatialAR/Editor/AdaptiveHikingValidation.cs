@@ -10,6 +10,10 @@ namespace AdaptiveAR.SpatialEditor
     {
         const string ContextCheckKey = "RunAdaptiveContextChecks";
         const string Phase2CheckKey = "RunIndependentDensityChecks";
+        const string Phase3CheckKey = "RunRuleBasedDensityChecks";
+        const string Phase4ABCheckKey = "RunPreferenceLearningChecks";
+        const string Phase4CCheckKey = "RunDensityOptimizationChecks";
+        const string Phase4DCheckKey = "RunPersonalizedApplicationChecks";
         static double contextCheckDeadline;
 
         [MenuItem("Adaptive AR/Run Context Checks")]
@@ -18,7 +22,19 @@ namespace AdaptiveAR.SpatialEditor
         [MenuItem("Adaptive AR/Run Phase 2 Checks")]
         public static void RunPhase2Checks() => StartContextChecks(true);
 
-        static void StartContextChecks(bool phase2)
+        [MenuItem("Adaptive AR/Run Phase 3 Checks")]
+        public static void RunPhase3Checks() => StartContextChecks(false, true);
+
+        [MenuItem("Adaptive AR/Run Phase 4A–B Checks")]
+        public static void RunPhase4ABChecks() => StartContextChecks(false, false, true);
+
+        [MenuItem("Adaptive AR/Run Phase 4C Checks")]
+        public static void RunPhase4CChecks() => StartContextChecks(false, false, false, true);
+
+        [MenuItem("Adaptive AR/Run Phase 4D Checks")]
+        public static void RunPhase4DChecks() => StartContextChecks(false, false, false, false, true);
+
+        static void StartContextChecks(bool phase2, bool phase3 = false, bool phase4AB = false, bool phase4C = false, bool phase4D = false)
         {
             if (EditorApplication.isPlaying) throw new System.InvalidOperationException("Exit Play first");
             string root = File.ReadAllText("Assets/Alpine/PhaseB/Latest.txt").Trim();
@@ -26,6 +42,10 @@ namespace AdaptiveAR.SpatialEditor
             if (active.path != root + "/AlpineHikingWorld.unity" || active.isDirty)
                 throw new System.InvalidOperationException("Run the context checks with the saved AlpineHikingWorld scene already active.");
             SessionState.SetBool(Phase2CheckKey, phase2);
+            SessionState.SetBool(Phase3CheckKey, phase3);
+            SessionState.SetBool(Phase4ABCheckKey, phase4AB);
+            SessionState.SetBool(Phase4CCheckKey, phase4C);
+            SessionState.SetBool(Phase4DCheckKey, phase4D);
             SessionState.SetBool(ContextCheckKey, true);
             EditorApplication.isPlaying = true;
         }
@@ -44,6 +64,10 @@ namespace AdaptiveAR.SpatialEditor
             var probe = new GameObject("Adaptive context verification").AddComponent<AdaptiveHikingProbe>();
             probe.contextChecksOnly = true;
             probe.independentDensityChecks = SessionState.GetBool(Phase2CheckKey, false);
+            probe.ruleBasedDensityChecks = SessionState.GetBool(Phase3CheckKey, false);
+            probe.preferenceLearningChecks = SessionState.GetBool(Phase4ABCheckKey, false);
+            probe.optimizationChecks = SessionState.GetBool(Phase4CCheckKey, false);
+            probe.personalizedApplicationChecks = SessionState.GetBool(Phase4DCheckKey, false);
         }
 
         static void PollContextChecks()
@@ -52,7 +76,15 @@ namespace AdaptiveAR.SpatialEditor
             var probe = Object.FindFirstObjectByType<AdaptiveHikingProbe>();
             if ((!probe || !probe.finished) && EditorApplication.timeSinceStartup < contextCheckDeadline) return;
             bool passed = probe && probe.finished && probe.FailureCount == 0;
-            string suite = SessionState.GetBool(Phase2CheckKey, false) ? "Phase 2 density checks" : "Adaptive context checks";
+            string suite = SessionState.GetBool(Phase4DCheckKey, false) ? "Phase 4D application checks" :
+                SessionState.GetBool(Phase4CCheckKey, false) ? "Phase 4C optimization checks" :
+                SessionState.GetBool(Phase4ABCheckKey, false) ? "Phase 4A–B preference checks" :
+                SessionState.GetBool(Phase3CheckKey, false) ? "Phase 3 rule-based checks" :
+                SessionState.GetBool(Phase2CheckKey, false) ? "Phase 2 density checks" : "Adaptive context checks";
+            SessionState.SetBool(Phase3CheckKey, false);
+            SessionState.SetBool(Phase4ABCheckKey, false);
+            SessionState.SetBool(Phase4CCheckKey, false);
+            SessionState.SetBool(Phase4DCheckKey, false);
             Debug.Log(suite + (passed ? " passed" : " failed or timed out"));
             SessionState.SetBool(Phase2CheckKey, false);
             SessionState.SetBool(ContextCheckKey, false);

@@ -13,8 +13,14 @@ namespace AdaptiveAR.Spatial
         public EnvironmentalGazeTargeting environment;
         readonly Image[] reticleStrokes = new Image[4];
         GameObject gazeReticle;
+        AdaptationInspector inspector;
+        AdaptationStatusPanel statusPanel;
+        InformationDensityController density;
         bool altWasHeld;
+
+        void Awake() => density = GetComponent<InformationDensityController>();
         int hudTransitionFrame = -1;
+        int inspectorPointerFrame = -1;
         public bool HudInteractionActive { get; private set; }
         public bool HudTransitionThisFrame => hudTransitionFrame == Time.frameCount;
         UnifiedInformationPresenter Presenter => environment ? environment.information : null;
@@ -51,9 +57,34 @@ namespace AdaptiveAR.Spatial
 
         internal UnifiedInformationPresenter.HudPanel PointerHudTarget()
         {
-            if (!HudInteractionActive || HudTransitionThisFrame || !Presenter || Mouse.current == null)
+            if (!HudInteractionActive || HudTransitionThisFrame || !Presenter || Mouse.current == null ||
+                inspectorPointerFrame == Time.frameCount || PointerOverInspector)
                 return UnifiedInformationPresenter.HudPanel.None;
             return Presenter.HudPanelAt(Mouse.current.position.ReadValue());
+        }
+
+        internal bool PointerOverInspector => inspector != null && Mouse.current != null &&
+            inspector.Contains(Mouse.current.position.ReadValue());
+
+        void UpdateInspector(Keyboard keys)
+        {
+            bool available = navigation && navigation.Started && !navigation.ModalOpen && !navigation.ComparisonOpen;
+            if (available && Application.isFocused && keys != null && keys.f7Key.wasPressedThisFrame)
+            {
+                if (inspector == null && TryGetComponent<InformationDensityController>(out var density))
+                    inspector = new AdaptationInspector(transform, density, navigation);
+                inspector?.Toggle();
+            }
+            if (inspector == null) return;
+            inspector.Refresh(available, Time.unscaledTime);
+            if (HudInteractionActive && !HudTransitionThisFrame && PointerOverInspector)
+            {
+                inspectorPointerFrame = Time.frameCount;
+                var mouse = Mouse.current;
+                inspector.Scroll(mouse.scroll.ReadValue().y);
+                if (mouse.leftButton.wasPressedThisFrame)
+                    inspector.Click(mouse.position.ReadValue(), Time.unscaledTime);
+            }
         }
 
         void OnApplicationFocus(bool focused)
@@ -65,7 +96,17 @@ namespace AdaptiveAR.Spatial
         {
             bool suppressGameplayInput = SuppressGameplayInput();
             UpdateGazeReticle();
-            var keys=Keyboard.current;if(keys==null||navigation&&navigation.ModalOpen)return;
+            var keys=Keyboard.current;
+            UpdateInspector(keys);
+            if (density && navigation && navigation.Started && !navigation.Completed && !navigation.ModalOpen &&
+                !navigation.ComparisonOpen && !(details && details.IsOpen) &&
+                !(navigation.TrailState && navigation.TrailState.WarningDisplayed))
+            {
+                if (statusPanel == null) statusPanel = new AdaptationStatusPanel(transform);
+                statusPanel.Refresh(density, Time.unscaledTime);
+            }
+            else statusPanel?.Hide();
+            if(keys==null||navigation&&navigation.ModalOpen)return;
             if (HudInteractionActive)
             {
                 var target = PointerHudTarget();
@@ -91,7 +132,8 @@ namespace AdaptiveAR.Spatial
         // Hold one explicit fallback key when a category has no visible annotation.
         public DensityCategory? ResolveDensityTarget()
         {
-            if (HudInteractionActive || HudTransitionThisFrame || !navigation || !navigation.Started ||
+            if (!density || !density.AllowsManualDensity || HudInteractionActive || HudTransitionThisFrame ||
+                !navigation || !navigation.Started ||
                 navigation.ModalOpen || Cursor.lockState != CursorLockMode.Locked)
                 return null;
             var keyboard = Keyboard.current;
@@ -170,6 +212,8 @@ namespace AdaptiveAR.Spatial
         {
             if (HudInteractionActive) EndHudInteraction(false);
             if (gazeReticle) gazeReticle.SetActive(false);
+            inspector?.Close();
+            statusPanel?.Hide();
         }
         public bool SelectTarget(){if(targeting.Target!=null){details.Open(targeting.Target.data);return true;}return environment&&environment.SelectTarget();}
         public void HandleEscape(){if(navigation&&navigation.ComparisonOpen)navigation.ContinueSelected();else if(details.IsOpen)details.Close();else motor.ReleaseCursor();}

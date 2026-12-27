@@ -49,17 +49,17 @@ namespace AdaptiveAR.Spatial
             Prepare();if(!panel)return;
             Selected=data;title.text=data.title;
             // Metrics and scope are unchanged; presentation only.
-            body.text=data.difficulty+" route\n"+(data.distanceMeters/1000).ToString("F2")+" km   ·   "+data.walkingMinutes+" min\n+"+data.ascentMeters.ToString("F0")+" m ascent\n"+(data.requiresReview?"Route unavailable":"Estimated hiking time");
+            body.text=data.difficulty+" route\n"+(data.distanceMeters/1000).ToString("F2")+" km   ·   "+(navigation&&!data.requiresReview?navigation.EstimatedMovingTime(data.distanceMeters):"—")+"\n+"+data.ascentMeters.ToString("F0")+" m ascent\n"+(data.requiresReview?"Route unavailable":"Moving estimate excludes stops");
             foot.fontSize=19;foot.rectTransform.sizeDelta=new Vector2(456,54);foot.rectTransform.anchoredPosition=new Vector2(0,-90);
             foot.text=navigation&&navigation.Started?"R · Follow this route   V · Compare routes\nE · Bring card here    Esc · Close":"E · Bring here     Esc · Close";
-            background.color=new Color(.025f,.075f,.08f,opacity);
+            background.color=MinimalARWidgets.TrailSurface(Mathf.Max(.78f,opacity));
             opened=true;Recenter();
             if(navigation)navigation.log.RecordOnDemand("ROUTE_DETAIL_OPEN",data.edgeId,InformationCategory.Navigation.ToString(),data.provenance);
         }
         public void ShowMessage(string heading,string content,string controls)
-        {Prepare();if(!panel)return;EnvironmentId=null;Selected=null;title.text=heading;body.text=content;foot.text=controls;opened=true;Recenter();}
+        {Prepare();if(!panel)return;EnvironmentId=null;Selected=null;background.color=MinimalARWidgets.TrailSurface(Mathf.Max(.78f,opacity));body.fontSize=22;body.rectTransform.sizeDelta=new Vector2(456,134);body.rectTransform.anchoredPosition=new Vector2(0,-5);title.text=heading;body.text=content;foot.text=controls;opened=true;Recenter();}
         public void OpenEnvironment(string id,InformationCategory category,string heading,string content,string provenance)
-        {if(opened)Close();ShowMessage(heading,content,"E · Bring card here    Esc · Close");EnvironmentId=id;EnvironmentCategory=category;body.fontSize=22;body.rectTransform.sizeDelta=new Vector2(456,134);body.rectTransform.anchoredPosition=new Vector2(0,-5);environmentRows=content.Split('\n');environmentPage=0;PageEnvironment(0);if(navigation)navigation.GetComponent<UnifiedInformationPresenter>()?.RefreshPresentation();if(navigation)navigation.log.RecordOnDemand("ENVIRONMENT_DETAIL_OPEN",id,category.ToString(),provenance);}
+        {if(opened)Close();ShowMessage(heading,content,"E · Bring card here    Esc · Close");EnvironmentId=id;EnvironmentCategory=category;background.color=category==InformationCategory.Weather?MinimalARWidgets.WeatherSurface(Mathf.Max(.78f,opacity)):MinimalARWidgets.EnvironmentSurface(Mathf.Max(.78f,opacity));body.fontSize=22;body.rectTransform.sizeDelta=new Vector2(456,134);body.rectTransform.anchoredPosition=new Vector2(0,-5);environmentRows=content.Split('\n');environmentPage=0;PageEnvironment(0);if(navigation)navigation.GetComponent<UnifiedInformationPresenter>()?.RefreshPresentation();if(navigation)navigation.log.RecordOnDemand("ENVIRONMENT_DETAIL_OPEN",id,category.ToString(),provenance);}
         public void PageEnvironment(int delta){if(EnvironmentId==null||EnvironmentPageCount==0)return;environmentPage=Mathf.Clamp(environmentPage+delta,0,EnvironmentPageCount-1);int start=environmentPage*5,count=Mathf.Min(5,environmentRows.Length-start);body.text=string.Join("\n",environmentRows,start,count);foot.text=EnvironmentPageCount>1?"← / → · More ("+(environmentPage+1)+"/"+EnvironmentPageCount+")\nE · Bring here   Esc · Close":"E · Bring here    Esc · Close";if(delta!=0&&navigation)navigation.log.RecordOnDemand("ENVIRONMENT_DETAIL_PAGE",EnvironmentId,EnvironmentCategory.ToString(),null);}
         public void Recenter()
         {

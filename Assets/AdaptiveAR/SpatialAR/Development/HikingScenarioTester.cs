@@ -25,7 +25,7 @@ namespace AdaptiveAR.SpatialEditor
             GUI.enabled=EditorApplication.isPlaying&&density;
             if (density && EditorApplication.isPlaying)
             {
-                var mode = (HikingExperimentMode)EditorGUILayout.EnumPopup("Experimental mode", density.mode);
+                var mode = (HikingExperimentMode)EditorGUILayout.EnumPopup("Game mode", density.mode);
                 if (mode != density.mode)
                 {
                     nav.log.DeveloperEventScope = true;
@@ -46,7 +46,7 @@ namespace AdaptiveAR.SpatialEditor
             else level=EditorGUILayout.IntSlider("Scenario density",level,1,5);
             if(density&&EditorApplication.isPlaying){DrawAdaptationInspector(nav,density);reportFatigue=EditorGUILayout.IntSlider("Fatigue (1 none; 5 extreme)",reportFatigue,1,5);if(GUILayout.Button("Submit development check-in")){nav.log.DeveloperEventScope=true;nav.SubmitFatigue(reportFatigue);density.TickPolicy();}foreach(string demo in new[]{"Low fatigue","High fatigue","Junction priority","Off-trail priority"})if(GUILayout.Button("Adaptation · "+demo))RunAdaptationScenario(demo);}
             if(GUILayout.Button("Reset to questionnaire",GUILayout.Height(28)))RunScenario("Initial questionnaire",level);
-            foreach(string scenario in new[]{"Calm walking","Junction J01","Longer route selection","Route alternative offer","Fatigue checkpoint","Route deviation","Destination arrival","Mountain visibility","Nature visibility","Weather visibility","Peak detail card","Nature detail card","Weather detail card","Automatic adaptation","Manual correction and override"})if(GUILayout.Button(scenario,GUILayout.Height(27)))try{RunScenario(scenario,level);status="Prepared: "+scenario;}catch(Exception e){status=e.Message;}GUILayout.EndScrollView();GUI.enabled=true;GUILayout.Label(status,EditorStyles.wordWrappedLabel);
+            foreach(string scenario in new[]{"Calm walking","Junction J01","Longer route selection","Route alternative offer","Fatigue checkpoint","Route deviation","Destination arrival","Mountain visibility","Nature visibility","Weather visibility","Peak detail card","Nature detail card","Weather detail card","Automatic adaptation","Adaptive correction and override"})if(GUILayout.Button(scenario,GUILayout.Height(27)))try{RunScenario(scenario,level);status="Prepared: "+scenario;}catch(Exception e){status=e.Message;}GUILayout.EndScrollView();GUI.enabled=true;GUILayout.Label(status,EditorStyles.wordWrappedLabel);
         }
         public static void SetDensity(InformationDensityController density,int level){density.log.DeveloperEventScope=true;density.SetDeveloperLevel(level);}
         public static void DrawAdaptationInspector(DestinationNavigation nav, InformationDensityController density)
@@ -60,6 +60,10 @@ namespace AdaptiveAR.SpatialEditor
             EditorGUILayout.LabelField("Horizontal speed", $"{nav.motor.MeasuredHorizontalSpeed:F2} m/s · smoothed {nav.motor.SmoothedHorizontalSpeed:F2} m/s");
             EditorGUILayout.LabelField("Last activity transition", $"{nav.motor.LastActivityTransition} · {nav.motor.LastActivityTransitionTime:F1} s");
             EditorGUILayout.LabelField("Perceived fatigue", context.PerceivedFatigue?.ToString() ?? "Unset");
+            var stable = density.StabilizedContext;
+            EditorGUILayout.LabelField("Stabilized adaptation", $"{stable.TrailContext} · {stable.PhysicalActivity} · fatigue {stable.PerceivedFatigue?.ToString() ?? "Unset"}");
+            EditorGUILayout.LabelField("Detection vs. adaptation", density.ContextStable ? "Stable" : "Transition pending");
+            EditorGUILayout.LabelField("Policy", $"{HikingDensityPolicy.Version} · {density.policy.configurationId}");
             EditorGUILayout.LabelField("Navigation context", density.NavigationContext);
             EditorGUILayout.LabelField("Head-directed category", density.SelectedCategory?.ToString() ?? "None");
             foreach (var category in InformationDensityController.Categories)
@@ -76,7 +80,7 @@ namespace AdaptiveAR.SpatialEditor
             }
             EditorGUILayout.HelpBox(density.DecisionExplanation, MessageType.None);
         }
-        public static void RunAdaptationScenario(string name){var nav=UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();var d=nav.GetComponent<InformationDensityController>();d.mode=HikingExperimentMode.Automatic;RunScenario("Calm walking",3);nav.SubmitFatigue(name=="High fatigue"?5:1);if(name=="Junction priority")RunScenario("Junction J01",3);if(name=="Off-trail priority"){var e=nav.Router.edges[nav.NearestEdgeId];TrailMovementConstraint.Project(e,nav.motor.transform.position,out _,out var tangent,out _);var body=nav.motor.GetComponent<CharacterController>();for(int i=0;i<100;i++)body.Move(Vector3.Cross(Vector3.up,tangent)*.12f+Vector3.down*.12f);}d.TickPolicy();nav.log.Record("DEVELOPER_ADAPTATION_SCENARIO",name);}
+        public static void RunAdaptationScenario(string name){var nav=UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();var d=nav.GetComponent<InformationDensityController>();d.mode=HikingExperimentMode.Automatic;RunScenario("Calm walking",3);nav.SubmitFatigue(name=="High fatigue"?5:1);if(name=="Junction priority")RunScenario("Junction J01",3);if(name=="Off-trail priority"){var e=nav.Router.edges[nav.NearestEdgeId];TrailMovementConstraint.Project(e,nav.motor.transform.position,out _,out var tangent,out _);var body=nav.motor.GetComponent<CharacterController>();for(int i=0;i<100;i++)body.Move(Vector3.Cross(Vector3.up,tangent)*.12f+Vector3.down*.12f);}d.ResumeDeveloperPolicy();nav.log.Record("DEVELOPER_ADAPTATION_SCENARIO",name);}
         public static void Place(DestinationNavigation nav,HikingRouteEdge edge,float arc)
         {
             if(edge==null||!edge.usable)throw new InvalidOperationException("Tester requires completed edge");Vector3 p=TrailPolyline.Sample(edge.points,Mathf.Clamp(arc,0,edge.Length),out Vector3 tangent);var body=nav.motor.GetComponent<CharacterController>();bool running=nav.motor.enabled;nav.motor.enabled=false;body.enabled=false;Physics.SyncTransforms();
@@ -87,7 +91,7 @@ namespace AdaptiveAR.SpatialEditor
         public static void RunScenario(string name,int level=3)
         {
             if(!EditorApplication.isPlaying)throw new InvalidOperationException("Enter Play Mode first");var nav=UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();var density=nav.GetComponent<InformationDensityController>();nav.log.DeveloperEventScope=true;nav.log.Record("DEVELOPER_SCENARIO",name);nav.checkInEnabled=false;
-            string requested=name;if(name=="Peak detail card")name="Mountain visibility";if(name=="Nature detail card")name="Nature visibility";if(name=="Weather detail card")name="Weather visibility";if(name=="Longer route selection"||name=="Route alternative offer")name="Longer route / alternative offer";if(name=="Automatic adaptation"||name=="Manual correction and override"){RunScenario("Junction J01",3);density.mode=name=="Automatic adaptation"?HikingExperimentMode.Automatic:HikingExperimentMode.UserCorrectableAutomatic;nav.log.Record("DEVELOPER_MODE_SELECTION",density.mode.ToString());if(name=="Manual correction and override")density.ManualStep(1);return;}
+            string requested=name;if(name=="Peak detail card")name="Mountain visibility";if(name=="Nature detail card")name="Nature visibility";if(name=="Weather detail card")name="Weather visibility";if(name=="Longer route selection"||name=="Route alternative offer")name="Longer route / alternative offer";if(name=="Automatic adaptation"||name=="Adaptive correction and override"){RunScenario("Junction J01",3);density.mode=name=="Automatic adaptation"?HikingExperimentMode.Automatic:HikingExperimentMode.Adaptive;nav.log.Record("DEVELOPER_MODE_SELECTION",density.mode.ToString());if(name=="Adaptive correction and override")density.ManualStep(density.Level<5?1:-1);else density.ResumeDeveloperPolicy();return;}
             var incoming=nav.Router.edges[nav.context.preferredIncomingEdgeId];string junction=nav.context.preferredJunctionId;
             if(name=="Initial questionnaire"){Place(nav,incoming,incoming.to==junction?incoming.Length-22:22);nav.ResetForDeveloper();return;}
             if(!nav.Started){Place(nav,incoming,incoming.to==junction?incoming.Length-22:22);nav.SubmitFatigue(2);}else if(nav.ModalOpen)nav.PostponeCheckIn();

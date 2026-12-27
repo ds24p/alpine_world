@@ -4,6 +4,10 @@ namespace AdaptiveAR.Spatial
 {
     public static class MinimalARWidgets
     {
+        public static Color TrailSurface(float alpha) => new Color(.035f, .075f, .145f, alpha);
+        public static Color EnvironmentSurface(float alpha) => new Color(.035f, .105f, .072f, alpha);
+        public static Color WeatherSurface(float alpha) => new Color(.075f, .08f, .085f, alpha);
+
         static Sprite rounded;static Font font;
         public static Sprite Rounded
         {
@@ -36,8 +40,10 @@ namespace AdaptiveAR.Spatial
         public string suppressionReason;
         public int placementSlot;
         public float lastOccluded;
+        public bool usingRequiredOverlay;
+        public float worldPlacementClearSince;
         public readonly Vector3[] arrowPositions=new Vector3[5];
         public void SetTarget(bool target,float opacity)
-        {background.color=new Color(.025f,.075f,.08f,Mathf.Clamp01(Mathf.Max(.72f,opacity)+(target ? .10f : 0)));hint.text="";}
+        {background.color=MinimalARWidgets.TrailSurface(Mathf.Clamp01(Mathf.Max(.72f,opacity)+(target ? .10f : 0)));hint.text="";}
     }
 }

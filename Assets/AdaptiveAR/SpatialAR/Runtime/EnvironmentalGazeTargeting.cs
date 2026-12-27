@@ -10,7 +10,7 @@ namespace AdaptiveAR.Spatial
         {
             if(!CanInspect&&details.EnvironmentId!=null)details.Close();Target=null;
             if(CanInspect&&!details.IsOpen&&routes.Target==null&&Cursor.lockState==CursorLockMode.Locked){var ray=new Ray(information.viewer.transform.position,information.viewer.transform.forward);float nearest=float.PositiveInfinity;foreach(var candidate in information.EnvironmentTargets){if(!candidate.panel.gameObject.activeSelf)continue;var plane=new Plane(candidate.panel.forward,candidate.panel.position);if(!plane.Raycast(ray,out float distance)||distance>=nearest)continue;Vector3 local=candidate.panel.InverseTransformPoint(ray.GetPoint(distance));if(!candidate.panel.rect.Contains(new Vector2(local.x,local.y)))continue;nearest=distance;Target=candidate;}}
-            foreach(var candidate in information.EnvironmentTargets){bool peak=candidate.data.informationCategory==InformationCategory.Peak;candidate.hint.text="";candidate.background.color=new Color(.025f,.075f,.08f,peak?(candidate==Target?.82f:.66f):candidate==Target?.23f:.10f);}
+            foreach(var candidate in information.EnvironmentTargets){bool peak=candidate.data.informationCategory==InformationCategory.Peak;candidate.hint.text="";candidate.background.color=MinimalARWidgets.EnvironmentSurface(candidate==Target?.86f:peak?.76f:.72f);}
         }
         public bool SelectTarget(){if(Target==null||!CanInspect)return false;return information.InspectLandmark(Target.data.id);}
     }

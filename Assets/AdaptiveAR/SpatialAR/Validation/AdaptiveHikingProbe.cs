@@ -16,7 +16,7 @@ namespace AdaptiveAR.SpatialValidation
     public sealed class AdaptiveHikingProbe:MonoBehaviour
     {
         public string folder;public bool finished;
-        public bool contextChecksOnly, independentDensityChecks;
+        public bool contextChecksOnly, independentDensityChecks, ruleBasedDensityChecks, preferenceLearningChecks, optimizationChecks, personalizedApplicationChecks;
         public int FailureCount => failures;
         DestinationNavigation nav;InformationDensityController density;SpatialAnnotationPresenter view;RouteDetailCard card;HeadDirectedTargeting target;HikingFirstPersonController motor;CharacterController body;Camera cameraView;JunctionContextDetector context;
         Keyboard keyboard;Mouse mouse;RenderTexture output;SpatialCheckPlan plan;int failures;readonly StringBuilder report=new StringBuilder();
@@ -26,7 +26,11 @@ namespace AdaptiveAR.SpatialValidation
             #if UNITY_EDITOR
             if (contextChecksOnly)
             {
-                if (independentDensityChecks) yield return CheckIndependentDensity();
+                if (personalizedApplicationChecks) PersonalizedApplicationChecks.Run(Check);
+                else if (optimizationChecks) DensityOptimizationChecks.Run(Check);
+                else if (preferenceLearningChecks) PreferenceLearningChecks.Run(Check);
+                else if (ruleBasedDensityChecks) yield return CheckRuleBasedDensity();
+                else if (independentDensityChecks) yield return CheckIndependentDensity();
                 else yield return CheckContextRedesign();
                 finished = true;
                 yield break;
@@ -37,7 +41,7 @@ namespace AdaptiveAR.SpatialValidation
             var alternatives=nav.Router.Alternatives(plan.junctionId,plan.incomingId,nav.destinationId);Check("Two real J01 alternatives",alternatives.Count==2&&alternatives.All(nav.Router.Validate));Check("Alternative first edges differ",alternatives[0].edges[0]!=alternatives[1].edges[0]);Check("Neither alternative revisits J01",alternatives.All(r=>r.nodes.Count(n=>n==plan.junctionId)==1));Check("Unfinished segments excluded",alternatives.All(r=>r.edges.All(id=>nav.Router.edges[id].usable)));Check("Measured longer route is longer",alternatives[1].distance>alternatives[0].distance+1000);
             yield return new WaitForSeconds(.3f);motor.CaptureCursor();Vector3 start=motor.transform.position;InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.W));yield return new WaitForSeconds(1.2f);InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return new WaitForSeconds(.5f);Check("Existing WASD movement",Vector3.Distance(start,motor.transform.position)>.2f);var rotation=cameraView.transform.rotation;InputSystem.QueueDeltaStateEvent(mouse.delta,new Vector2(30,-8));yield return null;yield return null;Check("Mouse look retained",Quaternion.Angle(rotation,cameraView.transform.rotation)>.1f);
             Place(10);Aim(plan.junction+Vector3.up*2);yield return new WaitForSeconds(.5f);nav.EvaluateProgress();Check("J01 context retained",context.Current?.id==plan.junctionId);Check("Planned branch identified",nav.RecommendedEdgeId==alternatives[0].edges[0]);Check("Check-in suppressed at junction",!nav.CanCheckIn());
-            density.mode=HikingExperimentMode.Manual;while(density.Level>1)density.ManualStep(-1);output=RenderTexture.GetTemporary(1600,1000,24);cameraView.targetTexture=output;
+            density.mode=HikingExperimentMode.Adaptive;while(density.Level>1)density.ManualStep(-1);output=RenderTexture.GetTemporary(1600,1000,24);cameraView.targetTexture=output;
             for(int level=1;level<=5;level++)
             {
                 while(density.Level<level)density.ManualStep(1);view.RefreshContent();yield return new WaitForSeconds(.5f);
@@ -51,8 +55,8 @@ namespace AdaptiveAR.SpatialValidation
             cameraView.targetTexture=null;RenderTexture.ReleaseTemporary(output);output=RenderTexture.GetTemporary(1600,1000,24);cameraView.targetTexture=output;Place(10);yield return new WaitForSeconds(.4f);
             density.ManualStep(1);Check("Upper density clamp",density.Level==5);while(density.Level>1)density.ManualStep(-1);density.ManualStep(-1);Check("Lower density clamp",density.Level==1);
             InputSystem.QueueDeltaStateEvent(mouse.scroll,new Vector2(0,120));yield return null;yield return null;Check("Actual scroll increases one level",density.Level==2);yield return new WaitForSeconds(.2f);InputSystem.QueueDeltaStateEvent(mouse.scroll,new Vector2(0,-120));yield return null;yield return null;Check("Actual scroll decreases one level",density.Level==1);
-            density.mode=HikingExperimentMode.UserCorrectableAutomatic;density.manualOverrideSeconds=.8f;density.contextHoldSeconds=.05f;density.automaticCooldownSeconds=.1f;density.ManualStep(1);int corrected=density.Level;yield return new WaitForSeconds(.3f);Check("Manual correction respected",density.Level==corrected&&density.OverrideActive);for(int wait=0;wait<100&&density.Level!=3;wait++)yield return new WaitForSeconds(.1f);Check("Automatic junction adaptation after override and cooldown expire",density.Level==3);density.mode=HikingExperimentMode.Automatic;density.ManualStep(1);Check("Automatic mode rejects manual changes",density.Level==3);density.mode=HikingExperimentMode.Manual;yield return new WaitForSeconds(.2f);Check("Manual mode does not auto change",density.Level==3);
-            Check("Fatigue policy retains essential navigation",HikingDensityPolicy.Decide(new AdaptiveContextSnapshot(TrailContext.Junction, default, 5), default, 0, 4,out _)==3);Check("Calm baseline policy",HikingDensityPolicy.Decide(new AdaptiveContextSnapshot(TrailContext.NonJunction, default, 1), default, 0, 4,out _)==3);
+            density.mode=HikingExperimentMode.Adaptive;density.manualOverrideSeconds=.8f;density.timing.enterJunction=.05f;density.automaticCooldownSeconds=.1f;density.ManualStep(1);int corrected=density.Level;yield return new WaitForSeconds(.3f);Check("Manual correction respected",density.Level==corrected&&density.OverrideActive);for(int wait=0;wait<100&&density.OverrideActive;wait++)yield return new WaitForSeconds(.1f);Check("Automatic junction adaptation after override and cooldown expire",density.Level==density.CandidateDensity);density.mode=HikingExperimentMode.Automatic;int beforeAutomatic=density.Level;density.ManualStep(-1);Check("Automatic mode rejects manual changes",density.Level==beforeAutomatic&&!density.OverrideActive);density.mode=HikingExperimentMode.Adaptive;yield return new WaitForSeconds(.2f);Check("Adaptive uses the same fixed recommendation",density.CandidateDensity==density.policy.Evaluate(DensityCategory.Trail,density.StabilizedContext).level);
+            Check("Fatigue policy retains essential navigation",density.policy.Evaluate(DensityCategory.Trail,new AdaptiveContextSnapshot(TrailContext.Junction, PhysicalActivity.Moving, 5)).level==4);Check("Calm baseline policy",density.policy.Evaluate(DensityCategory.Environment,new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.Moving, 1)).level==3);
             var labelToSelect=view.Labels.First(l=>l.root.activeSelf&&l.data.edgeId==alternatives[1].edges[0]);for(int aim=0;aim<5;aim++){Aim(labelToSelect.panel.position);yield return new WaitForSeconds(.35f);}Check("Head-directed selection",target.Target?.data.edgeId==labelToSelect.data.edgeId);yield return Press(Key.E);Check("E opens correct destination metrics",card.IsOpen&&card.Selected?.edgeId==labelToSelect.data.edgeId&&Mathf.Abs(card.Selected.distanceMeters-alternatives[1].distance)<.1f);Save("02-RouteDetails.png");
             var cardPosition=card.WorldPosition;Aim(plan.junction+Vector3.up*3+Vector3.left*10);yield return new WaitForSeconds(.2f);Check("Detail card stays world-stable",Vector3.Distance(card.WorldPosition,cardPosition)<.001f);yield return Press(Key.E);Check("E recenter retained",Vector3.Distance(card.WorldPosition,cardPosition)>.05f);yield return Press(Key.Escape);Check("Escape closes card before cursor",!card.IsOpen&&Cursor.lockState==CursorLockMode.Locked);yield return Press(Key.Escape);Check("Second Escape releases cursor",Cursor.lockState==CursorLockMode.None);motor.CaptureCursor();
             Check("Explicit longer branch selection",nav.ChooseBranch(alternatives[1].edges[0]));Check("Shorter suggestion available",nav.ComparisonOpen&&nav.ShorterAlternative!=null);Check("Suggestion did not switch route",nav.PlannedRoute.edges[0]==alternatives[1].edges[0]);Check("No check-in during alternative",!nav.CanCheckIn());Save("03-ShorterSuggestion.png");nav.ViewAlternative();Save("04-RouteComparison.png");nav.AcceptAlternative();Check("Acceptance explicitly switches route",nav.PlannedRoute.edges[0]==alternatives[0].edges[0]);nav.ChooseBranch(alternatives[1].edges[0]);nav.RequestComparison();nav.ContinueSelected();Check("Rejection retains selected route",nav.PlannedRoute.edges[0]==alternatives[1].edges[0]&&!nav.ComparisonOpen);nav.OfferAlternative(alternatives[1].edges[0]);Check("Same choice not repeatedly challenged",!nav.ComparisonOpen);
@@ -60,7 +64,7 @@ namespace AdaptiveAR.SpatialValidation
             nav.ChooseBranch(alternatives[0].edges[0]);Check("Explicit replanning valid",nav.Router.Validate(nav.PlannedRoute));
             var checkpoint=nav.checkInPosition;PlaceAt(checkpoint);context.Evaluate();nav.EvaluateProgress();yield return new WaitForSeconds(.5f);Check("Calm checkpoint check-in opened",nav.ModalOpen&&nav.CheckInState=="Open");cameraView.targetTexture=null;yield return CaptureGame("05-CalmCheckIn.png");nav.checkInCooldownSeconds=.2f;nav.PostponeCheckIn();nav.EvaluateCheckIn();Check("Postponement cooldown prevents repeat",!nav.ModalOpen&&nav.CheckInState=="Postponed");yield return new WaitForSeconds(.3f);nav.OpenQuestionnaire(true);Check("Updated fatigue stored",nav.SubmitFatigue(5)&&nav.PerceivedFatigue==5&&nav.CheckInState=="Submitted");nav.EvaluateCheckIn();Check("Submitted check-in does not repeat",!nav.ModalOpen);
             Place(10);yield return new WaitForSeconds(.3f);Check("No duplicate annotation creation",view.CreatedLabelCount<=2);var plannedEdge=nav.Router.edges[nav.PlannedRoute.edges[0]];bool forward=nav.PlannedRoute.nodes[0]==plannedEdge.from;PlaceAt(TrailPolyline.Sample(plannedEdge.points,forward?25:plannedEdge.Length-25,out _));nav.EvaluateProgress();float before=nav.RemainingMeters;PlaceAt(TrailPolyline.Sample(plannedEdge.points,forward?35:plannedEdge.Length-35,out _));nav.EvaluateProgress();Check("Route progress changes with movement",nav.RemainingMeters<before);Check("Research events recorded",nav.log.EventCount>15&&File.Exists(nav.log.FilePath));var planBeforeDeviation=string.Join(",",nav.PlannedRoute.edges);PlaceAt(motor.transform.position+Vector3.right*35);nav.EvaluateProgress();Check("Deviation does not silently replan",string.Join(",",nav.PlannedRoute.edges)==planBeforeDeviation);PlaceAt(nav.Router.nodes[nav.destinationId].position);nav.EvaluateProgress();Check("Arrival completes navigation task",nav.Completed);File.WriteAllText(folder+"SessionLogPath.txt",nav.log.FilePath);File.WriteAllText(folder+"ValidationSession.jsonl",nav.log.ReadLocalSnapshot());
-            var events=nav.log.ReadLocalSnapshot().Split(new[]{'\n'},StringSplitOptions.RemoveEmptyEntries).Select(JsonUtility.FromJson<HikingResearchEvent>).ToArray();foreach(string type in new[]{"SESSION_START","INITIAL_SELF_REPORT","UPDATED_SELF_REPORT","JUNCTION_ENTER","JUNCTION_EXIT","ROUTE_CHOICE","AUTOMATIC_DENSITY_DECISION","AUTOMATIC_DENSITY_CHANGE","MANUAL_DENSITY_CORRECTION","ROUTE_ALTERNATIVE_SUGGESTION","ROUTE_ALTERNATIVE_REJECTED","ROUTE_ALTERNATIVE_ACCEPTED","ROUTE_DEVIATION","NAVIGATION_TASK_COMPLETE","DETAIL_CARD_OPEN"})Check("Logged "+type,events.Any(e=>e.eventType==type));Check("UTC timestamp schema",events.All(e=>DateTime.TryParse(e.timestamp,out _)&&e.schemaVersion==4));
+            var events=nav.log.ReadLocalSnapshot().Split(new[]{'\n'},StringSplitOptions.RemoveEmptyEntries).Select(JsonUtility.FromJson<HikingResearchEvent>).ToArray();foreach(string type in new[]{"SESSION_START","INITIAL_SELF_REPORT","UPDATED_SELF_REPORT","JUNCTION_ENTER","JUNCTION_EXIT","ROUTE_CHOICE","AUTOMATIC_DENSITY_DECISION","AUTOMATIC_DENSITY_CHANGE","MANUAL_DENSITY_CORRECTION","ROUTE_ALTERNATIVE_SUGGESTION","ROUTE_ALTERNATIVE_REJECTED","ROUTE_ALTERNATIVE_ACCEPTED","ROUTE_DEVIATION","NAVIGATION_TASK_COMPLETE","DETAIL_CARD_OPEN"})Check("Logged "+type,events.Any(e=>e.eventType==type));Check("UTC timestamp schema",events.All(e=>DateTime.TryParse(e.timestamp,out _)&&e.schemaVersion==8));
             cameraView.targetTexture=null;RenderTexture.ReleaseTemporary(output);output=null;motor.GetComponent<GroundedPlayerSpawn>().Place();motor.ReleaseCursor();report.AppendLine("Failures: "+failures);File.WriteAllText(folder+"RuntimeValidation.txt",report.ToString());finished=true;
         }
 #if UNITY_EDITOR
@@ -71,10 +75,12 @@ namespace AdaptiveAR.SpatialValidation
             var ui = nav.GetComponent<HikingScenarioInterface>();
             Check("Initial questionnaire and unset fatigue", nav.ModalOpen && !motor.enabled && nav.CurrentContext.PerceivedFatigue == null);
             Check("Out-of-range fatigue rejected", !nav.SubmitFatigue(0) && !nav.SubmitFatigue(6));
+            ui.SetModeSelection(HikingExperimentMode.Automatic);
             ui.SetHikeSelection(0);
             ui.SetFatigueSelection(1);
             ui.ConfirmFatigue();
-            Check("Explicit fatigue 1 starts a valid route", nav.CurrentContext.PerceivedFatigue == 1 && nav.Router.Validate(nav.PlannedRoute));
+            Check("Explicit mode and fatigue 1 start a valid route", density.mode == HikingExperimentMode.Automatic &&
+                nav.CurrentContext.PerceivedFatigue == 1 && nav.Router.Validate(nav.PlannedRoute));
 
             HikingScenarioTester.RunScenario("Calm walking", 3);
             yield return new WaitForSeconds(.5f);
@@ -182,6 +188,158 @@ namespace AdaptiveAR.SpatialValidation
             Check("Returning restores route progress", !nav.OffTrail && !nav.TrailState.WarningDisplayed && nav.HasRemainingMetrics);
         }
 
+        IEnumerator CheckRuleBasedDensity()
+        {
+            var ui = nav.GetComponent<HikingScenarioInterface>();
+            ui.SetHikeSelection(0);
+            ui.SetFatigueSelection(2);
+            ui.ConfirmFatigue();
+            Check("Phase 3 setup requires an explicit mode", !nav.Started && nav.ModalOpen);
+            ui.SetModeSelection(HikingExperimentMode.Adaptive);
+            ui.ConfirmFatigue();
+            Check("Phase 3 setup selects Adaptive, hike and fatigue together",
+                nav.Started && nav.destinationId == "hut-d" && nav.PerceivedFatigue == 2 &&
+                density.mode == HikingExperimentMode.Adaptive && nav.Router.Validate(nav.PlannedRoute));
+
+            int[,,] expected =
+            {
+                {{3,3},{3,3},{3,3},{3,3},{2,3},{1,3}},
+                {{4,4},{4,4},{4,4},{4,4},{3,4},{2,4}},
+                {{2,4},{2,4},{2,4},{2,4},{1,4},{1,4}},
+                {{3,5},{3,5},{3,5},{3,5},{2,5},{1,5}}
+            };
+            foreach (var mode in new[] { HikingExperimentMode.Automatic, HikingExperimentMode.Adaptive })
+            {
+                var fixture = new GameObject("Temporary rule-based density verification");
+                fixture.SetActive(false);
+                var controller = fixture.AddComponent<InformationDensityController>();
+                var research = fixture.AddComponent<HikingResearchLog>();
+                controller.log = research;
+                controller.mode = mode;
+                research.density = controller;
+                research.loggingEnabled = false;
+                fixture.SetActive(true);
+                controller.enabled = false;
+                research.Begin();
+                float now = 100;
+                for (int row = 0; row < 4; row++)
+                for (int fatigue = 0; fatigue <= 5; fatigue++)
+                {
+                    var input = new AdaptiveContextSnapshot(row < 2 ? TrailContext.NonJunction : TrailContext.Junction,
+                        row % 2 == 0 ? PhysicalActivity.Moving : PhysicalActivity.StandingStill,
+                        fatigue == 0 ? (int?)null : fatigue);
+                    controller.EvaluateContext(input, now);
+                    controller.EvaluateContext(input, now + 2.1f);
+                    Check($"Phase 3 {mode} context {row}, fatigue {input.PerceivedFatigue?.ToString() ?? "unset"}",
+                        controller.Candidates.environment == expected[row, fatigue, 0] &&
+                        controller.Candidates.trail == expected[row, fatigue, 1]);
+                    now += 5;
+                }
+
+                controller.policy.environment.baseline = 1;
+                controller.policy.environment.junction = -10;
+                controller.policy.trail.junction = 10;
+                controller.EvaluateContext(new AdaptiveContextSnapshot(TrailContext.Junction, PhysicalActivity.StandingStill, 5), now);
+                Check($"Phase 3 {mode} independent parameters and clamps",
+                    controller.Candidates.environment == 1 && controller.Candidates.trail == 5 &&
+                    controller.RecommendationFor(DensityCategory.Environment).sum < 1 &&
+                    controller.RecommendationFor(DensityCategory.Trail).sum > 5);
+                controller.policy = new HikingDensityPolicy();
+                CheckDynamicPolicy(controller, research, mode);
+                Destroy(fixture);
+            }
+            yield return null;
+        }
+
+        void CheckDynamicPolicy(InformationDensityController d, HikingResearchLog research, HikingExperimentMode mode)
+        {
+            var calm = new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.Moving, 1);
+            var junction = new AdaptiveContextSnapshot(TrailContext.Junction, PhysicalActivity.Moving, 1);
+            var standing = new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.StandingStill, 1);
+            var junctionStanding = new AdaptiveContextSnapshot(TrailContext.Junction, PhysicalActivity.StandingStill, 1);
+            d.EvaluateContext(calm, 300);
+            d.EvaluateContext(calm, 303);
+            Check($"Phase 3 {mode} departure and renewed moving stabilize", d.ContextStable &&
+                d.StabilizedContext.Equals(calm));
+            d.EvaluateContext(junctionStanding, 304);
+            d.EvaluateContext(junctionStanding, 304.6f);
+            Check($"Phase 3 {mode} overlapping transitions have independent timers", !d.ContextStable &&
+                d.StabilizedContext.TrailContext == TrailContext.Junction &&
+                d.StabilizedContext.PhysicalActivity == PhysicalActivity.Moving);
+            d.EvaluateContext(junction, 305);
+            Check($"Phase 3 {mode} brief stop cancels before becoming stable",
+                d.ContextStable && d.StabilizedContext.Equals(junction));
+            d.EvaluateContext(calm, 305.1f);
+            d.EvaluateContext(junction, 305.7f);
+            d.EvaluateContext(calm, 306);
+            d.EvaluateContext(calm, 307.9f);
+            Check($"Phase 3 {mode} boundary reversals restart departure stabilization",
+                !d.ContextStable && d.StabilizedContext.TrailContext == TrailContext.Junction);
+            d.ResumeDeveloperPolicy();
+            d.EvaluateContext(calm, 308);
+            d.EvaluateContext(standing, 308.1f);
+            d.EvaluateContext(standing, 310.2f);
+            Check($"Phase 3 {mode} sustained stop updates candidates, ordinary cooldown defers application",
+                d.ContextStable && d.Candidates.environment == 4 && d.Candidates.trail == 4 &&
+                d.Applied.environment == 3 && d.Applied.trail == 3);
+            d.EvaluateContext(standing, 311.1f);
+            Check($"Phase 3 {mode} deferred recommendations apply after cooldown",
+                d.Applied.environment == 4 && d.Applied.trail == 4);
+            var tired = new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.Moving, 5);
+            d.EvaluateContext(tired, 311.2f);
+            Check($"Phase 3 {mode} explicit fatigue bypasses cooldown using the stable activity",
+                d.Applied.environment == 2 && d.Applied.trail == 4 && !d.ContextStable);
+            d.EvaluateContext(tired, 311.8f);
+            Check($"Phase 3 {mode} movement resumes after its shorter delay",
+                d.StabilizedContext.PhysicalActivity == PhysicalActivity.Moving && d.Candidates.environment == 1);
+            d.EvaluateContext(tired, 314.3f);
+            Check($"Phase 3 {mode} no implicit correction observations", research.LastCorrectionObservation == null);
+            if (!d.AllowsManualDensity)
+            {
+                Check("Phase 3 Automatic rejects corrections without overrides or learning",
+                    !d.ProcessScroll(1, 314.3f, DensityCategory.Environment) &&
+                    !d.ProcessScroll(1, 314.6f, DensityCategory.Trail, "hud-wheel") &&
+                    !d.ManualStep(DensityCategory.Environment, 1, 315, "test") &&
+                    d.Applied.environment == 1 && d.Applied.trail == 3 &&
+                    d.OverrideRemaining(DensityCategory.Environment, 315) == 0 &&
+                    d.OverrideRemaining(DensityCategory.Trail, 315) == 0 &&
+                    research.LastCorrectionObservation == null && research.LastDensityInteraction == null &&
+                    d.OptimizationResult == null);
+                return;
+            }
+            bool first = d.ProcessScroll(1, 314.3f, DensityCategory.Environment);
+            var raw = research.LastDensityInteraction;
+            bool second = d.ProcessScroll(-1, 314.6f, DensityCategory.Environment);
+            var secondRaw = research.LastDensityInteraction;
+            Check($"Phase 3 {mode} correction residuals and independent applied levels", first && second &&
+                raw.preferenceResidual == 1 && secondRaw.preferenceResidual == 0 &&
+                raw.observationId == secondRaw.observationId && raw.ruleRecommendation.level == 1 &&
+                raw.policyVersion == HikingDensityPolicy.Version && raw.mode == mode.ToString() &&
+                raw.sessionId == research.SessionId && d.Applied.trail == 3);
+            Check($"Phase 3 {mode} bound rejections do not renew or create corrections",
+                !d.ManualStep(DensityCategory.Environment, -1, 314.65f, "wheel") &&
+                !research.LastDensityInteraction.accepted && research.LastDensityInteraction.observationId == null &&
+                Mathf.Abs(d.OverrideRemaining(DensityCategory.Environment, 314.65f) - 44.95f) < .001f);
+            bool trail = d.ManualStep(DensityCategory.Trail, 1, 315, "hud-wheel");
+            var observation = research.LastCorrectionObservation;
+            Check($"Phase 3 {mode} bursts finalize separately by category", trail &&
+                observation.correctionCount == 2 && observation.preferenceResidual == 0 &&
+                observation.densityCategory == "Environment" && observation.previousDensity == 1 &&
+                observation.appliedDensityAtEvent == 1 &&
+                observation.observationId != research.LastDensityInteraction.observationId);
+            d.EvaluateContext(calm, 315.2f);
+            Check($"Phase 3 {mode} context change finalizes Trail and updates overridden candidates",
+                research.LastCorrectionObservation.densityCategory == "Trail" &&
+                d.Candidates.environment == 3 && d.Applied.environment == 1 && d.Applied.trail == 4);
+            d.EvaluateContext(calm, 359.8f);
+            Check($"Phase 3 {mode} Environment expires and Trail stays overridden",
+                d.Applied.environment == 3 && d.Applied.trail == 4);
+            d.EvaluateContext(calm, 360.1f);
+            Check($"Phase 3 {mode} Trail expires to its own rule without learning",
+                d.Applied.environment == 3 && d.Applied.trail == 3 &&
+                d.policy.environment.baseline == 3 && d.policy.trail.baseline == 3);
+        }
+
         IEnumerator CheckIndependentDensity()
         {
             var presenter = density.presentation;
@@ -189,7 +347,7 @@ namespace AdaptiveAR.SpatialValidation
             const string outputFolder = "Temp/Phase2Verification";
             Directory.CreateDirectory(outputFolder);
             HikingScenarioTester.RunScenario("Junction J01", 3);
-            density.mode = HikingExperimentMode.Manual;
+            density.mode = HikingExperimentMode.Automatic;
             nav.SubmitFatigue(2);
             Aim(plan.junction + Vector3.up * 2f);
             yield return new WaitForSeconds(.4f);
@@ -214,6 +372,7 @@ namespace AdaptiveAR.SpatialValidation
             }
 
             var correctionLog = nav.log;
+            density.mode = HikingExperimentMode.Adaptive;
             density.SetDeveloperLevel(2);
             float now = Time.unscaledTime;
             Check("No gaze target rejects a wheel burst", !density.ProcessScroll(1f, now, null) &&
@@ -242,19 +401,21 @@ namespace AdaptiveAR.SpatialValidation
                 !density.ManualStep(DensityCategory.Environment, 1, now, "test") &&
                 !density.ManualStep(DensityCategory.Trail, -1, now, "test"));
             density.mode = HikingExperimentMode.Automatic;
-            Check("Automatic mode rejects participant adjustments",
+            Check("Automatic mode rejects independent participant adjustments",
                 !density.ManualStep(DensityCategory.Environment, -1, now, "test") &&
-                !density.ManualStep(DensityCategory.Trail, 1, now, "test"));
-            density.mode = HikingExperimentMode.UserCorrectableAutomatic;
+                !density.ManualStep(DensityCategory.Trail, 1, now, "test") &&
+                density.Applied.environment == 5 && density.Applied.trail == 1);
+            density.mode = HikingExperimentMode.Adaptive;
             density.manualOverrideSeconds = .3f;
             density.SetDeveloperLevel(3);
             now = Time.unscaledTime;
             bool env = density.ManualStep(DensityCategory.Environment, 1, now, "test");
             bool trailStep = density.ManualStep(DensityCategory.Trail, 1, now + .2f, "test");
-            Check("Correctable mode supports independently expiring overrides", env && trailStep &&
+            Check("Adaptive mode supports independently expiring overrides", env && trailStep &&
                 density.OverrideRemaining(DensityCategory.Environment, now + .4f) == 0 &&
                 density.OverrideRemaining(DensityCategory.Trail, now + .4f) > 0);
-            density.mode = HikingExperimentMode.Manual;
+            density.mode = HikingExperimentMode.Automatic;
+            density.manualOverrideSeconds = 45;
             density.SetDeveloperLevel(DensityCategory.Trail, 1);
             yield return null;
             presenter.RefreshPresentation();
@@ -291,6 +452,8 @@ namespace AdaptiveAR.SpatialValidation
             nav.motor.CaptureCursor();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
             yield return null;
+            Check("Automatic rejects explicit category targeting", input.ResolveDensityTarget() == null);
+            density.mode = HikingExperimentMode.Adaptive;
             Check("Explicit fallback can target Environment without an ambient label", input.ResolveDensityTarget() == DensityCategory.Environment);
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             yield return null;
@@ -353,6 +516,7 @@ namespace AdaptiveAR.SpatialValidation
             yield return new WaitForSeconds(.35f);
 
             HikingScenarioTester.RunScenario("Junction J01", 3);
+            density.mode = HikingExperimentMode.Adaptive;
             Aim(plan.junction + Vector3.up * 2f);
             yield return null;
             var targetLabel = view.Labels.FirstOrDefault(label => label.visible && view.IsEssential(label));

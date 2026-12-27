@@ -92853,7 +92853,7 @@
             "walkingWidth": 2.5,
             "visualWidthMin": 0.8500000238418579,
             "visualWidthMax": 1.25,
-            "maximumGrade": 19.340572357177736,
+            "maximumGrade": 17.882356643676758,
             "maximumCrossGrade": 16.233558654785158,
             "maxCutFill": 0.0,
             "design": [
@@ -97834,12 +97834,12 @@
                 },
                 {
                     "x": 1280.4144287109375,
-                    "y": 340.7138977050781,
+                    "y": 340.7077331542969,
                     "z": 1704.796142578125
                 },
                 {
                     "x": 1280.6929931640625,
-                    "y": 340.8966979980469,
+                    "y": 340.8906555175781,
                     "z": 1704.2391357421875
                 },
                 {
@@ -97856,8 +97856,8 @@
             "sourceRequests": [
                 "view-01__summit-a__Difficult"
             ],
-            "complete": false,
-            "reviewReason": "Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance"
+            "complete": true,
+            "reviewReason": ""
         },
         {
             "id": "trail-98649-100186-5B953D87",
@@ -120490,7 +120490,7 @@
             "walkingWidth": 3.0,
             "visualWidthMin": 1.149999976158142,
             "visualWidthMax": 1.75,
-            "maximumGrade": 12.624485969543457,
+            "maximumGrade": 11.850166320800781,
             "maximumCrossGrade": 5.1824469566345219,
             "maxCutFill": 0.0,
             "design": [
@@ -121031,12 +121031,12 @@
                 },
                 {
                     "x": 849.045166015625,
-                    "y": 229.4717254638672,
+                    "y": 229.465087890625,
                     "z": 1840.97216796875
                 },
                 {
                     "x": 848.767333984375,
-                    "y": 229.56898498535157,
+                    "y": 229.56309509277344,
                     "z": 1841.52783203125
                 },
                 {
@@ -122983,8 +122983,8 @@
             "sourceRequests": [
                 "junction-12__view-04__Moderate"
             ],
-            "complete": false,
-            "reviewReason": "Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance"
+            "complete": true,
+            "reviewReason": ""
         },
         {
             "id": "trail-118105-141223-4F218792",
@@ -150422,7 +150422,7 @@
             "walkingWidth": 3.0,
             "visualWidthMin": 1.149999976158142,
             "visualWidthMax": 1.75,
-            "maximumGrade": 12.075961112976075,
+            "maximumGrade": 11.55406379699707,
             "maximumCrossGrade": 5.461826801300049,
             "maxCutFill": 0.0,
             "design": [
@@ -153313,17 +153313,17 @@
                 },
                 {
                     "x": 1134.6187744140625,
-                    "y": 226.3771209716797,
+                    "y": 226.40283203125,
                     "z": 2252.393798828125
                 },
                 {
                     "x": 1134.8187255859375,
-                    "y": 226.4475860595703,
+                    "y": 226.48214721679688,
                     "z": 2251.793701171875
                 },
                 {
                     "x": 1135.018798828125,
-                    "y": 226.56288146972657,
+                    "y": 226.58399963378906,
                     "z": 2251.19384765625
                 },
                 {
@@ -154195,8 +154195,8 @@
             "sourceRequests": [
                 "junction-11__view-04__Moderate"
             ],
-            "complete": false,
-            "reviewReason": "Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance"
+            "complete": true,
+            "reviewReason": ""
         },
         {
             "id": "trail-139353-145074-2B198F83",
@@ -164421,7 +164421,7 @@
             "walkingWidth": 3.0,
             "visualWidthMin": 1.149999976158142,
             "visualWidthMax": 1.75,
-            "maximumGrade": 10.507197380065918,
+            "maximumGrade": 10.515594482421875,
             "maximumCrossGrade": 4.496702671051025,
             "maxCutFill": 0.0,
             "design": [
@@ -164725,7 +164725,7 @@
             "walkingWidth": 3.0,
             "visualWidthMin": 1.149999976158142,
             "visualWidthMax": 1.75,
-            "maximumGrade": 12.548476219177246,
+            "maximumGrade": 11.876529693603516,
             "maximumCrossGrade": 7.984438419342041,
             "maxCutFill": 0.0,
             "design": [
@@ -164771,17 +164771,17 @@
                 },
                 {
                     "x": 2575.896728515625,
-                    "y": 171.98348999023438,
+                    "y": 171.96620178222656,
                     "z": 2121.64404296875
                 },
                 {
                     "x": 2575.6181640625,
-                    "y": 171.8904571533203,
+                    "y": 171.87440490722656,
                     "z": 2122.201171875
                 },
                 {
                     "x": 2575.339599609375,
-                    "y": 171.80316162109376,
+                    "y": 171.80130004882813,
                     "z": 2122.758056640625
                 },
                 {
@@ -165013,8 +165013,8 @@
             "sourceRequests": [
                 "lake-b__junction-17__Moderate"
             ],
-            "complete": false,
-            "reviewReason": "Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance"
+            "complete": true,
+            "reviewReason": ""
         },
         {
             "id": "trail-141223-166366-2648F680",
@@ -179211,7 +179211,7 @@
             "walkingWidth": 2.5,
             "visualWidthMin": 0.8500000238418579,
             "visualWidthMax": 1.25,
-            "maximumGrade": 19.401317596435548,
+            "maximumGrade": 17.934999465942383,
             "maximumCrossGrade": 14.709613800048829,
             "maxCutFill": 0.0,
             "design": [
@@ -179247,17 +179247,17 @@
                 },
                 {
                     "x": 537.3912963867188,
-                    "y": 556.022216796875,
+                    "y": 555.9951782226563,
                     "z": 2237.71728515625
                 },
                 {
                     "x": 537.11279296875,
-                    "y": 556.2201538085938,
+                    "y": 556.1779174804688,
                     "z": 2238.2744140625
                 },
                 {
                     "x": 536.834228515625,
-                    "y": 556.0265502929688,
+                    "y": 555.9996337890625,
                     "z": 2238.83154296875
                 },
                 {
@@ -190849,8 +190849,8 @@
             "sourceRequests": [
                 "pass-west__summit-d__Difficult"
             ],
-            "complete": false,
-            "reviewReason": "Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance"
+            "complete": true,
+            "reviewReason": ""
         },
         {
             "id": "trail-146917-179224-7C24548D",
@@ -226338,7 +226338,7 @@
             "walkingWidth": 3.0,
             "visualWidthMin": 1.149999976158142,
             "visualWidthMax": 1.75,
-            "maximumGrade": 12.196549415588379,
+            "maximumGrade": 11.825104713439941,
             "maximumCrossGrade": 10.196792602539063,
             "maxCutFill": 0.0,
             "design": [
@@ -236651,8 +236651,8 @@
             "sourceRequests": [
                 "junction-18__junction-09__Moderate"
             ],
-            "complete": false,
-            "reviewReason": "Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance"
+            "complete": true,
+            "reviewReason": ""
         },
         {
             "id": "trail-159402-173789-5A6C2D65",
@@ -377384,8 +377384,8 @@
                 "y": 263.2590026855469,
                 "z": 2583.387451171875
             },
-            "distance": 1447.9637451171875,
-            "ascent": 294.6363220214844,
+            "distance": 1447.9420166015625,
+            "ascent": 294.5940856933594,
             "minutes": 47,
             "difficulty": 2
         },

@@ -195486,8 +195486,8 @@ MonoBehaviour:
     - {x: 1279.5789, y: 340.1655, z: 1706.4674}
     - {x: 1279.8573, y: 340.3483, z: 1705.9103}
     - {x: 1280.1359, y: 340.53107, z: 1705.3533}
-    - {x: 1280.4144, y: 340.7139, z: 1704.7961}
-    - {x: 1280.693, y: 340.8967, z: 1704.2391}
+    - {x: 1280.4144, y: 340.70773, z: 1704.7961}
+    - {x: 1280.693, y: 340.89066, z: 1704.2391}
     - {x: 1280.9714, y: 341.07947, z: 1703.682}
     - {x: 1281.25, y: 341.26227, z: 1703.125}
   - id: trail-98649-100186-5B953D87
@@ -200138,8 +200138,8 @@ MonoBehaviour:
     - {x: 849.8785, y: 229.2175, z: 1839.3055}
     - {x: 849.6007, y: 229.31888, z: 1839.8611}
     - {x: 849.32294, y: 229.387, z: 1840.4166}
-    - {x: 849.04517, y: 229.47173, z: 1840.9722}
-    - {x: 848.76733, y: 229.56898, z: 1841.5278}
+    - {x: 849.04517, y: 229.46509, z: 1840.9722}
+    - {x: 848.76733, y: 229.5631, z: 1841.5278}
     - {x: 848.48956, y: 229.66618, z: 1842.0834}
     - {x: 848.2118, y: 229.76343, z: 1842.6389}
     - {x: 847.934, y: 229.85017, z: 1843.1945}
@@ -206608,9 +206608,9 @@ MonoBehaviour:
     - {x: 1133.9375, y: 226.1702, z: 2254.1562}
     - {x: 1134.2188, y: 226.24402, z: 2253.5938}
     - {x: 1134.4187, y: 226.30528, z: 2252.9937}
-    - {x: 1134.6188, y: 226.37712, z: 2252.3938}
-    - {x: 1134.8187, y: 226.44759, z: 2251.7937}
-    - {x: 1135.0188, y: 226.56288, z: 2251.1938}
+    - {x: 1134.6188, y: 226.40283, z: 2252.3938}
+    - {x: 1134.8187, y: 226.48215, z: 2251.7937}
+    - {x: 1135.0188, y: 226.584, z: 2251.1938}
     - {x: 1135.2188, y: 226.66927, z: 2250.5938}
     - {x: 1135.4187, y: 226.78304, z: 2249.9937}
     - {x: 1135.6188, y: 226.89677, z: 2249.3938}
@@ -208903,9 +208903,9 @@ MonoBehaviour:
     - {x: 2576.7324, y: 172.25598, z: 2119.973}
     - {x: 2576.4539, y: 172.16641, z: 2120.5298}
     - {x: 2576.1753, y: 172.06384, z: 2121.087}
-    - {x: 2575.8967, y: 171.98349, z: 2121.644}
-    - {x: 2575.6182, y: 171.89046, z: 2122.2012}
-    - {x: 2575.3396, y: 171.80316, z: 2122.758}
+    - {x: 2575.8967, y: 171.9662, z: 2121.644}
+    - {x: 2575.6182, y: 171.8744, z: 2122.2012}
+    - {x: 2575.3396, y: 171.8013, z: 2122.758}
     - {x: 2575.061, y: 171.71219, z: 2123.3152}
     - {x: 2574.7827, y: 171.61615, z: 2123.8723}
     - {x: 2574.5042, y: 171.53185, z: 2124.4294}
@@ -211807,9 +211807,9 @@ MonoBehaviour:
     - {x: 538.2269, y: 555.4895, z: 2236.0461}
     - {x: 537.94836, y: 555.6723, z: 2236.6033}
     - {x: 537.66986, y: 555.85516, z: 2237.1604}
-    - {x: 537.3913, y: 556.0222, z: 2237.7173}
-    - {x: 537.1128, y: 556.22015, z: 2238.2744}
-    - {x: 536.8342, y: 556.02655, z: 2238.8315}
+    - {x: 537.3913, y: 555.9952, z: 2237.7173}
+    - {x: 537.1128, y: 556.1779, z: 2238.2744}
+    - {x: 536.8342, y: 555.99963, z: 2238.8315}
     - {x: 536.5557, y: 555.8595, z: 2239.3887}
     - {x: 536.27716, y: 555.67676, z: 2239.9456}
     - {x: 535.99866, y: 555.49396, z: 2240.5027}
@@ -267808,7 +267808,7 @@ MonoBehaviour:
     walkingWidth: 2.5
     visualWidthMin: 0.85
     visualWidthMax: 1.25
-    maximumGrade: 19.340572
+    maximumGrade: 17.882357
     maximumCrossGrade: 16.233559
     maxCutFill: 0
     design:
@@ -268807,14 +268807,14 @@ MonoBehaviour:
     - {x: 1279.5789, y: 340.1655, z: 1706.4674}
     - {x: 1279.8573, y: 340.3483, z: 1705.9103}
     - {x: 1280.1359, y: 340.53107, z: 1705.3533}
-    - {x: 1280.4144, y: 340.7139, z: 1704.7961}
-    - {x: 1280.693, y: 340.8967, z: 1704.2391}
+    - {x: 1280.4144, y: 340.70773, z: 1704.7961}
+    - {x: 1280.693, y: 340.89066, z: 1704.2391}
     - {x: 1280.9714, y: 341.07947, z: 1703.682}
     - {x: 1281.25, y: 341.26227, z: 1703.125}
     sourceRequests:
     - view-01__summit-a__Difficult
-    complete: 0
-    reviewReason: Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+    complete: 1
+    reviewReason:
   - id: trail-98649-100186-5B953D87
     from: view-01
     to: merge-100186
@@ -273461,7 +273461,7 @@ MonoBehaviour:
     walkingWidth: 3
     visualWidthMin: 1.15
     visualWidthMax: 1.75
-    maximumGrade: 12.624486
+    maximumGrade: 11.850166
     maximumCrossGrade: 5.182447
     maxCutFill: 0
     design:
@@ -273572,8 +273572,8 @@ MonoBehaviour:
     - {x: 849.8785, y: 229.2175, z: 1839.3055}
     - {x: 849.6007, y: 229.31888, z: 1839.8611}
     - {x: 849.32294, y: 229.387, z: 1840.4166}
-    - {x: 849.04517, y: 229.47173, z: 1840.9722}
-    - {x: 848.76733, y: 229.56898, z: 1841.5278}
+    - {x: 849.04517, y: 229.46509, z: 1840.9722}
+    - {x: 848.76733, y: 229.5631, z: 1841.5278}
     - {x: 848.48956, y: 229.66618, z: 1842.0834}
     - {x: 848.2118, y: 229.76343, z: 1842.6389}
     - {x: 847.934, y: 229.85017, z: 1843.1945}
@@ -273964,8 +273964,8 @@ MonoBehaviour:
     - {x: 843.75, y: 254.61148, z: 2070.3125}
     sourceRequests:
     - junction-12__view-04__Moderate
-    complete: 0
-    reviewReason: Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+    complete: 1
+    reviewReason:
   - id: trail-118105-141223-4F218792
     from: junction-12
     to: junction-11
@@ -279585,7 +279585,7 @@ MonoBehaviour:
     walkingWidth: 3
     visualWidthMin: 1.15
     visualWidthMax: 1.75
-    maximumGrade: 12.075961
+    maximumGrade: 11.554064
     maximumCrossGrade: 5.461827
     maxCutFill: 0
     design:
@@ -280166,9 +280166,9 @@ MonoBehaviour:
     - {x: 1133.9375, y: 226.1702, z: 2254.1562}
     - {x: 1134.2188, y: 226.24402, z: 2253.5938}
     - {x: 1134.4187, y: 226.30528, z: 2252.9937}
-    - {x: 1134.6188, y: 226.37712, z: 2252.3938}
-    - {x: 1134.8187, y: 226.44759, z: 2251.7937}
-    - {x: 1135.0188, y: 226.56288, z: 2251.1938}
+    - {x: 1134.6188, y: 226.40283, z: 2252.3938}
+    - {x: 1134.8187, y: 226.48215, z: 2251.7937}
+    - {x: 1135.0188, y: 226.584, z: 2251.1938}
     - {x: 1135.2188, y: 226.66927, z: 2250.5938}
     - {x: 1135.4187, y: 226.78304, z: 2249.9937}
     - {x: 1135.6188, y: 226.89677, z: 2249.3938}
@@ -280344,8 +280344,8 @@ MonoBehaviour:
     - {x: 1156.25, y: 240.21242, z: 2148.4375}
     sourceRequests:
     - junction-11__view-04__Moderate
-    complete: 0
-    reviewReason: Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+    complete: 1
+    reviewReason:
   - id: trail-139353-145074-2B198F83
     from: merge-139353
     to: junction-17
@@ -282408,7 +282408,7 @@ MonoBehaviour:
     walkingWidth: 3
     visualWidthMin: 1.15
     visualWidthMax: 1.75
-    maximumGrade: 10.507197
+    maximumGrade: 10.5155945
     maximumCrossGrade: 4.4967027
     maxCutFill: 0
     design:
@@ -282480,7 +282480,7 @@ MonoBehaviour:
     walkingWidth: 3
     visualWidthMin: 1.15
     visualWidthMax: 1.75
-    maximumGrade: 12.548476
+    maximumGrade: 11.87653
     maximumCrossGrade: 7.9844384
     maxCutFill: 0
     design:
@@ -282492,9 +282492,9 @@ MonoBehaviour:
     - {x: 2576.7324, y: 172.25598, z: 2119.973}
     - {x: 2576.4539, y: 172.16641, z: 2120.5298}
     - {x: 2576.1753, y: 172.06384, z: 2121.087}
-    - {x: 2575.8967, y: 171.98349, z: 2121.644}
-    - {x: 2575.6182, y: 171.89046, z: 2122.2012}
-    - {x: 2575.3396, y: 171.80316, z: 2122.758}
+    - {x: 2575.8967, y: 171.9662, z: 2121.644}
+    - {x: 2575.6182, y: 171.8744, z: 2122.2012}
+    - {x: 2575.3396, y: 171.8013, z: 2122.758}
     - {x: 2575.061, y: 171.71219, z: 2123.3152}
     - {x: 2574.7827, y: 171.61615, z: 2123.8723}
     - {x: 2574.5042, y: 171.53185, z: 2124.4294}
@@ -282542,8 +282542,8 @@ MonoBehaviour:
     - {x: 2578.125, y: 169.37068, z: 2148.4375}
     sourceRequests:
     - lake-b__junction-17__Moderate
-    complete: 0
-    reviewReason: Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+    complete: 1
+    reviewReason:
   - id: trail-141223-166366-2648F680
     from: junction-11
     to: merge-166366
@@ -285470,7 +285470,7 @@ MonoBehaviour:
     walkingWidth: 2.5
     visualWidthMin: 0.85
     visualWidthMax: 1.25
-    maximumGrade: 19.401318
+    maximumGrade: 17.935
     maximumCrossGrade: 14.709614
     maxCutFill: 0
     design:
@@ -285480,9 +285480,9 @@ MonoBehaviour:
     - {x: 538.2269, y: 555.4895, z: 2236.0461}
     - {x: 537.94836, y: 555.6723, z: 2236.6033}
     - {x: 537.66986, y: 555.85516, z: 2237.1604}
-    - {x: 537.3913, y: 556.0222, z: 2237.7173}
-    - {x: 537.1128, y: 556.22015, z: 2238.2744}
-    - {x: 536.8342, y: 556.02655, z: 2238.8315}
+    - {x: 537.3913, y: 555.9952, z: 2237.7173}
+    - {x: 537.1128, y: 556.1779, z: 2238.2744}
+    - {x: 536.8342, y: 555.99963, z: 2238.8315}
     - {x: 536.5557, y: 555.8595, z: 2239.3887}
     - {x: 536.27716, y: 555.67676, z: 2239.9456}
     - {x: 535.99866, y: 555.49396, z: 2240.5027}
@@ -287802,8 +287802,8 @@ MonoBehaviour:
     - {x: 1078.125, y: 263.4133, z: 2585.9375}
     sourceRequests:
     - pass-west__summit-d__Difficult
-    complete: 0
-    reviewReason: Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+    complete: 1
+    reviewReason:
   - id: trail-146917-179224-7C24548D
     from: merge-146917
     to: summit-c
@@ -295033,7 +295033,7 @@ MonoBehaviour:
     walkingWidth: 3
     visualWidthMin: 1.15
     visualWidthMax: 1.75
-    maximumGrade: 12.196549
+    maximumGrade: 11.825105
     maximumCrossGrade: 10.196793
     maxCutFill: 0
     design:
@@ -297100,8 +297100,8 @@ MonoBehaviour:
     - {x: 2203.125, y: 162.40616, z: 2445.3125}
     sourceRequests:
     - junction-18__junction-09__Moderate
-    complete: 0
-    reviewReason: Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance
+    complete: 1
+    reviewReason:
   - id: trail-159402-173789-5A6C2D65
     from: merge-159402
     to: merge-173789
@@ -330371,8 +330371,8 @@ MonoBehaviour:
     firstEdge: trail-146787-169941-0FC0631C
     direction: {x: 1, y: 0, z: 0}
     postPosition: {x: 1078.125, y: 263.259, z: 2583.3875}
-    distance: 1447.9637
-    ascent: 294.63632
+    distance: 1447.942
+    ascent: 294.5941
     minutes: 47
     difficulty: 2
   - id: sign-merge-173789-view-08
@@ -798036,8 +798036,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Alpine.HikingSignpost
   junctionId: merge-169941
   destinationId: summit-d
-  distanceMeters: 1447.9637
-  ascentMeters: 294.63632
+  distanceMeters: 1447.942
+  ascentMeters: 294.5941
   routeDirection: {x: 1, y: 0, z: 0}
 --- !u!1 &2073002297
 GameObject:

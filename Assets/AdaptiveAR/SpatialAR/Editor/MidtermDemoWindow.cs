@@ -34,7 +34,7 @@ namespace AdaptiveAR.SpatialEditor
         void OnGUI()
         {
             GUILayout.Label("December 8 · Midterm demo", EditorStyles.boldLabel);
-            EditorGUILayout.HelpBox("Manual density demonstration. The check-in asks for perceived fatigue. Context diagnostics are available in the Developer Scenario Tester.", MessageType.Info);
+            EditorGUILayout.HelpBox("Automatic follows context. Adaptive allows corrections and learns from them. The check-in asks for perceived fatigue.", MessageType.Info);
             var scenario = AssetDatabase.LoadAssetAtPath<MidtermDemoScenario>(AssetPath);
             EditorGUILayout.ObjectField("Scenario", scenario, typeof(MidtermDemoScenario), false);
             int selected = SessionState.GetString("MidtermDemo.Destination", "hut-d") == "hut-d" ? 0 : 1;
@@ -52,15 +52,18 @@ namespace AdaptiveAR.SpatialEditor
             {
                 var density = nav.GetComponent<InformationDensityController>();
                 GUILayout.Label(density.mode + " · " + nav.ContextName);
-                foreach (var category in InformationDensityController.Categories)
+                if (density.AllowsManualDensity)
                 {
-                    int current = density.LevelFor(category);
-                    int nextLevel = EditorGUILayout.IntSlider(category.ToString(), current, 1, 5);
-                    if (nextLevel != current) SetLevel(category, nextLevel);
+                    foreach (var category in InformationDensityController.Categories)
+                    {
+                        int current = density.LevelFor(category);
+                        int nextLevel = EditorGUILayout.IntSlider(category.ToString(), current, 1, 5);
+                        if (nextLevel != current) SetLevel(category, nextLevel);
+                    }
                 }
             }
             if (GUILayout.Button("Show Game View · maximize")) ShowGameView();
-            GUILayout.Label("WASD · aim + scroll · hold Z Environment / X Trail\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
+            GUILayout.Label("WASD · Adaptive only: aim + scroll · hold Z Environment / X Trail\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
             GUILayout.Label("Developer-only controls. Existing navigation, movement and event logging are used.", EditorStyles.miniLabel);
         }
 
@@ -68,9 +71,9 @@ namespace AdaptiveAR.SpatialEditor
         {
             var nav = UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();
             if (!EditorApplication.isPlaying || !nav) return;
-            nav.log.DeveloperEventScope = true;
             var density = nav.GetComponent<InformationDensityController>();
-            density.mode = HikingExperimentMode.Manual;
+            if (!density.AllowsManualDensity) return;
+            nav.log.DeveloperEventScope = true;
             density.SetDeveloperLevel(category, level);
             nav.log.Record("MIDTERM_DEMO_DENSITY", "Explicit presenter control " + category + " L" + level);
         }
@@ -78,7 +81,8 @@ namespace AdaptiveAR.SpatialEditor
         [MenuItem("Adaptive AR/Midterm Demo/Start or restart _F8")]
         public static void Restart()
         {
-            if (!SafeProject || EditorApplication.isCompiling) return;
+            if (!SafeProject || EditorApplication.isCompiling || SessionState.GetBool(ReenterKey, false) ||
+                EditorApplication.isPlaying != EditorApplication.isPlayingOrWillChangePlaymode) return;
             var scenario = AssetDatabase.LoadAssetAtPath<MidtermDemoScenario>(AssetPath);
             if (!scenario || UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != scenario.scenePath)
             {
@@ -96,20 +100,33 @@ namespace AdaptiveAR.SpatialEditor
 
         static void StateChanged(PlayModeStateChange state)
         {
-            if (state == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(ReenterKey, false))
+            if (state == PlayModeStateChange.EnteredEditMode)
             {
-                SessionState.SetBool(ReenterKey, false);
-                EditorApplication.delayCall += () => EditorApplication.isPlaying = true;
+                prepareAt = 0;
+                if (!SessionState.GetBool(ReenterKey, false)) SessionState.EraseBool(PendingKey);
             }
-            if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(PendingKey, false))
+            if (state == PlayModeStateChange.EnteredPlayMode)
+            {
+                SessionState.EraseBool(ReenterKey);
+                if (!SessionState.GetBool(PendingKey, false)) return;
                 prepareAt = EditorApplication.timeSinceStartup + 1;
+            }
         }
 
         static void Tick()
         {
+            // The edit-mode notification can arrive before Unity will accept a new play request.
+            if (SessionState.GetBool(ReenterKey, false) && !EditorApplication.isPlaying &&
+                !EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling &&
+                !EditorApplication.isUpdating)
+            {
+                EditorApplication.EnterPlaymode();
+                return;
+            }
+
             if (prepareAt <= 0 || !EditorApplication.isPlaying || EditorApplication.isCompiling || EditorApplication.timeSinceStartup < prepareAt) return;
             prepareAt = 0;
-            SessionState.SetBool(PendingKey, false);
+            SessionState.EraseBool(PendingKey);
             try { Prepare(); }
             catch (Exception e) { Debug.LogException(e); }
         }
@@ -125,7 +142,7 @@ namespace AdaptiveAR.SpatialEditor
             nav.context.preferredIncomingEdgeId = scenario.incomingEdgeId;
             nav.context.restrictToPreferredJunction = true;
             var density = nav.GetComponent<InformationDensityController>();
-            density.mode = HikingExperimentMode.Manual;
+            density.mode = HikingExperimentMode.Automatic;
             density.SetDeveloperLevel(scenario.initialDensity);
             nav.motor.GetComponent<TrailMovementConstraint>().constraintEnabled = true;
             var edge = nav.Router.edges[scenario.incomingEdgeId];
@@ -136,6 +153,8 @@ namespace AdaptiveAR.SpatialEditor
             treatment.information = density.presentation;
             treatment.AddExistingRock();
             nav.ResetForDeveloper();
+            // Keep the configured starting density without carrying a developer hold into the hike.
+            density.ResumeDeveloperPolicy();
             // The initial questionnaire may already have rendered before this explicit demo setup.
             // Refresh its existing modal transition so it describes Manual mode and clears old ratings.
             var ui = nav.GetComponent<HikingScenarioInterface>();

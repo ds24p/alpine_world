@@ -19,7 +19,9 @@ namespace AdaptiveAR.Spatial
         Text weatherText,walkingText,safetyText,gestureText;RectTransform weatherPanel,walkingPanel,safetyPanel,gesturePanel;float nextExposureLog;string fingerprint;
         public sealed class EnvironmentTarget{public NatureLandmarkData data;public RectTransform panel;public Text hint;public Image background;}
         readonly List<EnvironmentTarget> targets=new List<EnvironmentTarget>();public IReadOnlyList<EnvironmentTarget> EnvironmentTargets=>targets;
-        sealed class Item{public NatureLandmarkData data;public RectTransform panel,leader,anchorMarker;public Text text;public InformationExposure exposure;public float relevance;public int placementSlot;public float lastOccluded=float.NegativeInfinity;}
+        sealed class Item{public NatureLandmarkData data;public RectTransform panel,leader,anchorMarker;public Text text;public InformationExposure exposure;public float relevance;public int placementSlot;public float lastOccluded=float.NegativeInfinity;public float blockedAt=float.NegativeInfinity,reserveUntil;}
+        const float SummitOverlapRecovery = .16f;
+        const float SummitOverlapReservation = .24f;
         static Sprite summitMarker, nearbyMarker;
         const float OcclusionRevealDelay = .12f;
         const float VisibleRelevanceBonus = 12f; // Equivalent to three degrees in the heading score.
@@ -41,12 +43,23 @@ namespace AdaptiveAR.Spatial
         void LateUpdate()
         {
             string context = ContextNow();
+            bool walkingVisibilityChanged = walkingPanel &&
+                walkingPanel.gameObject.activeSelf != ShouldShowWalkingGuidance(context);
             if (Time.unscaledTime < nextRefresh && lastLevels.environment == density.Applied.environment &&
-                lastLevels.trail == density.Applied.trail && lastContext == context && ReprojectVisibleSummits()) return;
+                lastLevels.trail == density.Applied.trail && lastContext == context &&
+                !walkingVisibilityChanged && ReprojectVisibleSummits()) return;
             lastLevels = density.Applied;
             lastContext = context;
             nextRefresh = Time.unscaledTime + .08f;
             RefreshPresentation();
+        }
+
+        bool ShouldShowWalkingGuidance(string context)
+        {
+            if (!navigation.Started || navigation.ModalOpen) return false;
+            bool decision = context == "JUNCTION_DECISION" || context == "ROUTE_COMPARISON";
+            return !decision || !navigation.ComparisonOpen &&
+                !routes.Labels.Any(label => label.visible && routes.IsEssential(label));
         }
 
         void ReservePanel(RectTransform panel)
@@ -87,7 +100,7 @@ namespace AdaptiveAR.Spatial
 
         public void RefreshPresentation()
         {
-            if(!walkingPanel||!viewer)return;exposures.Clear();occupied.Clear();protectedPanels.Clear();RefreshTrailCorridors();PresentationContext=ContextNow();bool setup=!navigation.Started||navigation.ModalOpen;bool decision=PresentationContext=="JUNCTION_DECISION"||PresentationContext=="ROUTE_COMPARISON";
+            if(!walkingPanel||!viewer)return;exposures.Clear();occupied.Clear();protectedPanels.Clear();RefreshTrailCorridors();PresentationContext=ContextNow();bool setup=!navigation.Started||navigation.ModalOpen;
             int level = density.Applied.trail;
             int environmentLevel = density.Applied.environment;
             int environmentBudget = density.BudgetFor(DensityCategory.Environment);
@@ -99,7 +112,7 @@ namespace AdaptiveAR.Spatial
                 var hidden = Enum.TryParse(label.suppressionReason, out InformationDisposition parsed) ? parsed : InformationDisposition.OutsideView;
                 var fields = new List<string> { "direction", "destinationOrBranch" };
                 if (level >= 2) fields.Add("distance");
-                if (level >= 3) fields.Add("walkingMinutes");
+                if (level >= 3) fields.Add("estimatedMovingTime");
                 if (level >= 4) { fields.Add("difficulty"); fields.Add("ascent"); }
                 if (level >= 5 && !string.IsNullOrWhiteSpace(label.data.contextDescription)) fields.Add("junctionsAhead");
                 var exposure = Add("route:" + label.data.edgeId, InformationCategory.Navigation, true,
@@ -124,16 +137,18 @@ namespace AdaptiveAR.Spatial
             if (recommendedBranch != null) direction = TrailPolyline.Sample(recommendedBranch.outwardPolyline, 8, out _) - viewer.transform.position;
             string walk = UnifiedInformationRules.RelativeArrow(viewer.transform, direction) + " " + navigation.DestinationName;
             if(level>=2&&navigation.HasRemainingMetrics)walk+="\n"+(navigation.RemainingMeters/1000).ToString("F2")+" km remaining";
-            if(level>=3&&navigation.HasRemainingMetrics)walk+=" · "+navigation.RemainingWalkingMinutes+" min";
+            if(level>=3&&navigation.HasRemainingMetrics)walk+=" · "+navigation.EstimatedMovingTime(navigation.RemainingMeters);
             if(level>=4&&navigation.HasRemainingMetrics)walk+="\n"+new[]{"Easy","Moderate","Difficult"}[Mathf.Clamp(navigation.RemainingDifficulty,0,2)]+" · +"+navigation.RemainingAscent.ToString("F0")+" m ahead";
             if(level>=5&&navigation.NextJunctionId!=null)walk+="\nNext junction in "+navigation.DistanceToNextJunction.ToString("F0")+" m";
             if(navigation.Completed)walk="Arrived · "+navigation.DestinationName;
-            else if(navigation.OffTrail)walk=navigation.DestinationName+"\nRoute paused · return to the marked path";
+            else if(navigation.OffTrail)walk=navigation.DestinationName+(navigation.TrailState.OnUnvalidatedPath?
+                "\nRoute paused · unvalidated path":"\nRoute paused · return to the marked path");
             else if(navigation.OffPlannedRoute)walk=navigation.DestinationName+"\nDifferent trail · choose a route at the next junction";
-            walkingText.text=Hierarchy(walk);bool showWalk = !setup && (!decision || !navigation.ComparisonOpen &&
-                !routes.Labels.Any(label => label.visible && routes.IsEssential(label)));walkingPanel.gameObject.SetActive(showWalk);Personal(walkingPanel,new Vector2(.19f,.86f));
-            Add("walking-guidance",InformationCategory.Navigation,true,showWalk?InformationDisposition.Visible:setup?InformationDisposition.Setup:InformationDisposition.Context,"Junction labels take precedence over walking status",walk,new[]{"destination",level>=2&&navigation.HasRemainingMetrics?"remainingDistance":"",level>=3&&navigation.HasRemainingMetrics?"remainingWalkingMinutes":"",level>=4&&navigation.HasRemainingMetrics?"remainingDifficulty":"",level>=4&&navigation.HasRemainingMetrics?"remainingAscent":"",level>=5&&navigation.NextJunctionId!=null?"nextJunctionDistance":""}).exposureRole = "EssentialNavigation";if(showWalk)ReservePanel(walkingPanel);
+            walkingText.text=Hierarchy(walk);bool showWalk = ShouldShowWalkingGuidance(PresentationContext);walkingPanel.gameObject.SetActive(showWalk);Personal(walkingPanel,new Vector2(.19f,.86f));
+            Add("walking-guidance",InformationCategory.Navigation,true,showWalk?InformationDisposition.Visible:setup?InformationDisposition.Setup:InformationDisposition.Context,"Junction labels take precedence over walking status",walk,new[]{"destination",level>=2&&navigation.HasRemainingMetrics?"remainingDistance":"",level>=3&&navigation.HasRemainingMetrics?"remainingMovingTime":"",level>=4&&navigation.HasRemainingMetrics?"remainingDifficulty":"",level>=4&&navigation.HasRemainingMetrics?"remainingAscent":"",level>=5&&navigation.NextJunctionId!=null?"nextJunctionDistance":""}).exposureRole = "EssentialNavigation";if(showWalk)ReservePanel(walkingPanel);
             string weatherValue=UnifiedInformationRules.WeatherText(weather,3,out var weatherFields);weatherText.text=Hierarchy(weatherValue)+(weatherValue.Length>0?"\n<size=22>H · Weather details</size>":"");bool weatherAvailable=weather&&(weather.temperatureAvailable||weather.conditionAvailable||weather.windAvailable||weather.visibilityAvailable);bool showWeather=!setup&&weatherValue.Length>0;
+            weatherPanel.GetComponent<Image>().color=MinimalARWidgets.WeatherSurface(.76f);
+            walkingPanel.GetComponent<Image>().color=MinimalARWidgets.TrailSurface(.76f);
             weatherPanel.gameObject.SetActive(showWeather);Personal(weatherPanel,new Vector2(.81f,.86f));
             Add("weather:"+(weather?weather.scenarioId:"unconfigured"),InformationCategory.Weather,weatherAvailable,!weatherAvailable?InformationDisposition.MissingMetadata:setup?InformationDisposition.Setup:weatherValue.Length==0?InformationDisposition.MissingMetadata:InformationDisposition.Visible,!weatherAvailable?"No configured study weather":"Fixed simulated conditions",weatherValue,weatherFields);if(showWeather)ReservePanel(weatherPanel);
             var weatherExposure=exposures.Last(e=>e.id.StartsWith("weather:"));weatherExposure.provenance=weather?"Simulated study weather scenario "+weather.scenarioId:"Unconfigured study weather";weatherExposure.availableFields=weather?new[]{weather.temperatureAvailable?"temperatureCelsius":null,weather.conditionAvailable&&!string.IsNullOrWhiteSpace(weather.condition)?"condition":null,weather.windAvailable?"windKilometresPerHour":null,weather.visibilityAvailable?"visibilityKilometres":null,weather.windDirectionAvailable&&!string.IsNullOrWhiteSpace(weather.windDirection)?"windDirection":null,!string.IsNullOrWhiteSpace(weather.additionalInformation)?"additionalInformation":null}.Where(f=>f!=null).ToArray():Array.Empty<string>();weatherExposure.unavailableFields=new[]{"temperatureCelsius","condition","windKilometresPerHour","visibilityKilometres","windDirection","additionalInformation"}.Except(weatherExposure.availableFields).ToArray();
@@ -153,7 +168,7 @@ namespace AdaptiveAR.Spatial
             {
                 Vector3 delta = item.data.position - viewer.transform.position;
                 item.relevance = Vector3.Angle(viewer.transform.forward, delta) * 4 + delta.magnitude * .02f - item.data.priority;
-                if (item.panel.gameObject.activeSelf) item.relevance -= VisibleRelevanceBonus;
+                if (item.panel.gameObject.activeSelf || item.reserveUntil > Time.unscaledTime) item.relevance -= VisibleRelevanceBonus;
             }
             items.Sort((a,b) => {
                 int compare = a.relevance.CompareTo(b.relevance);
@@ -182,6 +197,21 @@ namespace AdaptiveAR.Spatial
                 {
                     item.text.text = Hierarchy(content);
                     disposition = PlaceEnvironment(item, peak);
+                    if (peak)
+                    {
+                        float now = Time.unscaledTime;
+                        if (disposition == InformationDisposition.Overlap)
+                        {
+                            item.blockedAt = now;
+                            if (item.panel.gameObject.activeSelf) item.reserveUntil = now + SummitOverlapReservation;
+                        }
+                        else if (disposition == InformationDisposition.Visible && now - item.blockedAt < SummitOverlapRecovery)
+                            disposition = InformationDisposition.Overlap;
+                        else item.reserveUntil = 0f;
+                        // Keep a budget slot briefly while the summit is hidden, so a lower-priority
+                        // label doesn't flash in and out when a junction panel momentarily blocks it.
+                        if (disposition == InformationDisposition.Overlap && now < item.reserveUntil) rendered++;
+                    }
                     reason = disposition == InformationDisposition.Visible ? "Readable environment annotation" :
                         "No readable placement: " + disposition;
                     if (disposition == InformationDisposition.Visible)
@@ -191,7 +221,8 @@ namespace AdaptiveAR.Spatial
                     }
                 }
                 item.panel.gameObject.SetActive(disposition == InformationDisposition.Visible);
-                if (setup) { item.placementSlot = 0; item.lastOccluded = float.NegativeInfinity; }
+                if (!eligible || disposition == InformationDisposition.Capacity) item.reserveUntil = 0f;
+                if (setup) { item.placementSlot = 0; item.lastOccluded = item.blockedAt = float.NegativeInfinity; }
                 var exposure = Add(d.id, d.informationCategory, d.available, disposition, reason, content, fields);
                 item.exposure = exposure;
                 exposure.densityCategory = DensityCategory.Environment.ToString();
@@ -202,10 +233,17 @@ namespace AdaptiveAR.Spatial
                 UnifiedInformationRules.LandmarkText(d, 5, distance, out exposure.availableFields);
             }
 
-            gestureText.text = density.SelectedCategory.HasValue
-                ? $"{density.SelectedCategory} · {density.LevelFor(density.SelectedCategory.Value)}/5"
-                : density.ParticipantFeedback;
-            gesturePanel.gameObject.SetActive(!setup && (density.SelectedCategory.HasValue || Time.unscaledTime < density.ParticipantFeedbackUntil));
+            var adjustment = density.SelectedCategory ??
+                (Time.unscaledTime < density.ParticipantFeedbackUntil ? density.FeedbackCategory : null);
+            gesturePanel.gameObject.SetActive(!setup && density.AllowsManualDensity && adjustment.HasValue);
+            if (adjustment.HasValue)
+            {
+                var category = adjustment.Value;
+                int applied = density.LevelFor(category);
+                gestureText.text = $"<b>{category}</b>  <color=#FFFFFF>{new string('●', applied)}</color><color=#A6B1B6>{new string('○', 5-applied)}</color>  {applied}/5";
+                gesturePanel.GetComponent<Image>().color = category == DensityCategory.Environment
+                    ? MinimalARWidgets.EnvironmentSurface(.92f) : MinimalARWidgets.TrailSurface(.92f);
+            }
             Personal(gesturePanel, new Vector2(.5f,.18f));
             if(Time.unscaledTime>=nextExposureLog&&navigation.log.SessionId!=null){nextExposureLog=Time.unscaledTime+.5f;string next=PresentationContext+"|"+environmentLevel+"|"+level+"|"+string.Join(";",exposures.Select(e=>e.id+":"+e.disposition+":"+string.Join(",",e.fields)));if(next!=fingerprint){fingerprint=next;navigation.log.Record("INFORMATION_PRESENTATION_CHANGED");}}
         }
@@ -382,7 +420,7 @@ namespace AdaptiveAR.Spatial
 
         internal void ShowHudHover(HudPanel target)
         {
-            SetHudOutline(walkingPanel, ref navigationHover, target == HudPanel.Navigation);
+            SetHudOutline(walkingPanel, ref navigationHover, target == HudPanel.Navigation && density.AllowsManualDensity);
             SetHudOutline(weatherPanel, ref weatherHover, target == HudPanel.Weather);
         }
 

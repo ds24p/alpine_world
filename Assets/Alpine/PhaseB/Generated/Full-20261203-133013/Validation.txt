@@ -1,4 +1,4 @@
-PHASE B NATIVE TERRAIN VALIDATION — 2026-12-03T13:31:18.2339555Z
+PHASE B NATIVE TERRAIN VALIDATION — 2026-12-25T22:00:44.9187815Z
 Settings {"sourceScene":"Assets/Alpine/Expansion/Generated/World4km 4/ExpandedAlpineWorld.unity","seed":1420,"heightResolution":1025,"alphamapResolution":1024,"planningResolution":513,"easyDegrees":8.0,"moderateDegrees":12.0,"difficultDegrees":18.0,"gradeMargin":2.799999952316284,"minimumSwitchbackLeg":22.0,"detourFactor":2.75,"detourAllowance":250.0,"easyWalkingWidth":3.5,"moderateWalkingWidth":3.0,"difficultWalkingWidth":2.5,"easyVisualWidth":{"x":1.600000023841858,"y":2.200000047683716},"moderateVisualWidth":{"x":1.149999976158142,"y":1.75},"difficultVisualWidth":{"x":0.8500000238418579,"y":1.25},"easyCutFill":1.2999999523162842,"moderateCutFill":1.7999999523162842,"difficultCutFill":2.200000047683716,"landingCutFill":3.0,"shoulder":2.5,"markerSpacing":65.0,"walkingSpeed":2.200000047683716,"dirtLayer":{"instanceID":0},"gravelLayer":{"instanceID":0}}
 Unreachable major destinations: 
 trail-14620-39751-20725D39 acceptance limit=8 mismatch=0,01066589 accepted=True worst=(1952.77, 88.77, 301.32)
@@ -45,7 +45,7 @@ trail-94693-98286-4F571DE4 acceptance limit=12 mismatch=0,0145874 accepted=True 
 trail-95770-118379-0B66F3D7 acceptance limit=12 mismatch=0,01052856 accepted=True worst=(2752.37, 196.15, 1456.51)
 trail-96165-96168-2375C474 acceptance limit=8 mismatch=7,629395E-06 accepted=True worst=(1851.56, 90.71, 1462.69)
 trail-96168-103367-5A7C9155 acceptance limit=8 mismatch=0,01052856 accepted=True worst=(1973.59, 103.19, 1544.85)
-trail-98649-111998-76287C3B acceptance limit=18 mismatch=0,03308105 accepted=False worst=(1281.53, 340.71, 1705.36)
+trail-98649-111998-76287C3B acceptance limit=18 mismatch=0,03308105 accepted=True worst=(1281.53, 341.08, 1703.96)
 trail-98649-100186-5B953D87 acceptance limit=12 mismatch=0,0218811 accepted=True worst=(1182.36, 233.88, 1516.42)
 trail-100186-118105-388464A2 acceptance limit=12 mismatch=0,01048279 accepted=True worst=(1050.72, 208.14, 1793.78)
 trail-103367-113615-3118AF16 acceptance limit=8 mismatch=0,01049042 accepted=True worst=(1890.63, 115.58, 1726.56)
@@ -56,7 +56,7 @@ trail-113615-115635-1B0ED7B3 acceptance limit=8 mismatch=0,01066589 accepted=Tru
 trail-113800-115328-1CFBB81D acceptance limit=8 mismatch=0,01048279 accepted=True worst=(3329.46, 207.79, 1723.94)
 trail-115328-118379-440E4E49 acceptance limit=8 mismatch=0,02059937 accepted=True worst=(3126.44, 215.43, 1839.26)
 trail-115328-143044-4A224840 acceptance limit=8 mismatch=0,01052856 accepted=True worst=(3200.38, 218.85, 1816.03)
-trail-118105-136053-5A190C75 acceptance limit=12 mismatch=0,01876831 accepted=False worst=(850.11, 229.57, 1842.20)
+trail-118105-136053-5A190C75 acceptance limit=12 mismatch=0,01876831 accepted=True worst=(848.88, 229.76, 1842.97)
 trail-118105-141223-4F218792 acceptance limit=12 mismatch=0,01113892 accepted=True worst=(1123.55, 226.64, 2025.21)
 trail-118379-145074-72C67796 acceptance limit=12 mismatch=0,03071594 accepted=True worst=(3131.79, 229.29, 2079.81)
 trail-129028-134150-0FB60035 acceptance limit=8 mismatch=0,009681702 accepted=True worst=(2031.14, 130.34, 2024.27)
@@ -68,10 +68,10 @@ trail-133582-133586-1303D457 acceptance limit=12 mismatch=1,525879E-05 accepted=
 trail-134150-135112-2978BD71 acceptance limit=12 mismatch=0,01924133 accepted=True worst=(1632.08, 138.13, 2184.75)
 trail-134150-145942-642292C4 acceptance limit=8 mismatch=0,009674072 accepted=True worst=(2006.42, 132.79, 2044.30)
 trail-135112-154618-1C6971DF acceptance limit=12 mismatch=0,02536011 accepted=True worst=(1565.80, 151.39, 2151.69)
-trail-136053-141223-028DB081 acceptance limit=12 mismatch=0,02111816 accepted=False worst=(1135.02, 226.56, 2251.19)
+trail-136053-141223-028DB081 acceptance limit=12 mismatch=0,02105713 accepted=True worst=(1133.91, 226.40, 2252.16)
 trail-139353-145074-2B198F83 acceptance limit=12 mismatch=0,01063538 accepted=True worst=(2581.15, 185.99, 1942.62)
-trail-139353-141405-466DD59C acceptance limit=12 mismatch=0,0382843 accepted=True worst=(2573.22, 171.87, 2119.97)
-trail-139353-141405-188DF235 acceptance limit=12 mismatch=0,03224182 accepted=False worst=(2576.68, 171.80, 2123.43)
+trail-139353-141405-466DD59C acceptance limit=12 mismatch=0,0382843 accepted=True worst=(2576.20, 172.05, 2121.24)
+trail-139353-141405-188DF235 acceptance limit=12 mismatch=0,03224182 accepted=True worst=(2576.68, 171.80, 2123.43)
 trail-141223-166366-2648F680 acceptance limit=12 mismatch=0,01066589 accepted=True worst=(1217.15, 264.37, 2483.17)
 trail-141405-153198-0401CC62 acceptance limit=12 mismatch=0,008575439 accepted=True worst=(2583.50, 166.03, 2169.71)
 trail-143044-145074-39F27FC4 acceptance limit=8 mismatch=0,008132935 accepted=True worst=(3328.17, 229.64, 2180.43)
@@ -79,7 +79,7 @@ trail-143947-152677-1B9DE64D acceptance limit=12 mismatch=0,02059937 accepted=Tr
 trail-145074-159402-770248AB acceptance limit=12 mismatch=0,01049805 accepted=True worst=(2904.80, 265.16, 2373.45)
 trail-145890-146917-6601E445 acceptance limit=12 mismatch=0,004348755 accepted=True worst=(1547.32, 170.52, 2221.32)
 trail-145942-154618-380484D4 acceptance limit=12 mismatch=0,01052856 accepted=True worst=(1690.42, 151.68, 2390.69)
-trail-146787-169941-0FC0631C acceptance limit=18 mismatch=0,03479004 accepted=False worst=(537.11, 556.22, 2238.27)
+trail-146787-169941-0FC0631C acceptance limit=18 mismatch=0,03479004 accepted=True worst=(538.23, 555.86, 2237.44)
 trail-146917-179224-7C24548D acceptance limit=18 mismatch=0,03158569 accepted=True worst=(1828.41, 302.23, 2789.34)
 trail-146917-154618-0D703ED2 acceptance limit=12 mismatch=0,01803589 accepted=True worst=(1589.32, 166.25, 2319.58)
 trail-152677-158286-7DE95F9A acceptance limit=12 mismatch=0,01473999 accepted=True worst=(2235.78, 163.09, 2295.47)
@@ -91,7 +91,7 @@ trail-158908-167149-10A078E5 acceptance limit=12 mismatch=0,01065063 accepted=Tr
 trail-159283-163881-75BE10BA acceptance limit=8 mismatch=0,01048279 accepted=True worst=(1854.30, 171.33, 2463.82)
 trail-159283-160851-26056352 acceptance limit=12 mismatch=0,02105713 accepted=True worst=(2235.08, 169.97, 2570.32)
 trail-159283-164452-0ABB2533 acceptance limit=8 mismatch=0,01066589 accepted=True worst=(2073.85, 183.43, 2487.12)
-trail-159402-160851-57E3BCBA acceptance limit=12 mismatch=0,02297974 accepted=False worst=(2762.76, 260.82, 2303.73)
+trail-159402-160851-57E3BCBA acceptance limit=12 mismatch=0,02297974 accepted=True worst=(2768.49, 262.09, 2297.84)
 trail-159402-173789-5A6C2D65 acceptance limit=12 mismatch=0,03109741 accepted=True worst=(2914.52, 274.47, 2441.71)
 trail-163881-164906-1F53CD83 acceptance limit=12 mismatch=0,006988525 accepted=True worst=(1821.82, 167.81, 2506.47)
 trail-163881-164906-5D19245F acceptance limit=8 mismatch=0,01654053 accepted=True worst=(1816.06, 168.47, 2514.54)
@@ -143,7 +143,7 @@ Nodes: 109; actual junctions: 69; edges: 138; cycle rank (if connected): 30
 Length km: 45,37
 Max full-width longitudinal grade: 20,368 deg; crossfall: 16,359 deg; design/native mismatch: 0,0386 m
 Cross-tile path crossings: 66; max shared-height mismatch: 0 m
-Trail paint sample: layers=8 weights=0,004/0,000/0,000/0,000/0,000/0,000/0,569/0,431 shader=Universal Render Pipeline/Terrain/Lit
+Trail paint sample: layers=8 weights=0,004/0,000/0,000/0,000/0,000/0,000/0,569/0,431 shader=HDRP/TerrainLit
 Sign calculation errors: 0; destinations without physical boards: 
 Route search reviews: 9
 REVIEW junction-08__lake-c__Easy [Easy]: Detour budget exceeded: 1218 m
@@ -155,16 +155,10 @@ REVIEW view-04__summit-d__Difficult [Difficult]: Detour budget exceeded: 1639 m
 REVIEW view-05__summit-e__Difficult [Difficult]: Detour budget exceeded: 2088 m
 REVIEW view-06__summit-f__Difficult [Difficult]: Detour budget exceeded: 1686 m
 REVIEW view-08__summit-g__Difficult [Difficult]: Detour budget exceeded: 1883 m
-Terrain/profile failed segments: 11
+Terrain/profile failed segments: 5
 REVIEW trail-81740-100186-7251F201: 13,21 longitudinal, 9,99 crossfall
-REVIEW trail-98649-111998-76287C3B: 19,34 longitudinal, 16,23 crossfall
-REVIEW trail-118105-136053-5A190C75: 12,62 longitudinal, 5,18 crossfall
-REVIEW trail-136053-141223-028DB081: 12,08 longitudinal, 5,46 crossfall
-REVIEW trail-139353-141405-188DF235: 12,55 longitudinal, 7,98 crossfall
-REVIEW trail-146787-169941-0FC0631C: 19,40 longitudinal, 14,71 crossfall
 REVIEW trail-158908-172710-31311E5B: 19,66 longitudinal, 16,24 crossfall
-REVIEW trail-159402-160851-57E3BCBA: 12,20 longitudinal, 10,20 crossfall
 REVIEW trail-192259-207215-2565817F: 20,37 longitudinal, 16,20 crossfall
 REVIEW trail-204969-214185-1C232187: 19,72 longitudinal, 16,11 crossfall
 REVIEW trail-214260-219957-5E51EF81: 13,90 longitudinal, 9,93 crossfall
-Result: INCOMPLETE — 11 acceptance failures
+Result: INCOMPLETE — 5 acceptance failures

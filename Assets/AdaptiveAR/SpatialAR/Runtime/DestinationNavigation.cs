@@ -8,7 +8,7 @@ namespace AdaptiveAR.Spatial
 {
     public enum TrailContext { NonJunction, Junction }
 
-    public readonly struct AdaptiveContextSnapshot
+    public readonly struct AdaptiveContextSnapshot : IEquatable<AdaptiveContextSnapshot>
     {
         public TrailContext TrailContext { get; }
         public PhysicalActivity PhysicalActivity { get; }
@@ -20,6 +20,11 @@ namespace AdaptiveAR.Spatial
             PhysicalActivity = physicalActivity;
             PerceivedFatigue = perceivedFatigue;
         }
+
+        public bool Equals(AdaptiveContextSnapshot other) => TrailContext == other.TrailContext &&
+            PhysicalActivity == other.PhysicalActivity && PerceivedFatigue == other.PerceivedFatigue;
+        public override bool Equals(object obj) => obj is AdaptiveContextSnapshot other && Equals(other);
+        public override int GetHashCode() => HashCode.Combine(TrailContext, PhysicalActivity, PerceivedFatigue);
     }
 
     [DefaultExecutionOrder(20)]public sealed class DestinationNavigation:MonoBehaviour
@@ -86,25 +91,36 @@ namespace AdaptiveAR.Spatial
         {
             if(fatigue<1||fatigue>5)return false;
             if(!Started&&!PlanFromPosition())return false;
-            bool initial=!Started;PerceivedFatigue=fatigue;Started=true;ModalOpen=false;UpdateTrailContext();if(!initial)CheckInState="Submitted";log.Record(initial?"INITIAL_SELF_REPORT":"UPDATED_SELF_REPORT","Explicit perceived fatigue self-report");motor.enabled=true;motor.CaptureCursor();RouteChanged?.Invoke();return true;
+            bool initial=!Started;PerceivedFatigue=fatigue;Started=true;ModalOpen=false;UpdateTrailContext();if(!initial)CheckInState="Submitted";log.Record(initial?"INITIAL_SELF_REPORT":"UPDATED_SELF_REPORT","Explicit perceived fatigue self-report");motor.enabled=true;motor.CaptureCursor();GetComponent<InformationDensityController>()?.TickPolicy();RouteChanged?.Invoke();return true;
         }
         public List<HikeOption> GetHikeOptions()
+            => GetHikeOptions(motor.transform.position);
+
+        public List<HikeOption> GetHikeOptions(Vector3 position)
         {
             var options = new List<HikeOption>(hikeChoices.Length);
-            ProjectNearest(out var edge, out float arc, out float lateral);
+            ProjectNearest(position,out var edge, out float arc, out float lateral);
             if (edge == null || lateral > routeLateralTolerance) return options;
             foreach (var choice in hikeChoices)
             {
                 if (!Router.nodes.TryGetValue(choice.destination, out var node) || !node.destination) continue;
                 if (FindInitialRoute(edge, arc, node.id, out _, out float distance) == null) continue;
-                float baseSpeed = Mathf.Max(.1f, motor.walkingSpeed);
-                float multiplier = Mathf.Max(1f, motor.maximumMovementMultiplier);
-                float rampOverhead = (motor.movementAccelerationDelay + motor.movementRampDuration * .5f) * (1f - 1f / multiplier);
-                float baseMinutes = distance / baseSpeed / 60f;
-                float fastMinutes = Mathf.Min(baseMinutes, (distance / (baseSpeed * multiplier) + rampOverhead) / 60f);
-                options.Add(new HikeOption(choice.label, node, distance, $"~{fastMinutes:0.#}–{baseMinutes:0.#} min moving"));
+                options.Add(new HikeOption(choice.label, node, distance, EstimatedMovingTime(distance)));
             }
             return options;
+        }
+
+        public string EstimatedMovingTime(float distance)
+        {
+            float baseSpeed = Mathf.Max(.1f, motor.walkingSpeed);
+            float multiplier = Mathf.Max(1f, motor.maximumMovementMultiplier);
+            float startOverhead = baseSpeed / (2f * Mathf.Max(.1f, motor.acceleration));
+            float rampOverhead = (motor.movementAccelerationDelay + motor.movementRampDuration * .5f) * (1f - 1f / multiplier);
+            float baseMinutes = (distance / baseSpeed + startOverhead) / 60f;
+            float fastMinutes = Mathf.Min(baseMinutes, (distance / (baseSpeed * multiplier) + startOverhead + rampOverhead) / 60f);
+            if (baseMinutes < .1f) return "<0.1 min moving";
+            string slow = baseMinutes.ToString("0.#"), fast = fastMinutes.ToString("0.#");
+            return fast == slow ? $"~{slow} min moving" : $"~{fast}–{slow} min moving";
         }
 
         public bool BeginSelectedHike(string selectedDestinationId, int fatigue)
@@ -148,7 +164,9 @@ namespace AdaptiveAR.Spatial
             return forward ? to : from;
         }
         void ProjectNearest(out HikingRouteEdge best,out float arc,out float lateral)
-        {best=null;arc=0;lateral=float.PositiveInfinity;foreach(var e in Router.edges.Values){if(!e.usable)continue;float p=TrailPolyline.Project(e.points,motor.transform.position,out float separation);if(separation<lateral){best=e;arc=p;lateral=separation;}}}
+            => ProjectNearest(motor.transform.position,out best,out arc,out lateral);
+        void ProjectNearest(Vector3 position,out HikingRouteEdge best,out float arc,out float lateral)
+        {best=null;arc=0;lateral=float.PositiveInfinity;foreach(var e in Router.edges.Values){if(!e.usable)continue;float p=TrailPolyline.Project(e.points,position,out float separation);if(separation<lateral){best=e;arc=p;lateral=separation;}}}
         void Update()
         {
             if(!Started||ModalOpen)return;if(Time.unscaledTime>=nextProjection){nextProjection=Time.unscaledTime+projectionInterval;EvaluateProgress();EvaluateCheckIn();}
@@ -206,11 +224,11 @@ namespace AdaptiveAR.Spatial
             if(!routeAssistanceEnabled||context.Current==null||ModalOpen)return;var routes=Router.Alternatives(context.Current.id,context.IncomingEdgeId,destinationId);var chosen=routes.Find(r=>r.edges[0]==edge);if(chosen==null||routes.Count<2)return;
             var shorter=routes[0];if(chosen.distance-shorter.distance<minimumAlternativeSavingMeters)return;string key=context.Current.id+"|"+edge+"|"+destinationId;if(!challenged.Add(key)&&!explicitlyRequested)return;
             ShorterAlternative=shorter;ComparisonOpen=true;log.Record("ROUTE_ALTERNATIVE_SUGGESTION","Shorter by "+(chosen.distance-shorter.distance).ToString("F1")+" m; not a safety claim",edge);
-            details.ShowMessage("A shorter route is available", "Your route: "+(chosen.distance/1000).ToString("F2")+" km · "+chosen.Minutes+" min\nShorter route: "+(shorter.distance/1000).ToString("F2")+" km · "+shorter.Minutes+" min\nShorter does not necessarily mean safer.","1 · Keep my route   2 · View shorter route");
+            details.ShowMessage("A shorter route is available", "Your route: "+(chosen.distance/1000).ToString("F2")+" km · "+EstimatedMovingTime(chosen.distance)+"\nShorter route: "+(shorter.distance/1000).ToString("F2")+" km · "+EstimatedMovingTime(shorter.distance)+"\nStops excluded. Shorter does not necessarily mean safer.","1 · Keep my route   2 · View shorter route");
         }
         public void RequestComparison(){if(context.Current==null||PlannedRoute==null)return;int i=PlannedRoute.nodes.IndexOf(context.Current.id);if(i>=0&&i<PlannedRoute.edges.Count)OfferAlternative(PlannedRoute.edges[i],true);}
         public void ContinueSelected(){if(!ComparisonOpen)return;log.Record("ROUTE_ALTERNATIVE_REJECTED","Continue selected route",lastChoice);ComparisonOpen=false;ShorterAlternative=null;details.Close();}
-        public void ViewAlternative(){if(!ComparisonOpen||ShorterAlternative==null)return;var r=ShorterAlternative;log.Record("ROUTE_ALTERNATIVE_VIEWED");details.ShowMessage(DestinationName,"Shorter: "+(r.distance/1000).ToString("F2")+" km · "+r.Minutes+" min\nDifficulty: "+((AlpineDifficulty)r.difficulty)+"\n+"+r.ascent.ToString("F0")+" m ascent · estimate","1 · Keep my route   3 · Confirm shorter route");}
+        public void ViewAlternative(){if(!ComparisonOpen||ShorterAlternative==null)return;var r=ShorterAlternative;log.Record("ROUTE_ALTERNATIVE_VIEWED");details.ShowMessage(DestinationName,"Shorter: "+(r.distance/1000).ToString("F2")+" km · "+EstimatedMovingTime(r.distance)+"\nDifficulty: "+((AlpineDifficulty)r.difficulty)+"\n+"+r.ascent.ToString("F0")+" m ascent · stops excluded","1 · Keep my route   3 · Confirm shorter route");}
         public void AcceptAlternative(){if(!ComparisonOpen||ShorterAlternative==null)return;PlannedRoute=ShorterAlternative;RecommendedEdgeId=PlannedRoute.edges[0];log.Record("ROUTE_ALTERNATIVE_ACCEPTED","Explicit user confirmation",PlannedRoute.edges[0]);ComparisonOpen=false;ShorterAlternative=null;details.Close();RouteChanged?.Invoke();}
         public void DetailRecentered(){log.Record("DETAIL_CARD_RECENTER");}
         public void Notify(string message){Notice=message;NoticeUntil=Time.unscaledTime+4;}

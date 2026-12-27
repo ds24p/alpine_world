@@ -65,6 +65,8 @@ namespace AdaptiveAR.Spatial
                 v.root.transform.position=v.anchor;v.layoutOffset=Vector3.zero;v.poseInitialized=false;
                 v.placementSlot = 0;
                 v.lastOccluded = float.NegativeInfinity;
+                v.usingRequiredOverlay = false;
+                v.worldPlacementClearSince = float.PositiveInfinity;
                 SetContent(v);v.root.SetActive(true);v.SetTarget(false,opacity);
             }
             for(int i=routes.Count;i<pool.Count;i++)pool[i].root.SetActive(false);
@@ -79,7 +81,7 @@ namespace AdaptiveAR.Spatial
             const float canvasWidth=450;
             var settings=v.title.GetGenerationSettings(new Vector2(350,0));
             float titleHeight=Mathf.Max(54,v.title.cachedTextGeneratorForLayout.GetPreferredHeight(text,settings)+8);
-            string secondary=density?DensityContentRules.Secondary(level,v.data):"";v.secondary.text=secondary;v.secondary.gameObject.SetActive(secondary.Length>0);
+            string secondary=density?DensityContentRules.Secondary(level,v.data,level>=3&&navigation&&!v.data.requiresReview?navigation.EstimatedMovingTime(v.data.distanceMeters):null):"";v.secondary.text=secondary;v.secondary.gameObject.SetActive(secondary.Length>0);
             var secondarySettings=v.secondary.GetGenerationSettings(new Vector2(canvasWidth-32,0));
             float secondaryHeight=secondary.Length==0?0:v.secondary.cachedTextGeneratorForLayout.GetPreferredHeight(secondary,secondarySettings)+8;
             v.panel.sizeDelta=new Vector2(canvasWidth,titleHeight+secondaryHeight+48);
@@ -93,7 +95,7 @@ namespace AdaptiveAR.Spatial
         SpatialRouteLabel Create()
         {
             var v=new SpatialRouteLabel();v.root=new GameObject("Spatial route label");v.root.transform.SetParent(worldRoot,false);
-            v.panel=MinimalARWidgets.Panel("Billboard label",v.root.transform,new Vector2(420,86),new Color(.025f,.075f,.08f,opacity),out v.background);
+            v.panel=MinimalARWidgets.Panel("Billboard label",v.root.transform,new Vector2(420,86),MinimalARWidgets.TrailSurface(opacity),out v.background);
             v.group=v.panel.gameObject.AddComponent<CanvasGroup>();
             var icon=MinimalARWidgets.Rect("Directional bearing glyph",v.panel,new Vector2(52,52),new Vector2(-180,9));
             icon.localScale=Vector3.one*1.35f;
@@ -177,7 +179,30 @@ namespace AdaptiveAR.Spatial
                     continue;
                 }
 
-                if (!placed) PlaceRequiredOverlay(label);
+                if (essential && !placed)
+                {
+                    label.usingRequiredOverlay = true;
+                    label.worldPlacementClearSince = float.PositiveInfinity;
+                    PlaceRequiredOverlay(label);
+                }
+                else if (essential && label.usingRequiredOverlay)
+                {
+                    float now = Time.unscaledTime;
+                    if (float.IsPositiveInfinity(label.worldPlacementClearSince)) label.worldPlacementClearSince = now;
+                    if (now - label.worldPlacementClearSince < .20f)
+                    {
+                        Vector3 worldPosition = label.panel.position, worldScale = label.panel.localScale;
+                        Quaternion worldRotation = label.panel.rotation;
+                        if (!PlaceRequiredOverlay(label))
+                        {
+                            label.panel.SetPositionAndRotation(worldPosition, worldRotation);
+                            label.panel.localScale = worldScale;
+                            label.usingRequiredOverlay = false;
+                        }
+                    }
+                    else label.usingRequiredOverlay = false;
+                }
+                else label.usingRequiredOverlay = false;
                 placedPanels.Add(ScreenRect(label.panel));
                 label.visible = true;
                 label.panel.gameObject.SetActive(true);
@@ -225,7 +250,7 @@ namespace AdaptiveAR.Spatial
             return false;
         }
 
-        void PlaceRequiredOverlay(SpatialRouteLabel label)
+        bool PlaceRequiredOverlay(SpatialRouteLabel label)
         {
             // Reserve a camera-facing cue if the world-space panel cannot clear a board.
             Vector3 screen = viewer.WorldToViewportPoint(label.anchor);
@@ -233,14 +258,14 @@ namespace AdaptiveAR.Spatial
             float x = Mathf.Clamp(screen.x, .14f, .86f);
             float y = Mathf.Clamp(screen.y + .12f, .12f, .88f);
             foreach (var offset in layoutOffsets)
-                if (TryOverlayPosition(label, x + offset.x * .14f, y + offset.y * .12f)) return;
+                if (TryOverlayPosition(label, x + offset.x * .14f, y + offset.y * .12f)) return true;
 
             // Crowded junctions may have several nearby physical boards. Search the view
             // before settling for the anchor-associated position. Required choices stay visible.
             for (int row = 1; row <= 5; row++)
             for (int column = 1; column <= 5; column++)
-                if (TryOverlayPosition(label, column / 6f, row / 6f)) return;
-            TryOverlayPosition(label, x, y);
+                if (TryOverlayPosition(label, column / 6f, row / 6f)) return true;
+            return TryOverlayPosition(label, x, y);
         }
 
         bool TryOverlayPosition(SpatialRouteLabel label, float x, float y)

@@ -10,6 +10,40 @@ namespace Alpine.PhaseB.Editor
 {
     public static class PhaseBValidation
     {
+        internal static (float grade,float crossfall,float mismatch,int crossings,Vector3 worst) Measure(
+            HikingNetwork network, WalkingSegment segment, System.Collections.Generic.IReadOnlyList<Vector3> points)
+        {
+            float grade=0,crossfall=0,mismatch=0;
+            int crossings=0;
+            Vector3 worst=Vector3.zero;
+            for(int i=1;i<points.Count;i++)
+            {
+                Vector3 a=points[i-1],b=points[i],delta=b-a;
+                float run=new Vector2(delta.x,delta.z).magnitude;
+                if(run<.01f)continue;
+                Vector3 side=Vector3.Cross(Vector3.up,delta).normalized;
+                for(int lane=-2;lane<=2;lane++)
+                {
+                    Vector3 offset=side*segment.walkingWidth*.25f*lane;
+                    float ha=network.world.Height(a+offset),hb=network.world.Height(b+offset);
+                    float slope=Mathf.Atan2(Mathf.Abs(hb-ha),run)*Mathf.Rad2Deg;
+                    if(slope>grade){grade=slope;worst=b+offset;}
+                    if(lane==0)mismatch=Mathf.Max(mismatch,Mathf.Abs(hb-b.y));
+                }
+                float left=network.world.Height(b-side*segment.walkingWidth*.5f);
+                float right=network.world.Height(b+side*segment.walkingWidth*.5f);
+                crossfall=Mathf.Max(crossfall,Mathf.Atan2(Mathf.Abs(right-left),segment.walkingWidth)*Mathf.Rad2Deg);
+                if(Mathf.FloorToInt(a.x/1000)!=Mathf.FloorToInt(b.x/1000)||Mathf.FloorToInt(a.z/1000)!=Mathf.FloorToInt(b.z/1000))crossings++;
+            }
+            return (grade,crossfall,mismatch,crossings,worst);
+        }
+
+        internal static bool Accepted(HikingNetwork network, WalkingSegment segment, float grade, float crossfall, float mismatch)
+        {
+            float limit=network.settings.Limit(segment.difficulty)+.05f;
+            return grade<=limit&&crossfall<=limit&&mismatch<=.18f;
+        }
+
         [MenuItem("Alpine/Phase B/Validate Active Network")]
         public static void VerifyActive()
         {
@@ -19,19 +53,10 @@ namespace Alpine.PhaseB.Editor
             float allGrade=0,allCross=0,mismatch=0,seam=0;int crossings=0;var csv=new StringBuilder("id,difficulty,length_m,max_grade_deg,max_cross_grade_deg,max_mismatch_m,status\n");
             foreach(var s in n.segments)
             {
-                s.maximumGrade=s.maximumCrossGrade=s.maxCutFill=0;float localMismatch=0;var p=s.design;Vector3 worst=Vector3.zero;
-                for(int i=1;i<p.Count;i++)
-                {
-                    Vector3 a=p[i-1],b=p[i],delta=b-a;float run=new Vector2(delta.x,delta.z).magnitude;if(run<.01f)continue;Vector3 side=Vector3.Cross(Vector3.up,delta).normalized;
-                    for(int lane=-2;lane<=2;lane++)
-                    {
-                        Vector3 off=side*s.walkingWidth*.25f*lane;float ha=n.world.Height(a+off),hb=n.world.Height(b+off);float grade=Mathf.Atan2(Mathf.Abs(hb-ha),run)*Mathf.Rad2Deg;if(grade>s.maximumGrade){s.maximumGrade=grade;worst=b+off;}
-                        if(lane==0)localMismatch=Mathf.Max(localMismatch,Mathf.Abs(hb-b.y));
-                    }
-                    float left=n.world.Height(b-side*s.walkingWidth*.5f),right=n.world.Height(b+side*s.walkingWidth*.5f);s.maximumCrossGrade=Mathf.Max(s.maximumCrossGrade,Mathf.Atan2(Mathf.Abs(right-left),s.walkingWidth)*Mathf.Rad2Deg);
-                    if(Mathf.FloorToInt(a.x/1000)!=Mathf.FloorToInt(b.x/1000)||Mathf.FloorToInt(a.z/1000)!=Mathf.FloorToInt(b.z/1000))crossings++;
-                }
-                s.complete=s.maximumGrade<=n.settings.Limit(s.difficulty)+.05f&&s.maximumCrossGrade<=n.settings.Limit(s.difficulty)+.05f&&localMismatch<=.18f;
+                var measured=Measure(n,s,s.design);
+                s.maximumGrade=measured.grade;s.maximumCrossGrade=measured.crossfall;s.maxCutFill=0;
+                float localMismatch=measured.mismatch;Vector3 worst=measured.worst;crossings+=measured.crossings;
+                s.complete=Accepted(n,s,measured.grade,measured.crossfall,localMismatch);
                 report.AppendLine(s.id+" acceptance limit="+n.settings.Limit(s.difficulty)+" mismatch="+localMismatch+" accepted="+s.complete+" worst="+worst);
                 s.reviewReason=s.complete?"":"Native terrain full-width grade/crossfall or profile mismatch exceeds acceptance";if(!s.complete)failures++;
                 allGrade=Mathf.Max(allGrade,s.maximumGrade);allCross=Mathf.Max(allCross,s.maximumCrossGrade);mismatch=Mathf.Max(mismatch,localMismatch);

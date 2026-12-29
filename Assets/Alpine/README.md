@@ -10,6 +10,29 @@ Use **Alpine > Generate Vertical Slice** to generate another scene. Save the cur
 
 Use **Alpine > Validate Active Trail Network** to validate the open scene. The generated folder also contains the generation-time `Validation.txt`. Terrain, terrain layers, procedural textures, materials, and scene files are generated through Unity APIs. Source and settings live outside `Generated`.
 
+## Current Adaptive AR hiking study
+
+The current study uses the canonical `Assets/Alpine/PhaseB/Generated/Full-20261203-133013/AlpineHikingWorld.unity` scene in Unity 6000.7.0f1 with HDRP 17.7.0. The vertical-slice workflow above describes the earlier terrain prototype.
+
+The study uses one Information Density level from 1 to 5. Environment uses a budget of 1–5 optional labels. Trail uses a budget of 0–4 supplementary labels. Both presenters read the same level for detail. Essential route and destination guidance, arrival, and safety warnings are handled independently of optional density.
+
+- Automatic applies the stabilized context rule and ignores correction gestures.
+- Adaptive uses the same rule as a baseline, groups explicit wheel corrections within 0.65 seconds, and stores one session-local stream of selected density minus the contextual recommendation. A correction starts or renews the shared 12-second maximum override. A stabilized context change can end it earlier. Raw fluctuations leave it in place. Automatic applications have a 3-second cooldown.
+- The rule is `Q = clamp(3 + J + A + F, 1, 5)`. Junction contributes −1, standing contributes +1, and fatigue 4 and 5 contribute −1 and −2. Moving, non-junction, and fatigue 1–3 are neutral. Unset fatigue is neutral in the rule and remains distinguishable from a rating.
+- The canonical scene's Information Density Controller stores the production calibration as `phase5g3-c-production`. Similarity weights are 0.15 Trail Context, 0.70 Physical Activity, and 0.15 Perceived Fatigue. Similarity exponent 2 supplies squared observation weights. The weighted residual is regularized with λ = 0.25 and added to Q to obtain the clamped target T. The optimizer scores five levels with 0.10 contextual relevance and 0.90 preference alignment, using squared distance divided by 16 for both terms.
+- To correct density in Adaptive Mode, aim at a visible annotation and scroll, hold either Z or X while scrolling, or hold Left Alt and scroll over the navigation HUD. F7 opens the inspector with rules, observations, ranked candidates, application history, and separate Environment and Trail exposure counts. The editor's F8 demo shortcut opens a fresh demo session.
+- The current validation entry points are **Adaptive AR → Run Phase 4A–B Checks**, **Run Phase 4C Checks**, and **Run Phase 4D Checks**. They exercise residuals, the unified rule matrix and optimizer, and the shared correction/application flow, respectively.
+
+### Calibration and evaluation periods
+
+- **Historical two-channel evaluation** used independent Environment and Trail density levels. The Phase 5G.1 audit and earlier reports preserve their original conditions.
+- **Unified baseline, Phase 5G.2** used the shared level, similarity weights 0.40/0.30/0.30, λ = 1, objective weights 0.30/0.70, and a 45-second timer-only override.
+- **Calibrated unified, Phase 5G.3** uses the serialized production settings above. Both unified phases use research schema 9. Use the learning and optimization configuration IDs to distinguish calibration runs and production exposure from baseline sessions.
+
+Calibration swept 64 combinations with the production estimator and optimizer, compared 8-, 12-, 15-, and 20-second timer-only and scoped overrides in controller simulations, and tested selected candidates against matched Automatic sessions using injected Unity Input System events. Candidate C recalled the tested opposing one-level preferences after one finalized group per activity, with less transfer to the opposite activity than candidate B. A 12-second timer provides a stationary inspection window while scoped expiry allows recall after stabilization.
+
+Engineering limits remain. Reversing three consistent groups took eleven opposing groups in the simulated reversal test. An isolated two-level correction could shift the recommendation by one and retain that shift after two neutral groups. Transfer remains strong across fatigue ratings. Exact boundary matches were less frequent than one-level opposing matches in the sweep. Sustained rapid context transitions can increase automatic switching even with stabilization and cooldown. These are engineering calibration results; participant perception and acceptance require a human-subject evaluation.
+
 ## Implemented scope
 
 - One 1,000 × 1,000 m Terrain, 1,025-square heightmap, 512-square alphamap, central valley, side ridges, and northern high ground.

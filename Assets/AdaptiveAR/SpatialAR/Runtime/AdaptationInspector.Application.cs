@@ -11,18 +11,16 @@ namespace AdaptiveAR.Spatial
             const float RowsTop = 80f;
             const float RowHeight = 94f;
             const int PageSize = 3;
-            static readonly string[] FilterNames = { "All events", "Environment", "Trail" };
             static readonly string[] PipelineNames = { "Rule Q", "Continuous T", "Optimized D*", "Effective auto", "Applied density" };
             readonly InformationDensityController density;
             readonly Text modeNote, historyNote, navigationNote;
             readonly InspectorControl historyJump, overviewJump, older, newer;
-            readonly InspectorControl[] filters = new InspectorControl[3];
             readonly HistoryRow[] rows = new HistoryRow[PageSize];
             readonly int[] filteredIndices = new int[DensityDecisionHistory.Capacity];
             readonly long[] filteredIds = new long[DensityDecisionHistory.Capacity];
-            readonly ApplicationColumn environment, trail;
+            readonly ApplicationColumn information;
             string session;
-            int filter, matchCount, first, end;
+            int matchCount, first, end;
             long revision = -1;
             long? pageEnd;
             bool historyDirty = true;
@@ -38,15 +36,12 @@ namespace AdaptiveAR.Spatial
                 modeNote = Wrapped(Root, "Application mode status", 27f, 29f);
                 for (int i = 0; i < PipelineNames.Length; i++)
                     Label(Root, PipelineNames[i], 74f + i * 17f, 17f, 13, i == 4 ? Ink : Secondary);
-                environment = new ApplicationColumn(Root, "Environment", .42f, .71f, 0f, .5f, EnvironmentAccent);
-                trail = new ApplicationColumn(Root, "Trail", .71f, 1f, .5f, 1f, TrailAccent);
+                information = new ApplicationColumn(Root, "Information density", .42f, 1f, 0f, 1f, EnvironmentAccent);
 
                 var recent = Box(Root, "Recent decision history", 0f, 1f, HistoryTop, RowsTop + PageSize * RowHeight);
                 Heading(recent, "Recent decision history", 0f);
                 overviewJump = new InspectorControl(recent, "Overview ↑", .72f, 1f, 3f, 19f);
                 historyNote = Label(recent, "Latest 100 events · Shared context included", 24f, 15f, 11, Secondary);
-                for (int i = 0; i < filters.Length; i++)
-                    filters[i] = new InspectorControl(recent, FilterNames[i], i / 3f, (i + 1) / 3f, 41f, 19f);
                 older = new InspectorControl(recent, "‹ Older", 0f, .24f, 62f, 17f);
                 newer = new InspectorControl(recent, "Newer ›", .76f, 1f, 62f, 17f);
                 navigationNote = Label(recent, "History position", 62f, 17f, 11, Secondary, TextAnchor.MiddleCenter);
@@ -67,12 +62,10 @@ namespace AdaptiveAR.Spatial
                     result?.FallbackReason != null ? $"Rule fallback · {result.FallbackReason}" :
                     !optimized ? "Adaptive Mode · Optimization unavailable" :
                     density.ApplicationFallback != null ? "Adaptive Mode · No eligible observations" :
-                    "Adaptive Mode · Personalized optimization";
-                var rule = density.Candidates;
-                UpdateColumn(environment, DensityCategory.Environment, rule.environment,
-                    optimized ? (int?)result.Selected.environment : null, adaptive, now, log);
-                UpdateColumn(trail, DensityCategory.Trail, rule.trail,
-                    optimized ? (int?)result.Selected.trail : null, adaptive, now, log);
+                    result.SelectedLevel == density.RuleDensity ? "Evidence available · D* equals Q" :
+                    "Adaptive Mode · Personalized recommendation";
+                UpdateColumn(information, DensityCategory.Trail, density.RuleDensity,
+                    optimized ? (int?)result.SelectedLevel : null, adaptive, now, log);
                 RefreshHistory(log ? log.DecisionHistory : null);
                 return HistoryTop + RowsTop + (end - first) * RowHeight;
             }
@@ -94,7 +87,6 @@ namespace AdaptiveAR.Spatial
                 {
                     session = source?.SessionId;
                     pageEnd = null;
-                    filter = 0;
                     historyDirty = true;
                     foreach (var row in rows) row.Show(null);
                 }
@@ -103,15 +95,11 @@ namespace AdaptiveAR.Spatial
                 if (!historyDirty && revision == latestRevision) return;
                 historyDirty = false;
                 revision = latestRevision;
-                for (int i = 0; i < filters.Length; i++)
-                    filters[i].Show(FilterNames[i], i == filter, i == 1 ? EnvironmentAccent : i == 2 ? TrailAccent : Secondary);
 
                 matchCount = 0;
                 for (int i = 0; source != null && i < source.Count; i++)
                 {
                     var item = source.At(i);
-                    if (filter != 0 && item.Category.HasValue &&
-                        item.Category.Value != (filter == 1 ? DensityCategory.Environment : DensityCategory.Trail)) continue;
                     filteredIndices[matchCount] = i;
                     filteredIds[matchCount++] = item.Id;
                 }
@@ -136,15 +124,6 @@ namespace AdaptiveAR.Spatial
                 jump = null;
                 if (historyJump.Contains(point)) { jump = HistoryTop; return true; }
                 if (overviewJump.Contains(point)) { jump = 0f; return true; }
-                for (int i = 0; i < filters.Length; i++)
-                {
-                    if (filter == i || !filters[i].Contains(point)) continue;
-                    filter = i;
-                    pageEnd = null;
-                    historyDirty = true;
-                    return true;
-                }
-
                 if (first > 0 && older.Contains(point)) pageEnd = filteredIds[first - 1];
                 else if (end < matchCount && newer.Contains(point))
                 {
@@ -169,6 +148,7 @@ namespace AdaptiveAR.Spatial
                 {
                     case "manual_correction": return "Manual correction";
                     case "personalized_automatic": return "Personalized";
+                    case "evidence_aligned_with_rule": return "Rule · evidence available";
                     case "rule_based_automatic": return "Rule-based";
                     case "developer": return "Scenario tester";
                     case "initial": return "Session start";
@@ -290,7 +270,7 @@ namespace AdaptiveAR.Spatial
                         return;
                     }
                     var entry = item.Value;
-                    string category = entry.Category?.ToString() ?? "Shared";
+                    string category = entry.Category.HasValue ? "Density" : "Session";
                     heading.color = entry.Category == DensityCategory.Environment ? EnvironmentAccent :
                         entry.Category == DensityCategory.Trail ? TrailAccent : Ink;
                     heading.text = $"+{entry.Elapsed:0.0}s · {category} · {entry.Kind}";
@@ -298,7 +278,7 @@ namespace AdaptiveAR.Spatial
                         ? $"Applied {entry.Previous} · Pending {entry.Next} · " :
                         entry.Previous.HasValue && entry.Next.HasValue
                         ? $"{entry.Previous} → {entry.Next} · " : entry.Next.HasValue ? $"{entry.Next} · " :
-                        entry.Pair.HasValue ? $"E {entry.Pair.Value.environment} / T {entry.Pair.Value.trail} · " : "";
+                        entry.Recommendation.HasValue ? $"Density {entry.Recommendation.Value} · " : "";
                     var current = entry.Context;
                     string fatigue = current.PerceivedFatigue?.ToString() ?? "unset";
                     body.text = transition + $"{TrailName(current.TrailContext)} · {ActivityName(current.PhysicalActivity)} · F {fatigue}" +

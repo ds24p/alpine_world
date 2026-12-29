@@ -8,7 +8,7 @@ namespace AdaptiveAR.Spatial
     [Serializable]
     public sealed class PreferenceLearningSettings
     {
-        public const string Version = "phase4ab-gower-residual-v1";
+        public const string Version = "phase5g2-unified-gower-residual-v1";
         public string configurationId = "initial";
         [Min(0)] public float trailContextWeight = .4f, activityWeight = .3f, fatigueWeight = .3f;
         [Min(0)] public float similarityExponent = 2f, regularization = 1f;
@@ -85,7 +85,8 @@ namespace AdaptiveAR.Spatial
         public readonly string sessionId, timestamp, id, policyVersion, policyConfiguration;
         public readonly DensityCategory category;
         public readonly AdaptiveContextSnapshot context;
-        public readonly int recommendation, selectedDensity;
+        public readonly int recommendation, previousDensity, selectedDensity;
+        public readonly string gestureTimestamp, finalizedTimestamp, inputMethod;
         internal readonly float? SessionSeconds;
         public int Residual => selectedDensity - recommendation;
 
@@ -99,7 +100,11 @@ namespace AdaptiveAR.Spatial
             this.category = category;
             this.context = context;
             recommendation = e.ruleRecommendation.level;
+            previousDensity = e.previousDensity;
             selectedDensity = e.newDensity;
+            gestureTimestamp = e.gestureTimestamp;
+            finalizedTimestamp = e.finalizedTimestamp;
+            inputMethod = e.changeSource;
             SessionSeconds = e.PreferenceSessionSeconds;
         }
     }
@@ -107,28 +112,19 @@ namespace AdaptiveAR.Spatial
     public sealed class PreferenceMemory
     {
         readonly HashSet<string> ids = new HashSet<string>(StringComparer.Ordinal);
-        readonly List<PreferenceObservation> environment = new List<PreferenceObservation>();
-        readonly List<PreferenceObservation> trail = new List<PreferenceObservation>();
-        readonly IReadOnlyList<PreferenceObservation> environmentView, trailView;
-
-        public PreferenceMemory()
-        {
-            environmentView = environment.AsReadOnly();
-            trailView = trail.AsReadOnly();
-        }
-
+        readonly List<PreferenceObservation> observations = new List<PreferenceObservation>();
+        public IReadOnlyList<PreferenceObservation> Observations { get; }
+        public PreferenceMemory() => Observations = observations.AsReadOnly();
         public string SessionId { get; private set; }
-        public int Count => ids.Count;
-        public IReadOnlyList<PreferenceObservation> For(DensityCategory category) =>
-            category == DensityCategory.Environment ? environmentView : trailView;
+        public int Count => observations.Count;
+        public IReadOnlyList<PreferenceObservation> For(DensityCategory category) => Observations;
 
         public void SetSession(string sessionId)
         {
             if (SessionId == sessionId) return;
             SessionId = sessionId;
             ids.Clear();
-            environment.Clear();
-            trail.Clear();
+            observations.Clear();
         }
 
         public string TryRemember(HikingResearchEvent e, HikingExperimentMode activeMode)
@@ -152,7 +148,7 @@ namespace AdaptiveAR.Spatial
                 return "Invalid correction provenance or values";
             if (!ids.Add(e.observationId)) return "Duplicate observation";
             var observation = new PreferenceObservation(e, category, new AdaptiveContextSnapshot(junction, activity, e.fatigue));
-            (category == DensityCategory.Environment ? environment : trail).Add(observation);
+            observations.Add(observation);
             return null;
         }
     }

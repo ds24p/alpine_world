@@ -22,7 +22,7 @@ namespace AdaptiveAR.Spatial
         public bool QuestionnaireVisible=>root&&root.activeSelf;
         public const string StudyDisclosure="Study simulation: weather and landmarks are not real-world observations.\nHeights are relative to this environment, not sea level.\nAim with the center of your view. Press E for details or H for weather.";
         const string HudInstructions="Hold Left Alt for the HUD cursor and click weather to inspect it.";
-        const string DensityInstructions="Aim at an Environment or Trail annotation and scroll the mouse wheel.\nAs a fallback, hold Z (Environment) or X (Trail) while scrolling. With Left Alt, scroll over the navigation HUD.";
+        const string DensityInstructions="Aim at an Environment or Trail annotation and scroll the mouse wheel.\nHold Z or X while scrolling to adjust the same shared level. With Left Alt, scroll over the navigation HUD.";
         GameObject root,eventRoot;Text heading,destination,introduction,fatigueQuestion;Button begin,postpone;readonly Button[] fatigueButtons=new Button[5];bool lastModal,lastStarted;
         RectTransform setupPanel;
         readonly Button[] hikeButtons = new Button[3];
@@ -153,7 +153,7 @@ namespace AdaptiveAR.Spatial
         }
         void OnGUI(){
             #if UNITY_EDITOR
-            if(DebugEnabled){GUI.Box(new Rect(12,12,370,142),"Developer diagnostics");GUI.Label(new Rect(22,36,350,112),"Density "+density.Applied.environment+"/"+density.Applied.trail+" · "+navigation.ContextName+"\nOverrides "+(density.OverrideRemaining(DensityCategory.Environment,Time.unscaledTime)>0)+"/"+(density.OverrideRemaining(DensityCategory.Trail,Time.unscaledTime)>0)+" · Fatigue "+(navigation.PerceivedFatigue?.ToString()??"Unset")+"\n"+navigation.CurrentContext.TrailContext+" · "+navigation.CurrentContext.PhysicalActivity+"\n"+density.Feedback+"\nRoute "+navigation.RecommendedEdgeId);}
+            if(DebugEnabled){GUI.Box(new Rect(12,12,370,142),"Developer diagnostics");GUI.Label(new Rect(22,36,350,112),"Information density "+density.AppliedDensity+" · "+navigation.ContextName+"\nOverride "+density.OverrideRemaining(DensityCategory.Trail,Time.unscaledTime).ToString("0.0")+" s"+" · Fatigue "+(navigation.PerceivedFatigue?.ToString()??"Unset")+"\n"+navigation.CurrentContext.TrailContext+" · "+navigation.CurrentContext.PhysicalActivity+"\n"+density.Feedback+"\nRoute "+navigation.RecommendedEdgeId);}
             #endif
         }
         void OnDestroy(){if(root)Destroy(root);if(eventRoot)Destroy(eventRoot);}

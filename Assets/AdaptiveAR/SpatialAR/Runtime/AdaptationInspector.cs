@@ -157,8 +157,7 @@ namespace AdaptiveAR.Spatial
             else
             {
                 if (!RectTransformUtility.RectangleContainsScreenPoint(viewport, point)) return;
-                bool handled = page == Page.Learning && learning.Click(point) ||
-                    page == Page.Optimization && optimization.Click(point);
+                bool handled = page == Page.Learning && learning.Click(point);
                 if (page == Page.Application)
                 {
                     handled = application.Click(point, out float? jump);
@@ -217,15 +216,9 @@ namespace AdaptiveAR.Spatial
         Action<float> BuildRuleSection()
         {
             Heading(contextPage, "02  Rule-Based Recommendations", 125f);
-            var environment = new RuleColumn(Box(contextPage, "Environment density", 0f, .5f, 148f, 149f, 2f),
-                "Environment", MinimalARWidgets.EnvironmentSurface(1f), EnvironmentAccent);
-            var trail = new RuleColumn(Box(contextPage, "Trail density", .5f, 1f, 148f, 149f, 2f),
-                "Trail", MinimalARWidgets.TrailSurface(1f), TrailAccent);
-            return _ =>
-            {
-                environment.Show(density.RecommendationFor(DensityCategory.Environment));
-                trail.Show(density.RecommendationFor(DensityCategory.Trail));
-            };
+            var rule = new RuleColumn(Box(contextPage, "Information density", 0f, 1f, 148f, 149f, 2f),
+                "Information density", MinimalARWidgets.WeatherSurface(1f), EnvironmentAccent);
+            return _ => rule.Show(density.RecommendationFor(DensityCategory.Trail));
         }
 
         static void Heading(RectTransform parent, string label, float top)

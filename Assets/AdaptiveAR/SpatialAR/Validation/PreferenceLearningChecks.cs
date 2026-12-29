@@ -81,7 +81,7 @@ namespace AdaptiveAR.SpatialValidation
             var unrated = ContextWeightedResidual.Estimate(unset, 2, memory.For(DensityCategory.Environment), p);
             check("4AB unset fatigue stays neutral despite saved evidence", unrated.StoredCount == 1 && unrated.Target == 2 && unrated.EvidenceStrength == 0);
             var otherCategory = ContextWeightedResidual.Estimate(Rated, 4, memory.For(DensityCategory.Trail), p);
-            check("4AB F category independence", otherCategory.StoredCount == 0 && otherCategory.Target == 4);
+            check("Unified stream is shared by presentation inputs", otherCategory.StoredCount == 1 && otherCategory.Target == 5);
             memory.TryRemember(Observation("p2", DensityCategory.Environment, 2, 4), mode);
             memory.TryRemember(Observation("p3", DensityCategory.Environment, 2, 4), mode);
             var three = ContextWeightedResidual.Estimate(Rated, 2, memory.For(DensityCategory.Environment), p);
@@ -116,8 +116,11 @@ namespace AdaptiveAR.SpatialValidation
             var distant = Observation("distant", DensityCategory.Trail, 2, 4);
             distant.fatigue = 5; distant.stabilizedTrailContext = "NonJunction"; distant.stabilizedPhysicalActivity = "StandingStill";
             memory.TryRemember(distant, mode);
+            var distantOnly = new PreferenceMemory();
+            distantOnly.SetSession(Session);
+            distantOnly.TryRemember(distant, mode);
             var noContribution = ContextWeightedResidual.Estimate(Context(TrailContext.Junction, PhysicalActivity.Moving, 1),
-                2, memory.For(DensityCategory.Trail), p);
+                2, distantOnly.Observations, p);
             check("4AB zero similarity contributes exactly zero", noContribution.StoredCount == 1 &&
                 noContribution.ContributingCount == 0 && noContribution.EffectiveWeight == 0 && noContribution.Target == 2);
             var rejected = Observation("rejected", DensityCategory.Trail, 4, 2); rejected.accepted = false;
@@ -130,7 +133,7 @@ namespace AdaptiveAR.SpatialValidation
                 memory.TryRemember(unstable, mode) == "Correction context was unstable" &&
                 memory.TryRemember(noFatigue, mode) == "Fatigue was unset or invalid" &&
                 memory.TryRemember(developer, mode) == "Development correction" && memory.Count == 4);
-            CheckController(check);
+
         }
 
         static void ExampleSimilarity(Action<string, bool> check, PreferenceParameters p,
@@ -149,79 +152,6 @@ namespace AdaptiveAR.SpatialValidation
                 preferenceResidual = selected - recommendation
             };
 
-        static void CheckController(Action<string, bool> check)
-        {
-            var fixture = new GameObject("Temporary preference verification");
-            fixture.SetActive(false);
-            try
-            {
-                var density = fixture.AddComponent<InformationDensityController>();
-                var log = fixture.AddComponent<HikingResearchLog>();
-                density.log = log;
-                log.density = density;
-                log.loggingEnabled = false;
-                fixture.SetActive(true);
-                density.enabled = false;
-                log.Begin();
-                var env = DensityCategory.Environment;
-                var trail = DensityCategory.Trail;
-                density.EvaluateContext(Rated, 10);
-                density.EvaluateContext(Rated, 14);
-                density.ManualStep(env, 1, 15, "wheel");
-                density.ManualStep(env, 1, 15.3f, "wheel");
-                check("4AB individual successful steps do not train", density.PreferenceEstimateFor(env).StoredCount == 0);
-                density.EvaluateContext(Rated, 16);
-                var estimate = density.PreferenceEstimateFor(env);
-                check("4AB grouped correction trains once and leaves independent override", estimate.StoredCount == 1 &&
-                    log.LastCorrectionObservation.correctionCount == 2 && Near(estimate.Target, 3) &&
-                    density.Applied.environment == 4 && density.PreferenceEstimateFor(trail).StoredCount == 0 &&
-                    density.OverrideRemaining(trail, 16) == 0 && density.OverrideRemaining(env, 16) > 40);
-                density.EvaluateContext(Rated, 16.1f);
-                check("4AB unchanged inputs reuse the estimate", ReferenceEquals(estimate, density.PreferenceEstimateFor(env)));
 
-                density.ManualStep(env, -1, 16.2f, "wheel");
-                var next = Context(TrailContext.Junction, PhysicalActivity.Moving, 4);
-                density.EvaluateContext(next, 16.3f);
-                var changed = density.PreferenceEstimateFor(env);
-                check("4AB changed context finalizes against the original fatigue", log.LastCorrectionObservation.fatigue == 3 &&
-                    changed.StoredCount == 2 && changed.Recommendation == 1 && Near(changed.Contributions[1].similarity, .925) &&
-                    density.Applied.environment == 3);
-                density.EvaluateContext(next, 62);
-                check("4AB override expiry applies the learned discrete recommendation", density.Applied.environment == 2 &&
-                    density.EffectiveRecommendation.environment == 2 && density.Candidates.environment == 1 &&
-                    density.PreferenceEstimateFor(env).Target > 1);
-
-                density.mode = HikingExperimentMode.Automatic;
-                density.EvaluateContext(next, 63);
-                density.ManualStep(env, 1, 64, "wheel");
-                density.EvaluateContext(next, 65);
-                check("4AB Automatic returns to the rule recommendation and hides Adaptive evidence during override",
-                    density.PreferenceEstimateFor(env).Target == 1 && density.PreferenceEstimateFor(env).StoredCount == 0 &&
-                    density.EffectiveRecommendation.environment == 1 && density.Applied.environment == 3 &&
-                    density.PendingRecommendationFor(env) == 1);
-                density.mode = HikingExperimentMode.Adaptive;
-                density.EvaluateContext(next, 66);
-                check("4AB returning to Adaptive preserves only prior Adaptive evidence", density.PreferenceEstimateFor(env).StoredCount == 2);
-                var nextSession = new GameObject("Temporary new preference session");
-                nextSession.SetActive(false);
-                try
-                {
-                    var nextDensity = nextSession.AddComponent<InformationDensityController>();
-                    var nextLog = nextSession.AddComponent<HikingResearchLog>();
-                    nextDensity.log = nextLog;
-                    nextLog.density = nextDensity;
-                    nextLog.loggingEnabled = false;
-                    nextSession.SetActive(true);
-                    nextDensity.enabled = false;
-                    nextLog.Begin();
-                    nextDensity.EvaluateContext(next, 67);
-                    nextDensity.EvaluateContext(next, 68);
-                    check("4AB fresh log session starts with empty estimates and memory", nextLog.SessionId != log.SessionId &&
-                        nextDensity.PreferenceEstimateFor(env).StoredCount == 0 && nextDensity.PreferenceEstimateFor(env).Target == 1);
-                }
-                finally { UnityEngine.Object.Destroy(nextSession); }
-            }
-            finally { UnityEngine.Object.Destroy(fixture); }
-        }
     }
 }

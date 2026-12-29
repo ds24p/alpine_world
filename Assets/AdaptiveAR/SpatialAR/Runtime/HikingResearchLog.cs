@@ -6,20 +6,21 @@ namespace AdaptiveAR.Spatial
 {
     [Serializable]public sealed class HikingResearchEvent
     {
-        public int schemaVersion=8;public string sessionId,timestamp,eventType,scenarioId,destinationId,context,junctionId,edgeId,reason,mode,changeSource;
+        public int schemaVersion=9;public string sessionId,timestamp,eventType,scenarioId,destinationId,context,junctionId,edgeId,reason,mode,changeSource;
         public bool developerTriggered,manualOverrideActive;public float manualOverrideRemainingSeconds;
         public PresentedInformationSnapshot presentedInformation;
         public string targetedLandmarkId,targetCategory,dataProvenance,accessType;
         public string trailContext, physicalActivity; public bool hasPerceivedFatigue;
         public int fatigue,previousDensity,density;public bool overridesAutomatic;public float remainingMeters;public string[] routeEdges;
         public float nearestCorridorDistance,offTrailDurationSeconds;public bool offTrailWarningDisplayed;
-        public DensityLevels appliedLevels,candidateLevels; public float environmentOverrideSeconds, trailOverrideSeconds;
         public string stabilizedTrailContext, stabilizedPhysicalActivity, policyVersion, policyConfiguration;
         public bool adaptationContextStable;
         public DensityRecommendation ruleRecommendation;
         public int appliedDensityAtEvent, preferenceResidual, correctionCount;
         public float overrideDurationSeconds;
-        public string observationId;
+        public string observationId, gestureTimestamp, finalizedTimestamp;
+        public int contextualRecommendation, optimizedDensity, optimizationAppliedDensity;
+        public double continuousPreferenceTarget;
         internal float? PreferenceSessionSeconds;
         public bool personalizationShadowMode;
         public string learningVersion, learningConfiguration, learningStatus;
@@ -31,18 +32,17 @@ namespace AdaptiveAR.Spatial
         public string optimizationVersion, optimizationConfiguration, optimizationFallback, optimizationTieBreak;
         public string configuredRelevanceWeight, configuredPreferenceWeight;
         public double normalizedRelevanceWeight, normalizedPreferenceWeight;
-        public double environmentPersonalizedTarget, trailPersonalizedTarget;
-        public double environmentEstimatedResidual, trailEstimatedResidual, environmentEvidenceStrength, trailEvidenceStrength;
-        public DensityLevels optimizedLevels, optimizationRuleLevels, optimizationAppliedLevels;
-        public int optimizationCandidateCount, manuallySelectedEnvironment, manuallySelectedTrail;
+        public int optimizationCandidateCount;
         public double selectedRelevance, selectedPreferenceAlignment, selectedUtility;
         public bool personalizationActive, applicationDeferred;
-        public DensityLevels effectiveLevels;
         public int effectiveDensity, pendingDensityLevel, manualDensityAtEvent;
         public float automaticCooldownRemainingSeconds;
         public string densityDecisionSource, densityDecisionTrigger, recommendationFallback, associatedObservationId;
+        public string overrideExpirationReason;
         internal HikingResearchEvent Copy() => (HikingResearchEvent)MemberwiseClone();
-        public string densityCategory; public int newDensity; public bool accepted;public string adaptationExplanation,adaptationContext;
+        [NonSerialized] public string densityCategory;
+        public string densityModel = "unified";
+        public int newDensity; public bool accepted;public string adaptationExplanation,adaptationContext;
     }
     [DefaultExecutionOrder(300)]public sealed class HikingResearchLog:MonoBehaviour
     {
@@ -66,7 +66,7 @@ namespace AdaptiveAR.Spatial
             if (HistoryActive && navigation && (type == "INITIAL_SELF_REPORT" || type == "UPDATED_SELF_REPORT"))
                 DecisionHistory.Add(HistoryTime, "Confirmed fatigue", navigation.CurrentContext, reason: reason);
         }
-        HikingResearchEvent Build(string type,string reason,string edge,int previous,bool correction)=>new HikingResearchEvent{sessionId=SessionId,timestamp=DateTime.UtcNow.ToString("o"),eventType=type,scenarioId=navigation?navigation.scenarioId:null,destinationId=navigation?navigation.destinationId:null,context=navigation?navigation.ContextName:null,junctionId=navigation&&navigation.context.Current!=null?navigation.context.Current.id:null,edgeId=edge,reason=reason,trailContext=navigation?navigation.CurrentContext.TrailContext.ToString():null,physicalActivity=navigation?navigation.CurrentContext.PhysicalActivity.ToString():null,hasPerceivedFatigue=navigation&&navigation.PerceivedFatigue.HasValue,fatigue=navigation?(navigation.PerceivedFatigue??0):0,density=density?density.Applied.trail:0,previousDensity=previous,overridesAutomatic=correction,mode=density&&(!navigation||navigation.Started||DeveloperEventScope)?density.mode.ToString():null,remainingMeters=navigation?navigation.RemainingMeters:0,routeEdges=navigation?.PlannedRoute?.edges.ToArray(),developerTriggered=DeveloperEventScope,manualOverrideActive=density&&(density.OverrideRemaining(DensityCategory.Environment,Time.unscaledTime)>0||density.OverrideRemaining(DensityCategory.Trail,Time.unscaledTime)>0),manualOverrideRemainingSeconds=density?density.OverrideRemaining(DensityCategory.Trail,Time.unscaledTime):0};
+        HikingResearchEvent Build(string type,string reason,string edge,int previous,bool correction)=>new HikingResearchEvent{sessionId=SessionId,timestamp=DateTime.UtcNow.ToString("o"),eventType=type,scenarioId=navigation?navigation.scenarioId:null,destinationId=navigation?navigation.destinationId:null,context=navigation?navigation.ContextName:null,junctionId=navigation&&navigation.context.Current!=null?navigation.context.Current.id:null,edgeId=edge,reason=reason,trailContext=navigation?navigation.CurrentContext.TrailContext.ToString():null,physicalActivity=navigation?navigation.CurrentContext.PhysicalActivity.ToString():null,hasPerceivedFatigue=navigation&&navigation.PerceivedFatigue.HasValue,fatigue=navigation?(navigation.PerceivedFatigue??0):0,density=density?density.AppliedDensity:0,previousDensity=previous,overridesAutomatic=correction,mode=density&&(!navigation||navigation.Started||DeveloperEventScope)?density.mode.ToString():null,remainingMeters=navigation?navigation.RemainingMeters:0,routeEdges=navigation?.PlannedRoute?.edges.ToArray(),developerTriggered=DeveloperEventScope,manualOverrideActive=density&&density.OverrideRemaining(Time.unscaledTime)>0,manualOverrideRemainingSeconds=density?density.OverrideRemaining(Time.unscaledTime):0};
         public HikingResearchEvent LastDensityInteraction { get; private set; }
         public HikingResearchEvent LastCorrectionObservation { get; private set; }
         HikingResearchEvent correctionSequence;
@@ -75,7 +75,6 @@ namespace AdaptiveAR.Spatial
             correctionSequence.mode == nameof(HikingExperimentMode.Adaptive)
                 ? correctionSequence.densityCategory : null;
         float lastCorrectionTime;
-        const float CorrectionSequenceQuietSeconds = .65f;
         AdaptiveContextSnapshot lastRaw, lastStable;
         bool? lastContextStable;
         HikingExperimentMode lastMode;
@@ -96,8 +95,8 @@ namespace AdaptiveAR.Spatial
         {
             DensityContextChanged = !lastRaw.Equals(raw) || !lastStable.Equals(stable) || lastContextStable != contextStable ||
                 lastMode != density.mode || lastConfiguration != density.policy.configurationId;
-            if (DensityContextChanged || now - lastCorrectionTime >= CorrectionSequenceQuietSeconds)
-                FinalizeCorrection();
+            if (DensityContextChanged || now - lastCorrectionTime >= density.timing.correctionGrouping)
+                FinalizeCorrection(now);
             lastRaw = raw;
             lastStable = stable;
             lastContextStable = contextStable;
@@ -108,19 +107,22 @@ namespace AdaptiveAR.Spatial
         public void EndCorrectionIfCategoryChanged(DensityCategory? category)
         {
             if (correctionSequence != null && correctionSequence.densityCategory != category?.ToString())
-                FinalizeCorrection();
+                FinalizeCorrection(Time.unscaledTime);
         }
 
-        void FinalizeCorrection()
+        void FinalizeCorrection(float now)
         {
             if (correctionSequence == null) return;
             var finalized = correctionSequence;
             correctionSequence = null;
+            finalized.finalizedTimestamp = finalized.timestamp = DateTime.UtcNow.ToString("o");
+            finalized.manualOverrideRemainingSeconds = density ? density.OverrideRemaining(now) : 0f;
+            finalized.manualOverrideActive = finalized.manualOverrideRemainingSeconds > 0;
             LastCorrectionObservation = finalized;
             if (SessionId == null) return;
             pendingDensity.Add(finalized);
             ObserveCorrectionHistory(finalized, "Correction group finalized", null);
-            if (density) density.ObserveFinalizedCorrection(finalized);
+            if (density) density.ObserveFinalizedCorrection(finalized, now);
         }
 
         void ObserveCorrectionHistory(HikingResearchEvent e, string kind, string reason)
@@ -145,8 +147,9 @@ namespace AdaptiveAR.Spatial
             e.policyVersion = HikingDensityPolicy.Version;
             e.policyConfiguration = density.policy.configurationId;
             e.ruleRecommendation = density.RecommendationFor(category);
+            e.contextualRecommendation = e.ruleRecommendation.level;
             e.appliedDensityAtEvent = density.LevelFor(category);
-            e.manualOverrideRemainingSeconds = density.OverrideRemaining(category, now);
+            e.manualOverrideRemainingSeconds = density.OverrideRemaining(now);
             e.manualOverrideActive = e.manualOverrideRemainingSeconds > 0;
         }
 
@@ -163,6 +166,7 @@ namespace AdaptiveAR.Spatial
             AddApplicationFields(e, category, now);
             e.densityDecisionSource = source;
             e.densityDecisionTrigger = trigger;
+            if (overrideExpiredNow) e.overrideExpirationReason = density.OverrideExpirationReason;
             pendingDensity.Add(e);
             if (HistoryActive) DecisionHistory.ObserveDecision(HistoryTime, density.StabilizedContext, e, overrideExpiredNow);
         }
@@ -188,7 +192,7 @@ namespace AdaptiveAR.Spatial
                 e.overrideDurationSeconds = density.manualOverrideSeconds;
                 e.preferenceResidual = next - e.ruleRecommendation.level;
                 var sequence = correctionSequence;
-                bool compatible = sequence != null && now - lastCorrectionTime < CorrectionSequenceQuietSeconds &&
+                bool compatible = sequence != null && now - lastCorrectionTime < density.timing.correctionGrouping &&
                     sequence.densityCategory == e.densityCategory && sequence.changeSource == source &&
                     sequence.mode == e.mode && sequence.developerTriggered == e.developerTriggered &&
                     sequence.policyConfiguration == e.policyConfiguration && sequence.ruleRecommendation.Equals(e.ruleRecommendation) &&
@@ -197,7 +201,8 @@ namespace AdaptiveAR.Spatial
                     sequence.stabilizedPhysicalActivity == e.stabilizedPhysicalActivity &&
                     sequence.adaptationContextStable == e.adaptationContextStable &&
                     sequence.hasPerceivedFatigue == e.hasPerceivedFatigue && sequence.fatigue == e.fatigue;
-                if (!compatible) FinalizeCorrection();
+                if (!compatible) FinalizeCorrection(now);
+                e.gestureTimestamp = e.timestamp;
                 e.observationId = compatible ? sequence.observationId : Guid.NewGuid().ToString("N");
                 correctionSequence = e.Copy();
                 correctionSequence.eventType = "FINALIZED_DENSITY_CORRECTION";
@@ -237,6 +242,7 @@ namespace AdaptiveAR.Spatial
             e.estimatedResidual = estimate.EstimatedResidual;
             e.unclampedPersonalizedTarget = estimate.UnclampedTarget;
             e.personalizedTarget = estimate.Target;
+            e.continuousPreferenceTarget = estimate.Target;
             e.learningStatus = estimate.Status;
             e.preferenceContributions = new PreferenceContribution[estimate.Contributions.Count];
             for (int i = 0; i < e.preferenceContributions.Length; i++)
@@ -249,8 +255,10 @@ namespace AdaptiveAR.Spatial
         {
             var estimate = density.PreferenceEstimateFor(category);
             var optimized = density.OptimizationResult;
-            e.effectiveLevels = density.EffectiveRecommendation;
-            e.effectiveDensity = e.effectiveLevels.For(category);
+            e.effectiveDensity = density.RecommendedDensity;
+            e.optimizedDensity = optimized?.SelectedLevel ?? 0;
+            e.continuousPreferenceTarget = density.AllowsManualDensity ? estimate.Target : 0;
+            e.preferenceMemorySize = estimate.StoredCount;
             e.pendingDensityLevel = density.PendingRecommendationFor(category) ?? 0;
             e.applicationDeferred = e.pendingDensityLevel != 0;
             e.manualDensityAtEvent = density.ManualSelectionFor(category, now) ?? 0;
@@ -258,10 +266,10 @@ namespace AdaptiveAR.Spatial
             e.recommendationFallback = density.ApplicationFallback;
             e.estimatedResidual = estimate.EstimatedResidual;
             e.personalizedTarget = estimate.Target;
+            e.continuousPreferenceTarget = estimate.Target;
             e.evidenceStrength = estimate.EvidenceStrength;
             e.personalizationActive = density.mode == HikingExperimentMode.Adaptive;
             if (!e.personalizationActive) return;
-            e.optimizedLevels = optimized?.Selected ?? density.Candidates;
             e.optimizationVersion = DensityOptimizationSettings.Version;
             e.optimizationConfiguration = density.SessionObjectiveWeights.ConfigurationId;
             e.associatedObservationId = density.LastPreferenceObservationFor(category);
@@ -273,12 +281,10 @@ namespace AdaptiveAR.Spatial
             if (HistoryActive) DecisionHistory.ObserveOptimization(HistoryTime, diagnostics);
             if (SessionId == null || !loggingEnabled) return;
             var result = diagnostics.Result;
-            var environment = diagnostics.Environment;
-            var trail = diagnostics.Trail;
+            var estimate = diagnostics.Estimate;
             var e = Build("DENSITY_OPTIMIZATION", result.FallbackReason ?? result.TieBreak, null, 0, false);
             var weights = result.Weights;
             e.personalizationActive = true;
-            e.effectiveLevels = result.Selected;
             e.recommendationFallback = density.ApplicationFallback;
             e.optimizationVersion = DensityOptimizationSettings.Version;
             e.optimizationConfiguration = weights.ConfigurationId;
@@ -290,22 +296,20 @@ namespace AdaptiveAR.Spatial
             e.configuredPreferenceWeight = weights.ConfiguredPreference.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
             e.normalizedRelevanceWeight = weights.Relevance;
             e.normalizedPreferenceWeight = weights.Preference;
-            e.stabilizedTrailContext = environment.Context.TrailContext.ToString();
-            e.stabilizedPhysicalActivity = environment.Context.PhysicalActivity.ToString();
-            e.hasPerceivedFatigue = environment.Context.PerceivedFatigue.HasValue;
-            e.fatigue = environment.Context.PerceivedFatigue ?? 0;
-            e.environmentPersonalizedTarget = result.EnvironmentTarget;
-            e.trailPersonalizedTarget = result.TrailTarget;
-            e.environmentEstimatedResidual = environment.EstimatedResidual;
-            e.trailEstimatedResidual = trail.EstimatedResidual;
-            e.environmentEvidenceStrength = environment.EvidenceStrength;
-            e.trailEvidenceStrength = trail.EvidenceStrength;
-            e.optimizedLevels = result.Selected;
-            e.optimizationRuleLevels = result.Rule;
-            e.optimizationAppliedLevels = diagnostics.AppliedAtEvaluation;
-            e.manuallySelectedEnvironment = diagnostics.ManualEnvironmentAtEvaluation ?? 0;
-            e.manuallySelectedTrail = diagnostics.ManualTrailAtEvaluation ?? 0;
+            e.stabilizedTrailContext = estimate.Context.TrailContext.ToString();
+            e.stabilizedPhysicalActivity = estimate.Context.PhysicalActivity.ToString();
+            e.hasPerceivedFatigue = estimate.Context.PerceivedFatigue.HasValue;
+            e.fatigue = estimate.Context.PerceivedFatigue ?? 0;
+            e.contextualRecommendation = result.RuleLevel;
+            e.continuousPreferenceTarget = result.Target;
+            e.optimizedDensity = result.SelectedLevel;
+            e.optimizationAppliedDensity = diagnostics.AppliedDensity;
+            e.estimatedResidual = estimate.EstimatedResidual;
+            e.preferenceMemorySize = estimate.StoredCount;
+            e.evidenceStrength = estimate.EvidenceStrength;
+            e.manualDensityAtEvent = diagnostics.ManualDensity ?? 0;
             e.optimizationCandidateCount = result.Ranking.Count;
+            e.effectiveDensity = result.SelectedLevel;
             if (result.SelectedScore is DensityCandidate selected)
             {
                 e.optimizationHasScores = true;
@@ -341,21 +345,17 @@ namespace AdaptiveAR.Spatial
         }
         public void RecordTrail(string type,float distance,float duration,bool warning,string edge){if(SessionId==null)return;var e=Build(type,"Completed corridor membership; straight-line return bearing is not a routed path",edge,0,false);e.nearestCorridorDistance=distance;e.offTrailDurationSeconds=duration;e.offTrailWarningDisplayed=warning;Write(e);}
         public void RecordOnDemand(string type,string id,string category,string provenance){if(SessionId==null)return;var e=Build(type,null,null,0,false);e.targetedLandmarkId=id;e.targetCategory=category;e.dataProvenance=provenance;e.accessType="on-demand";e.presentedInformation=density&&density.presentation?density.presentation.CaptureSnapshot():null;Write(e);}
-        void LateUpdate(){if(Time.unscaledTime-lastCorrectionTime>=CorrectionSequenceQuietSeconds)FinalizeCorrection();foreach(var e in pendingDensity){e.presentedInformation=density&&density.presentation?density.presentation.CaptureSnapshot():null;Write(e);}pendingDensity.Clear();}
+        void LateUpdate(){if(correctionSequence!=null&&density&&Time.unscaledTime-lastCorrectionTime>=density.timing.correctionGrouping)FinalizeCorrection(Time.unscaledTime);foreach(var e in pendingDensity){e.presentedInformation=density&&density.presentation?density.presentation.CaptureSnapshot():null;Write(e);}pendingDensity.Clear();}
         void Write(HikingResearchEvent e)
         {
             if (density)
             {
-                e.appliedLevels = density.Applied;
-                e.candidateLevels = density.Candidates;
-                e.environmentOverrideSeconds = density.OverrideRemaining(DensityCategory.Environment, Time.unscaledTime);
-                e.trailOverrideSeconds = density.OverrideRemaining(DensityCategory.Trail, Time.unscaledTime);
                 e.adaptationExplanation = density.DecisionExplanation;
                 e.adaptationContext = density.NavigationContext;
             }
             EventCount++;if(!loggingEnabled||writer==null)return;try{writer.WriteLine(JsonUtility.ToJson(e));}catch(Exception ex){Debug.LogError("Research log write failed: "+ex.Message,this);writer.Dispose();writer=null;}
         }
-        void End(){if(ended||SessionId==null)return;ended=true;FinalizeCorrection();LateUpdate();var trail=navigation?navigation.TrailState:null;if(trail&&trail.IsOffTrail)RecordTrail("OFF_TRAIL_SESSION_END",trail.CorridorDistance,trail.OffTrailDuration,trail.WarningDisplayed,trail.NearestEdge);Record("SESSION_END");if(density)density.SetPreferenceSession(null);DecisionHistory.Reset(null);writer?.Dispose();writer=null;}
+        void End(){if(ended||SessionId==null)return;ended=true;FinalizeCorrection(Time.unscaledTime);LateUpdate();var trail=navigation?navigation.TrailState:null;if(trail&&trail.IsOffTrail)RecordTrail("OFF_TRAIL_SESSION_END",trail.CorridorDistance,trail.OffTrailDuration,trail.WarningDisplayed,trail.NearestEdge);Record("SESSION_END");if(density)density.SetPreferenceSession(null);DecisionHistory.Reset(null);writer?.Dispose();writer=null;}
         public string ReadLocalSnapshot(){writer?.Flush();if(string.IsNullOrEmpty(FilePath)||!File.Exists(FilePath))return "";using(var stream=new FileStream(FilePath,FileMode.Open,FileAccess.Read,FileShare.ReadWrite))using(var reader=new StreamReader(stream))return reader.ReadToEnd();}
         void OnApplicationQuit(){End();}void OnDestroy(){End();}
     }

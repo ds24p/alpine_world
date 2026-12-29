@@ -395627,17 +395627,31 @@ MonoBehaviour:
   log: {fileID: 1051717274}
   presentation: {fileID: 1051717278}
   mode: 2
+  timing:
+    enterJunction: 0.5
+    leaveJunction: 2
+    startMoving: 0.5
+    stopMoving: 2
+    automaticCooldown: 3
+    correctionGrouping: 0.65
+  preferenceLearning:
+    configurationId: phase5g3-c-production
+    trailContextWeight: 0.15
+    activityWeight: 0.7
+    fatigueWeight: 0.15
+    similarityExponent: 2
+    regularization: 0.25
+  optimization:
+    configurationId: phase5g3-c-production
+    relevanceWeight: 0.1
+    preferenceWeight: 0.9
   initialLevel: 2
-  manualOverrideSeconds: 45
-  automaticCooldownSeconds: 8
-  contextHoldSeconds: 1.5
-  approachEnterMeters: 35
-  approachExitMeters: 45
+  manualOverrideSeconds: 12
+  expireManualOverrideOnContextChange: 1
   scrollCooldownSeconds: 0.15
   gestureThreshold: 0.8
   gestureQuietSeconds: 0.22
   gestureConfirmationSeconds: 1.5
-  highFatigueThreshold: 4
 --- !u!114 &1051717276
 MonoBehaviour:
   m_ObjectHideFlags: 0

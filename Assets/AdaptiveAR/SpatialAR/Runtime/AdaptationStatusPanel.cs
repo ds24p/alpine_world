@@ -9,7 +9,7 @@ namespace AdaptiveAR.Spatial
         static readonly Color Ink = new Color(.93f, .96f, .95f);
         static readonly Color Secondary = new Color(.75f, .81f, .84f);
         readonly RectTransform root;
-        readonly Text heading, context, environment, trail, latest;
+        readonly Text heading, context, summary, application;
         float nextRefresh;
 
         internal AdaptationStatusPanel(Transform owner)
@@ -19,7 +19,7 @@ namespace AdaptiveAR.Spatial
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 10;
 
-            var card = Surface("Status panel", root, new Vector2(346, 161), MinimalARWidgets.WeatherSurface(.94f));
+            var card = Surface("Status panel", root, new Vector2(346, 140), MinimalARWidgets.WeatherSurface(.94f));
             card.anchorMin = card.anchorMax = card.pivot = Vector2.zero;
             card.anchoredPosition = new Vector2(12, 12);
             heading = Label("Mode", card, 324, 21, 7, 16, Ink);
@@ -28,9 +28,8 @@ namespace AdaptiveAR.Spatial
                 .text = "F7 · Detailed Inspector";
             context = Label("Stable context and confirmed fatigue", card, 324, 17, 26, 13, Secondary);
 
-            environment = Channel(card, "Environment", 0, MinimalARWidgets.EnvironmentSurface(1f));
-            trail = Channel(card, "Trail", 1, MinimalARWidgets.TrailSurface(1f));
-            latest = Label("Latest applied change", card, 324, 34, 121, 13, Ink);
+            summary = Label("Information density", card, 324, 45, 45, 13, Ink);
+            application = Label("Application status", card, 324, 43, 91, 12, Secondary);
             root.gameObject.SetActive(false);
         }
 
@@ -56,14 +55,6 @@ namespace AdaptiveAR.Spatial
             return text;
         }
 
-        static Text Channel(RectTransform card, string name, int slot, Color color)
-        {
-            var panel = Surface(name, card, new Vector2(158, 70), color);
-            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0, 1);
-            panel.anchoredPosition = new Vector2(11 + slot * 166, -45);
-            return Label(name + " density", panel, 142, 64, 3, 12, Ink);
-        }
-
         internal void Hide()
         {
             if (root.gameObject.activeSelf) root.gameObject.SetActive(false);
@@ -86,29 +77,23 @@ namespace AdaptiveAR.Spatial
             string activity = stable.PhysicalActivity == PhysicalActivity.Moving ? "Moving" : "Standing still";
             string fatigue = stable.PerceivedFatigue.HasValue ? $"{stable.PerceivedFatigue}/5" : "Not reported";
             context.text = $"{location}  ·  {activity}  ·  Confirmed fatigue {fatigue}";
-            environment.text = Describe(density, DensityCategory.Environment, adaptive, now);
-            trail.text = Describe(density, DensityCategory.Trail, adaptive, now);
-
-            var entry = density.log ? density.log.DecisionHistory.LatestAppliedChange : null;
-            latest.text = entry.HasValue
-                ? $"<b>{entry.Value.Category} {entry.Value.Previous} → {entry.Value.Next}</b> · {entry.Value.Kind}\n{entry.Value.Reason}"
-                : "Waiting for an applied density change";
-        }
-
-        static string Describe(InformationDensityController density, DensityCategory category, bool adaptive, float now)
-        {
-            var state = density.ApplicationFor(category, now);
-            int rule = density.Candidates.For(category);
-            string text = $"<b>{category}</b> · Applied {state.Applied}\nContext Q {rule}";
-            if (!adaptive) return text;
-
-            string recommendation = density.OptimizationResult == null || density.OptimizationResult.FallbackReason != null
-                ? "D* —" : state.Effective == rule ? $"D* {state.Effective} (= Q)" : $"D* {state.Effective}";
-            text += $"  ·  {recommendation}\nAccepted preferences {density.AdaptiveObservations(category).Count}";
-            if (state.Manual.HasValue && state.OverrideRemaining > 0)
-                return text + $"\nManual override · {Mathf.CeilToInt(state.OverrideRemaining)} s";
-            return text + (state.AppliedSource == "personalized_automatic" ? "\nApplied by personalization" :
-                state.AppliedSource == "manual_correction" ? "\nLast applied by correction" : "");
+            var state = density.ApplicationFor(DensityCategory.Trail, now);
+            var estimate = density.PreferenceEstimateFor(DensityCategory.Trail);
+            string match = estimate.StoredCount > 0 && state.Effective == density.RuleDensity ? " (= Q)" : "";
+            string adaptiveValues = adaptive
+                ? $"  ·  T {estimate.Target:0.###}  ·  D* {density.OptimizationResult?.SelectedLevel.ToString() ?? "—"}{match}\nAccepted observations {estimate.StoredCount}"
+                : "";
+            summary.text = $"<b>Information density {state.Applied}/5</b>\nQ {density.RuleDensity}{adaptiveValues}";
+            string pending = state.Pending.HasValue ? $"Pending {state.Pending}  ·  " : "";
+            string hold = state.OverrideRemaining > 0 ? $"Manual override {Mathf.CeilToInt(state.OverrideRemaining)} s" : state.DecisionReason;
+            if (state.Pending.HasValue && state.CooldownRemaining > 0)
+                pending += $"Cooldown {state.CooldownRemaining:0.0}s  ·  ";
+            string provenance = state.AppliedSource == "personalized_automatic" ? "Personalized application" :
+                state.AppliedSource == "evidence_aligned_with_rule" ? "Rule applied with evidence" : "";
+            string expiry = state.OverrideRemaining <= 0 ? density.OverrideExpirationReason : null;
+            if (expiry != null)
+                provenance = provenance.Length == 0 ? expiry : provenance + " · " + expiry;
+            application.text = pending + (hold ?? "Awaiting policy") + "\n" + provenance;
         }
     }
 }

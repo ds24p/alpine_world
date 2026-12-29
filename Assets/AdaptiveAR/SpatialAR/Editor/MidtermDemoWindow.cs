@@ -54,16 +54,13 @@ namespace AdaptiveAR.SpatialEditor
                 GUILayout.Label(density.mode + " · " + nav.ContextName);
                 if (density.AllowsManualDensity)
                 {
-                    foreach (var category in InformationDensityController.Categories)
-                    {
-                        int current = density.LevelFor(category);
-                        int nextLevel = EditorGUILayout.IntSlider(category.ToString(), current, 1, 5);
-                        if (nextLevel != current) SetLevel(category, nextLevel);
-                    }
+                    int current = density.AppliedDensity;
+                    int nextLevel = EditorGUILayout.IntSlider("Information density", current, 1, 5);
+                    if (nextLevel != current) SetLevel(DensityCategory.Trail, nextLevel);
                 }
             }
             if (GUILayout.Button("Show Game View · maximize")) ShowGameView();
-            GUILayout.Label("WASD · Adaptive only: aim + scroll · hold Z Environment / X Trail\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
+            GUILayout.Label("WASD · Adaptive only: aim + scroll · hold Z or X to adjust shared density\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
             GUILayout.Label("Developer-only controls. Existing navigation, movement and event logging are used.", EditorStyles.miniLabel);
         }
 
@@ -74,8 +71,8 @@ namespace AdaptiveAR.SpatialEditor
             var density = nav.GetComponent<InformationDensityController>();
             if (!density.AllowsManualDensity) return;
             nav.log.DeveloperEventScope = true;
-            density.SetDeveloperLevel(category, level);
-            nav.log.Record("MIDTERM_DEMO_DENSITY", "Explicit presenter control " + category + " L" + level);
+            density.SetDeveloperLevel(level);
+            nav.log.Record("MIDTERM_DEMO_DENSITY", "Explicit presenter control · Information density " + level);
         }
 
         [MenuItem("Adaptive AR/Midterm Demo/Start or restart _F8")]

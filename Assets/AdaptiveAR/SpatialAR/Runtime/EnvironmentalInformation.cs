@@ -29,7 +29,7 @@ namespace AdaptiveAR.Spatial
     }
     [Serializable]public sealed class CategoryExposureCount{public string category;public int visible;}
     [Serializable]public sealed class PresentedInformationSnapshot
-    {public string context; public DensityLevels levels; public int environmentBudget, trailBudget, environmentEligible, environmentRendered, trailEligible, trailRendered; public int selectedDensity;public string[] visibleCategories;public CategoryExposureCount[] counts;public InformationExposure[] annotations;}
+    {public string context; [NonSerialized] public DensityLevels levels; public int environmentBudget, trailBudget, environmentEligible, environmentRendered, trailEligible, trailRendered; public int selectedDensity;public string[] visibleCategories;public CategoryExposureCount[] counts;public InformationExposure[] annotations;}
     /// <summary>Pure category/content rules. Availability and visibility/occlusion are evaluated elsewhere.</summary>
     public static class UnifiedInformationRules
     {

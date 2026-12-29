@@ -39,16 +39,15 @@ namespace AdaptiveAR.Spatial
             text=MinimalARWidgets.Text("Information",panel,new Vector2(436,208),Vector2.zero,30,new Color(.96f,.99f,.98f),TextAnchor.UpperLeft);var shadow=text.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(.01f,.025f,.03f,.85f);shadow.effectDistance=new Vector2(1,-1);panel.gameObject.SetActive(false);return panel;
         }
         public string ContextNow()=>!navigation.Started?"PRE_HIKE":navigation.ModalOpen?"CHECK_IN":navigation.OffTrail?"OFF_TRAIL":navigation.Completed?"ARRIVAL":navigation.ComparisonOpen?"ROUTE_COMPARISON":navigation.context.Current!=null?"JUNCTION_DECISION":navigation.CurrentContext.TrailContext==TrailContext.Junction?"JUNCTION_APPROACH":"CALM_WALKING";
-        float nextRefresh; DensityLevels lastLevels; string lastContext;
+        float nextRefresh; int lastLevel; string lastContext;
         void LateUpdate()
         {
             string context = ContextNow();
             bool walkingVisibilityChanged = walkingPanel &&
                 walkingPanel.gameObject.activeSelf != ShouldShowWalkingGuidance(context);
-            if (Time.unscaledTime < nextRefresh && lastLevels.environment == density.Applied.environment &&
-                lastLevels.trail == density.Applied.trail && lastContext == context &&
+            if (Time.unscaledTime < nextRefresh && lastLevel == density.AppliedDensity && lastContext == context &&
                 !walkingVisibilityChanged && ReprojectVisibleSummits()) return;
-            lastLevels = density.Applied;
+            lastLevel = density.AppliedDensity;
             lastContext = context;
             nextRefresh = Time.unscaledTime + .08f;
             RefreshPresentation();
@@ -101,8 +100,8 @@ namespace AdaptiveAR.Spatial
         public void RefreshPresentation()
         {
             if(!walkingPanel||!viewer)return;exposures.Clear();occupied.Clear();protectedPanels.Clear();RefreshTrailCorridors();PresentationContext=ContextNow();bool setup=!navigation.Started||navigation.ModalOpen;
-            int level = density.Applied.trail;
-            int environmentLevel = density.Applied.environment;
+            int level = density.AppliedDensity;
+            int environmentLevel = density.AppliedDensity;
             int environmentBudget = density.BudgetFor(DensityCategory.Environment);
 
             foreach (var label in routes.Labels)
@@ -233,16 +232,14 @@ namespace AdaptiveAR.Spatial
                 UnifiedInformationRules.LandmarkText(d, 5, distance, out exposure.availableFields);
             }
 
-            var adjustment = density.SelectedCategory ??
-                (Time.unscaledTime < density.ParticipantFeedbackUntil ? density.FeedbackCategory : null);
-            gesturePanel.gameObject.SetActive(!setup && density.AllowsManualDensity && adjustment.HasValue);
-            if (adjustment.HasValue)
+            bool showAdjustment = density.SelectedCategory.HasValue ||
+                Time.unscaledTime < density.ParticipantFeedbackUntil;
+            gesturePanel.gameObject.SetActive(!setup && density.AllowsManualDensity && showAdjustment);
+            if (showAdjustment)
             {
-                var category = adjustment.Value;
-                int applied = density.LevelFor(category);
-                gestureText.text = $"<b>{category}</b>  <color=#FFFFFF>{new string('●', applied)}</color><color=#A6B1B6>{new string('○', 5-applied)}</color>  {applied}/5";
-                gesturePanel.GetComponent<Image>().color = category == DensityCategory.Environment
-                    ? MinimalARWidgets.EnvironmentSurface(.92f) : MinimalARWidgets.TrailSurface(.92f);
+                gestureText.text = Time.unscaledTime < density.ParticipantFeedbackUntil ? density.ParticipantFeedback :
+                    $"Information density {density.AppliedDensity}/5";
+                gesturePanel.GetComponent<Image>().color = MinimalARWidgets.WeatherSurface(.92f);
             }
             Personal(gesturePanel, new Vector2(.5f,.18f));
             if(Time.unscaledTime>=nextExposureLog&&navigation.log.SessionId!=null){nextExposureLog=Time.unscaledTime+.5f;string next=PresentationContext+"|"+environmentLevel+"|"+level+"|"+string.Join(";",exposures.Select(e=>e.id+":"+e.disposition+":"+string.Join(",",e.fields)));if(next!=fingerprint){fingerprint=next;navigation.log.Record("INFORMATION_PRESENTATION_CHANGED");}}
@@ -457,7 +454,7 @@ namespace AdaptiveAR.Spatial
         void Size(RectTransform panel){float depth=Mathf.Max(.1f,Vector3.Dot(panel.position-viewer.transform.position,viewer.transform.forward));float perPixel=2*depth*Mathf.Tan(viewer.fieldOfView*.5f*Mathf.Deg2Rad)/Mathf.Max(1,viewer.pixelHeight);panel.localScale=Vector3.one*perPixel*labelTextPixels/30;Rect rect=ScreenRect(panel);float max=Mathf.Min(maximumLabelWidthPixels,viewer.pixelWidth*.28f);if(rect.width>max)panel.localScale*=max/rect.width;}
         public Rect ScreenRect(RectTransform panel){panel.GetWorldCorners(corners);Vector2 min=Vector2.one*float.PositiveInfinity,max=Vector2.one*float.NegativeInfinity;for(int i=0;i<4;i++){Vector3 p=viewer.WorldToScreenPoint(corners[i]);min=Vector2.Min(min,p);max=Vector2.Max(max,p);}return Rect.MinMaxRect(min.x,min.y,max.x,max.y);}
         InformationExposure Add(string id,InformationCategory category,bool available,InformationDisposition disposition,string reason,string text,string[] fields){var e=new InformationExposure{id=id,category=category.ToString(),available=available,disposition=disposition.ToString(),reason=reason,text=disposition==InformationDisposition.Visible?text:null,fields=disposition==InformationDisposition.Visible?fields.Where(f=>!string.IsNullOrEmpty(f)).ToArray():Array.Empty<string>(),availableFields=fields.Where(f=>!string.IsNullOrEmpty(f)).ToArray(),unavailableFields=Array.Empty<string>(),simulated=true};exposures.Add(e);return e;}
-        public PresentedInformationSnapshot CaptureSnapshot(){var visible=exposures.Where(e=>e.disposition=="Visible").ToArray();return new PresentedInformationSnapshot{selectedDensity=density.Applied.trail,levels=density.Applied,
+        public PresentedInformationSnapshot CaptureSnapshot(){var visible=exposures.Where(e=>e.disposition=="Visible").ToArray();return new PresentedInformationSnapshot{selectedDensity=density.AppliedDensity,levels=density.Applied,
             environmentBudget=density.BudgetFor(DensityCategory.Environment),trailBudget=density.BudgetFor(DensityCategory.Trail),
             environmentEligible=exposures.Count(e=>e.densityCategory=="Environment"&&e.eligible),
             environmentRendered=visible.Count(e=>e.densityCategory=="Environment"&&e.exposureRole=="Optional"),

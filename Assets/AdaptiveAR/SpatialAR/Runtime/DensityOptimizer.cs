@@ -7,7 +7,7 @@ namespace AdaptiveAR.Spatial
     [Serializable]
     public sealed class DensityOptimizationSettings
     {
-        public const string Version = "phase4c-weighted-sum-v1";
+        public const string Version = "phase5g2-unified-weighted-sum-v1";
         public string configurationId = "initial";
         [Min(0)] public double relevanceWeight = .30, preferenceWeight = .70;
 
@@ -38,16 +38,16 @@ namespace AdaptiveAR.Spatial
 
     public readonly struct DensityCandidate
     {
-        public DensityLevels Levels { get; }
+        public int Level { get; }
         public double Relevance { get; }
         public double Preference { get; }
         public double Utility { get; }
         internal double WeightedRelevance { get; }
         internal double WeightedPreference { get; }
 
-        internal DensityCandidate(DensityLevels levels, double relevance, double preference, DensityObjectiveWeights weights)
+        internal DensityCandidate(int level, double relevance, double preference, DensityObjectiveWeights weights)
         {
-            Levels = levels;
+            Level = level;
             Relevance = relevance;
             Preference = preference;
             WeightedRelevance = weights.Relevance * relevance;
@@ -58,22 +58,20 @@ namespace AdaptiveAR.Spatial
 
     public sealed class DensityOptimizationResult
     {
-        public DensityLevels Rule { get; }
-        public double EnvironmentTarget { get; }
-        public double TrailTarget { get; }
+        public int RuleLevel { get; }
+        public double Target { get; }
         public DensityObjectiveWeights Weights { get; }
-        public DensityLevels Selected => Ranking.Count == 0 ? Rule : Ranking[0].Levels;
+        public int SelectedLevel => Ranking.Count == 0 ? RuleLevel : Ranking[0].Level;
         public DensityCandidate? SelectedScore => Ranking.Count == 0 ? (DensityCandidate?)null : Ranking[0];
         public string FallbackReason { get; }
         public string TieBreak { get; }
         public IReadOnlyList<DensityCandidate> Ranking { get; }
 
-        internal DensityOptimizationResult(DensityLevels rule, double environment, double trail, DensityObjectiveWeights weights,
+        internal DensityOptimizationResult(int rule, double target, DensityObjectiveWeights weights,
             string fallback, string tieBreak = null, DensityCandidate[] ranking = null)
         {
-            Rule = rule;
-            EnvironmentTarget = environment;
-            TrailTarget = trail;
+            RuleLevel = rule;
+            Target = target;
             Weights = weights;
             FallbackReason = fallback;
             TieBreak = tieBreak;
@@ -84,24 +82,18 @@ namespace AdaptiveAR.Spatial
     public sealed class DensityOptimizationDiagnostics
     {
         public DensityOptimizationResult Result { get; }
-        public PreferenceEstimate Environment { get; }
-        public PreferenceEstimate Trail { get; }
-        public AdaptiveContextSnapshot Context => Environment.Context;
-        public HikingExperimentMode Mode => HikingExperimentMode.Adaptive;
-        public bool PersonalizationActive => true;
-        public DensityLevels AppliedAtEvaluation { get; }
-        public int? ManualEnvironmentAtEvaluation { get; }
-        public int? ManualTrailAtEvaluation { get; }
+        public PreferenceEstimate Estimate { get; }
+        public AdaptiveContextSnapshot Context => Estimate.Context;
+        public int AppliedDensity { get; }
+        public int? ManualDensity { get; }
 
-        internal DensityOptimizationDiagnostics(DensityOptimizationResult result, PreferenceEstimate environment,
-            PreferenceEstimate trail, DensityLevels applied, int? manualEnvironment, int? manualTrail)
+        internal DensityOptimizationDiagnostics(DensityOptimizationResult result, PreferenceEstimate estimate,
+            int applied, int? manual)
         {
             Result = result;
-            Environment = environment;
-            Trail = trail;
-            AppliedAtEvaluation = applied;
-            ManualEnvironmentAtEvaluation = manualEnvironment;
-            ManualTrailAtEvaluation = manualTrail;
+            Estimate = estimate;
+            AppliedDensity = applied;
+            ManualDensity = manual;
         }
     }
 
@@ -111,20 +103,16 @@ namespace AdaptiveAR.Spatial
         // would not be transitive and could make the ranking depend on input order.
         public const double UtilityTieTolerance = 1e-12;
 
-        public static DensityOptimizationResult Optimize(DensityLevels rule, double environment, double trail,
-            DensityObjectiveWeights weights, string fallback = null)
+        public static DensityOptimizationResult Optimize(int rule, double target, DensityObjectiveWeights weights,
+            string fallback = null)
         {
-            rule = new DensityLevels(rule.environment, rule.trail);
+            rule = Mathf.Clamp(rule, 1, 5);
             if (fallback == null && !weights.Valid) fallback = "Invalid objective weights";
-            if (fallback == null && (!ValidTarget(environment) || !ValidTarget(trail))) fallback = "Invalid personalized target";
-            if (fallback != null) return new DensityOptimizationResult(rule, environment, trail, weights, fallback);
-
-            var ranking = new DensityCandidate[25];
-            int i = 0;
-            for (int e = 1; e <= 5; e++)
-            for (int t = 1; t <= 5; t++)
-                ranking[i++] = new DensityCandidate(new DensityLevels(e, t),
-                    Score(e, t, rule.environment, rule.trail), Score(e, t, environment, trail), weights);
+            if (fallback == null && !ValidTarget(target)) fallback = "Invalid personalized target";
+            if (fallback != null) return new DensityOptimizationResult(rule, target, weights, fallback);
+            var ranking = new DensityCandidate[5];
+            for (int level = 1; level <= 5; level++)
+                ranking[level - 1] = new DensityCandidate(level, Score(level, rule), Score(level, target), weights);
 
             Array.Sort(ranking, (a, b) => b.Utility.CompareTo(a.Utility));
             string tieBreak = null;
@@ -140,28 +128,27 @@ namespace AdaptiveAR.Spatial
                         var first = ranking[0];
                         var second = ranking[1];
                         tieBreak = first.Relevance != second.Relevance ? "Higher contextual relevance" :
-                            first.Levels.environment != second.Levels.environment ? "Lower Environment density" : "Lower Trail density";
+                            "Lower density";
                     }
                 }
                 start = end;
             }
-            return new DensityOptimizationResult(rule, environment, trail, weights, null, tieBreak, ranking);
+            return new DensityOptimizationResult(rule, target, weights, null, tieBreak, ranking);
         }
 
         static readonly IComparer<DensityCandidate> TieOrder = Comparer<DensityCandidate>.Create((a, b) =>
         {
             int comparison = b.Relevance.CompareTo(a.Relevance);
             if (comparison != 0) return comparison;
-            comparison = a.Levels.environment.CompareTo(b.Levels.environment);
-            return comparison != 0 ? comparison : a.Levels.trail.CompareTo(b.Levels.trail);
+            return a.Level.CompareTo(b.Level);
         });
 
         static bool ValidTarget(double level) => level >= 1 && level <= 5;
 
-        static double Score(int environment, int trail, double environmentTarget, double trailTarget)
+        static double Score(int level, double target)
         {
-            double e = environment - environmentTarget, t = trail - trailTarget;
-            return 1 - (e * e + t * t) / 32;
+            double difference = level - target;
+            return 1 - difference * difference / 16;
         }
     }
 }

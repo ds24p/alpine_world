@@ -32,16 +32,9 @@ namespace AdaptiveAR.SpatialEditor
                     density.mode = mode;
                     nav.log.Record("DEVELOPER_MODE_SELECTION", mode.ToString());
                 }
-                foreach (var category in InformationDensityController.Categories)
-                {
-                    int current = density.LevelFor(category);
-                    int next = EditorGUILayout.IntSlider("Active " + category, current, 1, 5);
-                    if (next != current)
-                    {
-                        nav.log.DeveloperEventScope = true;
-                        density.SetDeveloperLevel(category, next);
-                    }
-                }
+                int current = density.AppliedDensity;
+                int next = EditorGUILayout.IntSlider("Information density", current, 1, 5);
+                if (next != current) SetDensity(density, next);
             }
             else level=EditorGUILayout.IntSlider("Scenario density",level,1,5);
             if(density&&EditorApplication.isPlaying){DrawAdaptationInspector(nav,density);reportFatigue=EditorGUILayout.IntSlider("Fatigue (1 none; 5 extreme)",reportFatigue,1,5);if(GUILayout.Button("Submit development check-in")){nav.log.DeveloperEventScope=true;nav.SubmitFatigue(reportFatigue);density.TickPolicy();}foreach(string demo in new[]{"Low fatigue","High fatigue","Junction priority","Off-trail priority"})if(GUILayout.Button("Adaptation · "+demo))RunAdaptationScenario(demo);}
@@ -66,9 +59,8 @@ namespace AdaptiveAR.SpatialEditor
             EditorGUILayout.LabelField("Policy", $"{HikingDensityPolicy.Version} · {density.policy.configurationId}");
             EditorGUILayout.LabelField("Navigation context", density.NavigationContext);
             EditorGUILayout.LabelField("Head-directed category", density.SelectedCategory?.ToString() ?? "None");
-            foreach (var category in InformationDensityController.Categories)
-                EditorGUILayout.LabelField(category + " candidate / applied",
-                    $"{density.Candidates.For(category)} / {density.Applied.For(category)} · budget {density.BudgetFor(category)} · override {density.OverrideRemaining(category, Time.unscaledTime):F1} s");
+            EditorGUILayout.LabelField("Information density",
+                $"Q {density.RuleDensity} / D* {density.RecommendedDensity} / applied {density.AppliedDensity} · override {density.OverrideRemaining(Time.unscaledTime):F1} s");
             var snapshot = density.presentation.CaptureSnapshot();
             EditorGUILayout.LabelField("Environment eligible / rendered", $"{snapshot.environmentEligible} / {snapshot.environmentRendered}");
             EditorGUILayout.LabelField("Supplementary Trail eligible / rendered", $"{snapshot.trailEligible} / {snapshot.trailRendered}");

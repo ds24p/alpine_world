@@ -29,6 +29,7 @@ namespace AdaptiveAR.Spatial
             OverrideDuration = overrideDuration;
             CooldownRemaining = cooldownRemaining;
             CooldownDuration = cooldownDuration;
+            Pending = pending;
         }
     }
 
@@ -40,10 +41,10 @@ namespace AdaptiveAR.Spatial
         internal readonly DensityCategory? Category;
         internal readonly AdaptiveContextSnapshot Context;
         internal readonly int? Previous, Next;
-        internal readonly DensityLevels? Pair;
+        internal readonly int? Recommendation;
 
         internal DensityHistoryEntry(long id, float elapsed, string kind, string reason, string observationId,
-            DensityCategory? category, AdaptiveContextSnapshot context, int? previous, int? next, DensityLevels? pair)
+            DensityCategory? category, AdaptiveContextSnapshot context, int? previous, int? next, int? recommendation)
         {
             Id = id;
             Elapsed = elapsed;
@@ -54,7 +55,7 @@ namespace AdaptiveAR.Spatial
             Context = context;
             Previous = previous;
             Next = next;
-            Pair = pair;
+            Recommendation = recommendation;
         }
     }
 
@@ -63,8 +64,7 @@ namespace AdaptiveAR.Spatial
     {
         internal const int Capacity = 100;
         readonly DensityHistoryEntry[] entries = new DensityHistoryEntry[Capacity];
-        readonly DecisionState environment = new DecisionState();
-        readonly DecisionState trail = new DecisionState();
+        readonly DecisionState state = new DecisionState();
         int start;
         AdaptiveContextSnapshot? lastContext;
         DensityOptimizationResult lastOptimization;
@@ -84,19 +84,18 @@ namespace AdaptiveAR.Spatial
             lastContext = null;
             lastOptimization = null;
             LatestAppliedChange = null;
-            environment.Reset();
-            trail.Reset();
+            state.Reset();
             Revision++;
         }
 
         internal void Add(float elapsed, string kind, AdaptiveContextSnapshot context,
             DensityCategory? category = null, string reason = null, int? previous = null, int? next = null,
-            string observationId = null, DensityLevels? pair = null)
+            string observationId = null, int? recommendation = null)
         {
             if (SessionId == null) return;
             int index = (start + Count) % Capacity;
             entries[index] = new DensityHistoryEntry(++Revision, elapsed, kind, reason, observationId, category,
-                context, previous, next, pair);
+                context, previous, next, recommendation);
             if ((kind == "Density applied" || kind == "Manual correction") &&
                 category.HasValue && previous.HasValue && next.HasValue && previous != next)
                 LatestAppliedChange = entries[index];
@@ -115,7 +114,6 @@ namespace AdaptiveAR.Spatial
 
         internal void ObserveRule(float elapsed, AdaptiveContextSnapshot context, DensityCategory category, int rule)
         {
-            var state = State(category);
             if (state.Rule != rule)
                 Add(elapsed, "Rule recommendation", context, category, previous: state.Rule, next: rule);
             state.Rule = rule;
@@ -125,10 +123,9 @@ namespace AdaptiveAR.Spatial
         {
             var category = decision.densityCategory == nameof(DensityCategory.Environment)
                 ? DensityCategory.Environment : DensityCategory.Trail;
-            var state = State(category);
 
             if (expired)
-                Add(elapsed, "Override expired", context, category, reason: decision.reason);
+                Add(elapsed, "Override expired", context, category, reason: decision.overrideExpirationReason);
             if (decision.accepted)
             {
                 Add(elapsed, "Density applied", context, category,
@@ -148,7 +145,6 @@ namespace AdaptiveAR.Spatial
 
         internal void ObserveEstimate(float elapsed, DensityCategory category, PreferenceEstimate estimate)
         {
-            var state = State(category);
             if (estimate.StoredCount != 0 && estimate.Parameters.HasValue &&
                 PreferenceParameters.Rated(estimate.Context.PerceivedFatigue) && state.PersonalizedTarget != estimate.Target)
                 Add(elapsed, "Personalized target", estimate.Context, category, $"Continuous T {estimate.Target:0.####}");
@@ -161,13 +157,12 @@ namespace AdaptiveAR.Spatial
             if (ReferenceEquals(lastOptimization, result)) return;
             lastOptimization = result;
             if (result.FallbackReason != null)
-                Add(elapsed, "Rule fallback", diagnostics.Context, reason: result.FallbackReason, pair: result.Rule);
+                Add(elapsed, "Rule fallback", diagnostics.Context, reason: result.FallbackReason, recommendation: result.RuleLevel);
             else
                 Add(elapsed, "Optimized recommendation", diagnostics.Context,
-                    reason: result.TieBreak ?? "Highest utility", pair: result.Selected);
+                    reason: result.TieBreak ?? "Highest utility", recommendation: result.SelectedLevel);
         }
 
-        DecisionState State(DensityCategory category) => category == DensityCategory.Environment ? environment : trail;
 
         sealed class DecisionState
         {

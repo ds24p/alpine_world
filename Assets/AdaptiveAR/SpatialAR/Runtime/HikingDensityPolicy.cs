@@ -59,14 +59,16 @@ namespace AdaptiveAR.Spatial
     [Serializable]
     public sealed class HikingDensityPolicy
     {
-        public const string Version = "phase3-rules-v1";
+        public const string Version = "phase5g2-unified-rules-v1";
         [Tooltip("Set a distinct identifier for each experimental configuration.")]
         public string configurationId = "initial";
-        public DensityRule environment = new DensityRule(-1, -1, -2);
-        public DensityRule trail = new DensityRule(1);
+        public DensityRule information = new DensityRule(-1, -1, -2);
+        public DensityRule environment => information;
+        public DensityRule trail => information;
 
-        public DensityRecommendation Evaluate(DensityCategory category, AdaptiveContextSnapshot context) =>
-            (category == DensityCategory.Environment ? environment : trail).Evaluate(context);
+        public DensityRecommendation Evaluate(AdaptiveContextSnapshot context) => information.Evaluate(context);
+
+        public DensityRecommendation Evaluate(DensityCategory category, AdaptiveContextSnapshot context) => Evaluate(context);
     }
 
     [Serializable]
@@ -75,6 +77,7 @@ namespace AdaptiveAR.Spatial
         [Min(0)] public float enterJunction = .5f, leaveJunction = 2f;
         [Min(0)] public float startMoving = .5f, stopMoving = 2f;
         [Min(0)] public float automaticCooldown = 3f;
+        [Min(0)] public float correctionGrouping = .65f;
     }
 
     // Each binary signal has its own pending start time. A return to the stable

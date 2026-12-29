@@ -74,7 +74,7 @@ namespace AdaptiveAR.Spatial
         void SetContent(SpatialRouteLabel v)
         {
             // Preserve full route names. A bounded two-line heading is measured before sizing the card.
-            int level=density?density.Applied.trail:2;bool recommended=navigation&&v.data.edgeId==navigation.RecommendedEdgeId;
+            int level=density?density.AppliedDensity:2;bool recommended=navigation&&v.data.edgeId==navigation.RecommendedEdgeId;
             string branchName=context.Current?.branches.Find(b=>b.edgeId==v.data.edgeId)?.title??v.data.title;
             string text=density?DensityContentRules.Primary(level,recommended,navigation.DestinationName,"Via "+branchName):v.data.title;
             v.title.text=text;
@@ -225,7 +225,7 @@ namespace AdaptiveAR.Spatial
         bool TryPlace(SpatialRouteLabel label)
         {
             Vector3 origin = label.anchor + Vector3.up * .18f;
-            float lift = density && density.Applied.trail >= 3 ? maximumDensityLayoutOffset : maximumLayoutLift;
+            float lift = density && density.AppliedDensity >= 3 ? maximumDensityLayoutOffset : maximumLayoutLift;
             label.suppressionReason = "Overlap";
             for (int attempt = -1; attempt < layoutOffsets.Length; attempt++)
             {

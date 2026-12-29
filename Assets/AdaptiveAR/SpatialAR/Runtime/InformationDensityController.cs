@@ -55,19 +55,20 @@ namespace AdaptiveAR.Spatial
         [Header("Weighted-sum optimization")]
         public DensityOptimizationSettings optimization = new DensityOptimizationSettings();
         [Header("Density and correction")]
-        [SerializeField] DensityLevels initialLevels = new DensityLevels(2, 2);
+        [SerializeField, Range(1, 5)] int initialLevel = 2;
         [SerializeField] DensityBudget environmentBudget = new DensityBudget(1);
         [SerializeField] DensityBudget supplementaryTrailBudget = new DensityBudget(0);
         [Min(0)] public float manualOverrideSeconds = 45;
+        public bool expireManualOverrideOnContextChange;
         public float scrollCooldownSeconds = .15f;
         public float gestureThreshold = .8f, gestureQuietSeconds = .22f, gestureConfirmationSeconds = 1.5f;
-        public static readonly IReadOnlyList<DensityCategory> Categories = System.Array.AsReadOnly(new[] { DensityCategory.Environment, DensityCategory.Trail });
 
-        sealed class CategoryState
+        sealed class AdaptationState
         {
             public int applied, candidate;
             public float overrideUntil, nextDecision;
             public int? manualSelection;
+            public AdaptiveContextSnapshot overrideContext;
             public bool wasOverridden, overrideExpired, evidenceChanged;
             public string observationId;
             public DensityRecommendation recommendation;
@@ -80,29 +81,31 @@ namespace AdaptiveAR.Spatial
                 string configurationId, float trail, float activity, float fatigue, float exponent, float regularization) preferenceKey;
         }
         readonly PreferenceMemory preferenceMemory = new PreferenceMemory();
-        readonly CategoryState environment = new CategoryState();
-        readonly CategoryState trail = new CategoryState();
-        CategoryState State(DensityCategory category) => category == DensityCategory.Environment ? environment : trail;
-        public DensityLevels Applied => new DensityLevels(environment.applied, trail.applied);
-        public DensityLevels Candidates => new DensityLevels(environment.candidate, trail.candidate);
-        public int LevelFor(DensityCategory category) => State(category).applied;
+        readonly AdaptationState state = new AdaptationState();
+        public int AppliedDensity => state.applied;
+        public string AppliedSource => state.appliedSource;
+        public int RuleDensity => state.candidate;
+        public int RecommendedDensity => OptimizationResult?.SelectedLevel ?? RuleDensity;
+        public DensityLevels Applied => new DensityLevels(AppliedDensity, AppliedDensity);
+        public DensityLevels Candidates => new DensityLevels(RuleDensity, RuleDensity);
+        public int LevelFor(DensityCategory category) => AppliedDensity;
         internal DensityApplicationSnapshot ApplicationFor(DensityCategory category, float now)
         {
-            var state = State(category);
-            return new DensityApplicationSnapshot(state.applied, EffectiveRecommendation.For(category),
+            return new DensityApplicationSnapshot(AppliedDensity, RecommendedDensity,
                 state.appliedSource, state.appliedReason, state.appliedTrigger, state.appliedAt,
                 state.recommendationSource, state.decisionReason, ManualSelectionFor(category, now),
                 OverrideRemaining(category, now), state.overrideDuration, CooldownRemaining(category, now),
                 timing.automaticCooldown, PendingRecommendationFor(category));
         }
-        public float OverrideRemaining(DensityCategory category, float now) =>
-            Mathf.Max(0f, State(category).overrideUntil - now);
+        public float OverrideRemaining(float now) => Mathf.Max(0f, state.overrideUntil - now);
+        public float OverrideRemaining(DensityCategory category, float now) => OverrideRemaining(now);
         public int BudgetFor(DensityCategory category) =>
             (category == DensityCategory.Environment ? environmentBudget : supplementaryTrailBudget).At(LevelFor(category));
         public string DecisionExplanation { get; private set; } = "Awaiting initial self-report";
         public string NavigationContext { get; private set; } = "PRE_HIKE";
         public string Feedback { get; private set; }
         public string ParticipantFeedback { get; private set; }
+        public string OverrideExpirationReason { get; private set; }
         public DensityCategory? FeedbackCategory { get; private set; }
         public float ParticipantFeedbackUntil { get; private set; }
         public bool AllowsManualDensity => mode == HikingExperimentMode.Adaptive;
@@ -119,7 +122,7 @@ namespace AdaptiveAR.Spatial
 
         void OnValidate()
         {
-            initialLevels = new DensityLevels(initialLevels.environment, initialLevels.trail);
+            initialLevel = Mathf.Clamp(initialLevel, 1, 5);
             environmentBudget?.Validate();
             supplementaryTrailBudget?.Validate();
         }
@@ -130,13 +133,9 @@ namespace AdaptiveAR.Spatial
             sessionWeights = optimization.Capture();
             if (mode != HikingExperimentMode.Adaptive) mode = HikingExperimentMode.Automatic;
             input = GetComponent<ARInputRouter>();
-            foreach (var category in Categories)
-            {
-                var state = State(category);
-                state.applied = initialLevels.For(category);
-                state.recommendation = policy.Evaluate(category, StabilizedContext);
-                state.candidate = state.recommendation.level;
-            }
+            state.applied = initialLevel;
+            state.recommendation = policy.Evaluate(StabilizedContext);
+            state.candidate = state.recommendation.level;
         }
 
         void Update()
@@ -164,7 +163,7 @@ namespace AdaptiveAR.Spatial
                 ? (input.PointerHudTarget() == UnifiedInformationPresenter.HudPanel.Navigation ? (DensityCategory?)DensityCategory.Trail : null)
                 : Application.isFocused && input ? input.ResolveDensityTarget() : null;
             if (transition || hud && !target.HasValue) ResetGesture();
-            log?.EndCorrectionIfCategoryChanged(target);
+            log?.EndCorrectionIfCategoryChanged(target.HasValue ? DensityCategory.Trail : (DensityCategory?)null);
             SelectedCategory = now - lastGestureInput < gestureQuietSeconds ? burstCategory : target;
             float scroll = Mouse.current == null || hud && input.PointerOverInspector
                 ? 0f : NormalizeWheel(Mouse.current.scroll.ReadValue().y);
@@ -213,7 +212,7 @@ namespace AdaptiveAR.Spatial
                 burstCategory = target;
                 burstSource = source;
             }
-            log?.EndCorrectionIfCategoryChanged(target);
+            log?.EndCorrectionIfCategoryChanged(target.HasValue ? DensityCategory.Trail : (DensityCategory?)null);
             lastGestureInput = now;
             SelectedCategory = burstCategory;
             if (!burstCategory.HasValue || gestureLatched || now < nextScroll)
@@ -237,13 +236,12 @@ namespace AdaptiveAR.Spatial
         public bool ManualStep(DensityCategory category, int direction, float now, string source)
         {
             if (!AllowsManualDensity) return false;
-            var state = State(category);
             int previous = state.applied;
             int next = Mathf.Clamp(previous + Math.Sign(direction), 1, 5);
             if (next == previous)
             {
                 Feedback = "Density limit";
-                log?.RecordDensityInteraction(category, previous, previous, false, source, Feedback);
+                log?.RecordDensityInteraction(DensityCategory.Trail, previous, previous, false, source, Feedback);
                 return false;
             }
 
@@ -251,35 +249,39 @@ namespace AdaptiveAR.Spatial
             state.overrideUntil = now + manualOverrideSeconds;
             state.overrideDuration = manualOverrideSeconds;
             state.manualSelection = next;
+            state.overrideContext = StabilizedContext;
+            OverrideExpirationReason = null;
             state.wasOverridden = manualOverrideSeconds > 0;
             state.overrideExpired = false;
             Apply(category, next, "manual_correction", "Manual density step", "explicit_input", now);
-            ParticipantFeedback = category + " " + LevelIndicator(next);
             FeedbackCategory = category;
-            ParticipantFeedbackUntil = now + gestureConfirmationSeconds;
-            Feedback = ParticipantFeedback;
-            log?.RecordDensityInteraction(category, previous, next, true, source, "Manual density step", now, renewedOverride);
+            ShowParticipantFeedback("Information density " + LevelIndicator(next), now);
+            log?.RecordDensityInteraction(DensityCategory.Trail, previous, next, true, source, "Manual density step", now, renewedOverride);
             return true;
+        }
+
+        void ShowParticipantFeedback(string message, float now)
+        {
+            ParticipantFeedback = Feedback = message;
+            ParticipantFeedbackUntil = now + gestureConfirmationSeconds;
         }
 
         static string LevelIndicator(int level) => new string('●', level) + new string('○', 5 - level) + "   " + level + "/5";
 
         void Apply(DensityCategory category, int level, string source, string reason, string trigger, float now)
         {
-            var state = State(category);
             int previous = state.applied;
             state.applied = Mathf.Clamp(level, 1, 5);
             state.appliedSource = source;
             state.appliedReason = reason;
             state.appliedTrigger = trigger;
             state.appliedAt = now;
-            if (previous != state.applied) CategoryChanged?.Invoke(category, previous, state.applied);
+            if (previous != state.applied) CategoryChanged?.Invoke(DensityCategory.Trail, previous, state.applied);
         }
 
 #if UNITY_EDITOR
         public void SetDeveloperLevel(DensityCategory category, int level)
         {
-            var state = State(category);
             int previous = state.applied;
             state.overrideUntil = Time.unscaledTime + manualOverrideSeconds;
             state.overrideDuration = manualOverrideSeconds;
@@ -292,33 +294,28 @@ namespace AdaptiveAR.Spatial
 
         public void ResumeDeveloperPolicy()
         {
-            foreach (var category in Categories)
-            {
-                var state = State(category);
-                state.overrideUntil = 0;
-                state.nextDecision = 0;
-            }
+            state.overrideUntil = 0;
+            state.nextDecision = 0;
             TickPolicy();
         }
 
         // Historical scenarios explicitly set both channels to the same starting value.
         public void SetDeveloperLevel(int level)
         {
-            foreach (var category in Categories) SetDeveloperLevel(category, level);
+            SetDeveloperLevel(DensityCategory.Trail, level);
         }
 
 #endif
         // Compatibility entry points for the historical single-channel validation probes.
         public void ManualStep(int direction) => ManualStep(DensityCategory.Trail, direction, Time.unscaledTime, "developer");
         public bool ProcessScroll(float delta, float now) => ProcessScroll(delta, now, DensityCategory.Trail);
-        public int Level => Applied.trail;
-        public int CandidateDensity => Candidates.trail;
-        public float OverrideUntil => trail.overrideUntil;
+        public int Level => AppliedDensity;
+        public int CandidateDensity => RuleDensity;
+        public float OverrideUntil => state.overrideUntil;
         public bool OverrideActive => OverrideRemaining(DensityCategory.Trail, Time.unscaledTime) > 0;
 
         public PreferenceEstimate PreferenceEstimateFor(DensityCategory category)
         {
-            var state = State(category);
             if (state.preferenceEstimate != null && state.preferenceKey.mode == mode) return state.preferenceEstimate;
             return PreferenceEstimate.Neutral(StabilizedContext, Candidates.For(category), 0,
                 mode == HikingExperimentMode.Adaptive ? "Awaiting estimate" : "Automatic mode");
@@ -328,11 +325,10 @@ namespace AdaptiveAR.Spatial
             mode == HikingExperimentMode.Adaptive ? preferenceMemory.SessionId : null;
 
         internal System.Collections.Generic.IReadOnlyList<PreferenceObservation> AdaptiveObservations(DensityCategory category) =>
-            AdaptivePreferenceSessionId != null ? preferenceMemory.For(category) : System.Array.Empty<PreferenceObservation>();
+            AdaptivePreferenceSessionId != null ? preferenceMemory.Observations : System.Array.Empty<PreferenceObservation>();
 
         internal PreferenceEstimate CachedAdaptiveEstimate(DensityCategory category)
         {
-            var state = State(category);
             return AdaptivePreferenceSessionId != null && state.preferenceKey.mode == HikingExperimentMode.Adaptive
                 ? state.preferenceEstimate : null;
         }
@@ -343,121 +339,99 @@ namespace AdaptiveAR.Spatial
             log?.DecisionHistory.Reset(sessionId);
             sessionWeights = optimization.Capture();
             optimizationResult = null;
-            optimizationDiagnostics = null;
-            lastEnvironmentEstimate = lastTrailEstimate = null;
+            lastEstimate = null;
             stabilizer.Reset();
             DetectedContext = default;
             ResetGesture();
             nextScroll = 0;
-            foreach (var category in Categories)
-            {
-                var state = State(category);
-                state.overrideUntil = state.nextDecision = 0;
-                state.manualSelection = null;
-                state.wasOverridden = state.overrideExpired = state.evidenceChanged = false;
-                state.observationId = state.decisionReason = null;
-                state.recommendationSource = state.appliedSource = state.appliedReason = state.appliedTrigger = null;
-                state.appliedAt = null;
-                state.overrideDuration = 0f;
-                state.preferenceEstimate = null;
-                state.recommendation = policy.Evaluate(category, StabilizedContext);
-                state.candidate = state.recommendation.level;
-                if (sessionId != null)
-                    Apply(category, initialLevels.For(category), "initial", "Configured session start", null, Time.unscaledTime);
-            }
+            SelectedCategory = null;
+            FeedbackCategory = null;
+            ParticipantFeedback = Feedback = OverrideExpirationReason = null;
+            ParticipantFeedbackUntil = 0;
+            state.overrideUntil = state.nextDecision = 0;
+            state.manualSelection = null;
+            state.wasOverridden = state.overrideExpired = state.evidenceChanged = false;
+            state.observationId = state.decisionReason = null;
+            state.recommendationSource = state.appliedSource = state.appliedReason = state.appliedTrigger = null;
+            state.appliedAt = null;
+            state.overrideDuration = 0f;
+            state.preferenceEstimate = null;
+            state.recommendation = policy.Evaluate(StabilizedContext);
+            state.candidate = state.recommendation.level;
+            DecisionExplanation = "Awaiting initial self-report";
+            if (sessionId != null)
+                Apply(DensityCategory.Trail, initialLevel, "initial", "Configured session start", null, Time.unscaledTime);
         }
 
         bool evaluatingContext;
 
-        internal void ObserveFinalizedCorrection(HikingResearchEvent observation)
+        internal void ObserveFinalizedCorrection(HikingResearchEvent observation, float now)
         {
             string rejection = preferenceMemory.TryRemember(observation, mode);
             log?.RecordPreferenceObservation(observation, rejection,
                 mode == HikingExperimentMode.Adaptive ? preferenceMemory.Count : 0);
             if (rejection != null) return;
-            var state = State((DensityCategory)Enum.Parse(typeof(DensityCategory), observation.densityCategory));
             state.observationId = observation.observationId;
             state.evidenceChanged = true;
+            ShowParticipantFeedback("Preference saved · " + observation.newDensity + "/5", now);
             if (!evaluatingContext) RefreshPreferenceEstimates();
         }
 
         void RefreshPreferenceEstimates()
         {
             bool adaptive = mode == HikingExperimentMode.Adaptive;
-            foreach (var category in Categories)
-            {
-                var state = State(category);
-                var observations = adaptive ? preferenceMemory.For(category) : null;
-                var settings = preferenceLearning;
-                var key = (mode, StabilizedContext, state.candidate, observations?.Count ?? 0,
-                    settings.configurationId, settings.trailContextWeight, settings.activityWeight, settings.fatigueWeight,
-                    settings.similarityExponent, settings.regularization);
-                if (state.preferenceEstimate != null && state.preferenceKey.Equals(key)) continue;
-                state.preferenceKey = key;
-                state.preferenceEstimate = !adaptive
-                    ? PreferenceEstimate.Neutral(StabilizedContext, state.candidate, 0, "Automatic mode")
-                    : settings.TryNormalize(out var parameters)
-                        ? ContextWeightedResidual.Estimate(StabilizedContext, state.candidate, observations, parameters)
-                        : PreferenceEstimate.Neutral(StabilizedContext, state.candidate, observations.Count, "Invalid learning configuration");
-                if (adaptive) log?.RecordPreferenceEstimate(category, state.preferenceEstimate, settings);
-            }
+            var observations = preferenceMemory.Observations;
+            var settings = preferenceLearning;
+            var key = (mode, StabilizedContext, RuleDensity, adaptive ? observations.Count : 0,
+                settings.configurationId, settings.trailContextWeight, settings.activityWeight, settings.fatigueWeight,
+                settings.similarityExponent, settings.regularization);
+            if (state.preferenceEstimate != null && state.preferenceKey.Equals(key)) return;
+            state.preferenceKey = key;
+            state.preferenceEstimate = !adaptive
+                ? PreferenceEstimate.Neutral(StabilizedContext, RuleDensity, 0, "Automatic mode")
+                : settings.TryNormalize(out var parameters)
+                    ? ContextWeightedResidual.Estimate(StabilizedContext, RuleDensity, observations, parameters)
+                    : PreferenceEstimate.Neutral(StabilizedContext, RuleDensity, observations.Count, "Invalid learning configuration");
+            if (adaptive) log?.RecordPreferenceEstimate(DensityCategory.Trail, state.preferenceEstimate, settings);
             RefreshOptimization();
         }
 
         DensityObjectiveWeights sessionWeights;
         DensityOptimizationResult optimizationResult;
-        DensityOptimizationDiagnostics optimizationDiagnostics;
-        PreferenceEstimate lastEnvironmentEstimate, lastTrailEstimate;
+        PreferenceEstimate lastEstimate;
 
         public DensityOptimizationResult OptimizationResult => mode == HikingExperimentMode.Adaptive ? optimizationResult : null;
-        public DensityOptimizationDiagnostics OptimizationResultDiagnostics =>
-            mode == HikingExperimentMode.Adaptive ? optimizationDiagnostics : null;
-        public DensityLevels EffectiveRecommendation => OptimizationResult?.Selected ?? Candidates;
         public string ApplicationFallback => OptimizationResult?.FallbackReason ??
-            (mode == HikingExperimentMode.Adaptive && environment.preferenceEstimate?.StoredCount == 0 &&
-                trail.preferenceEstimate?.StoredCount == 0 ? "No eligible preference observations" : null);
-        public int? PendingRecommendationFor(DensityCategory category)
-        {
-            int target = EffectiveRecommendation.For(category);
-            return target != LevelFor(category) ? target : (int?)null;
-        }
+            (mode == HikingExperimentMode.Adaptive && state.preferenceEstimate?.StoredCount == 0 ? "No eligible preference observations" : null);
+        public int? PendingRecommendation => RecommendedDensity != AppliedDensity ? RecommendedDensity : (int?)null;
+        public int? PendingRecommendationFor(DensityCategory category) => PendingRecommendation;
         public float CooldownRemaining(DensityCategory category, float now) =>
-            Mathf.Max(0, State(category).nextDecision - now);
-        internal string LastPreferenceObservationFor(DensityCategory category) => State(category).observationId;
+            Mathf.Max(0, state.nextDecision - now);
+        internal string LastPreferenceObservationFor(DensityCategory category) => state.observationId;
         public DensityObjectiveWeights SessionObjectiveWeights => sessionWeights;
         public int? ManualSelectionFor(DensityCategory category, float now) =>
-            OverrideRemaining(category, now) > 0 ? State(category).manualSelection : null;
+            OverrideRemaining(category, now) > 0 ? state.manualSelection : null;
 
         void RefreshOptimization()
         {
             if (mode != HikingExperimentMode.Adaptive)
             {
                 optimizationResult = null;
-                optimizationDiagnostics = null;
-                lastEnvironmentEstimate = lastTrailEstimate = null;
+                lastEstimate = null;
                 return;
             }
 
-            var e = environment.preferenceEstimate;
-            var t = trail.preferenceEstimate;
-            if (ReferenceEquals(e, lastEnvironmentEstimate) && ReferenceEquals(t, lastTrailEstimate)) return;
-            lastEnvironmentEstimate = e;
-            lastTrailEstimate = t;
+            var estimate = state.preferenceEstimate;
+            if (ReferenceEquals(estimate, lastEstimate)) return;
+            lastEstimate = estimate;
             string fallback = !StabilizedContext.PerceivedFatigue.HasValue ? "Fatigue unset" :
-                e.Status == "Invalid learning configuration" || t.Status == "Invalid learning configuration"
-                    ? "Invalid learning configuration" : !sessionWeights.Valid ? "Invalid objective weights" : null;
+                estimate.Status == "Invalid learning configuration" ? "Invalid learning configuration" :
+                !sessionWeights.Valid ? "Invalid objective weights" : null;
 
-            // Changing the evidence or context can warrant a new diagnostic event
-            // while the actual score table remains identical.
-            var rule = Candidates;
-            if (optimizationResult == null || optimizationResult.Rule.environment != rule.environment ||
-                optimizationResult.Rule.trail != rule.trail || optimizationResult.EnvironmentTarget != e.Target ||
-                optimizationResult.TrailTarget != t.Target || optimizationResult.FallbackReason != fallback)
-                optimizationResult = DensityOptimizer.Optimize(rule, e.Target, t.Target, sessionWeights, fallback);
-            float now = Time.unscaledTime;
-            optimizationDiagnostics = new DensityOptimizationDiagnostics(optimizationResult, e, t, Applied,
-                ManualSelectionFor(DensityCategory.Environment, now), ManualSelectionFor(DensityCategory.Trail, now));
-            log?.RecordOptimization(optimizationDiagnostics);
+            optimizationResult = DensityOptimizer.Optimize(RuleDensity, estimate.Target, sessionWeights, fallback);
+            var diagnostics = new DensityOptimizationDiagnostics(optimizationResult, estimate, AppliedDensity,
+                ManualSelectionFor(DensityCategory.Trail, Time.unscaledTime));
+            log?.RecordOptimization(diagnostics);
         }
 
         readonly AdaptationContextStabilizer stabilizer = new AdaptationContextStabilizer();
@@ -468,7 +442,7 @@ namespace AdaptiveAR.Spatial
             stabilizer.JunctionRemaining(DetectedContext.TrailContext, timing, now);
         internal float? ActivityStabilizationRemaining(float now) =>
             stabilizer.ActivityRemaining(DetectedContext.PhysicalActivity, timing, now);
-        public DensityRecommendation RecommendationFor(DensityCategory category) => State(category).recommendation;
+        public DensityRecommendation RecommendationFor(DensityCategory category) => state.recommendation;
 
         public void TickPolicy()
         {
@@ -491,56 +465,43 @@ namespace AdaptiveAR.Spatial
             evaluatingContext = true;
             try { log?.UpdateCorrectionContext(detected, StabilizedContext, ContextStable, now); }
             finally { evaluatingContext = false; }
-            var previousEnvironmentRule = environment.recommendation;
-            var previousTrailRule = trail.recommendation;
-            var previousTarget = EffectiveRecommendation;
+            const DensityCategory category = DensityCategory.Trail;
+            var previousRule = state.recommendation;
             var previousOptimization = OptimizationResult;
-            foreach (var category in Categories)
-            {
-                var state = State(category);
-                int previousRule = state.candidate;
-                state.recommendation = policy.Evaluate(category, StabilizedContext);
-                state.candidate = state.recommendation.level;
-                if (state.candidate != previousRule || state.decisionReason == null)
-                    log?.ObserveApplicationRule(StabilizedContext, category, state.candidate);
-            }
+            state.recommendation = policy.Evaluate(StabilizedContext);
+            state.candidate = state.recommendation.level;
+            bool ruleChanged = !previousRule.Equals(state.recommendation);
+            if (ruleChanged || state.decisionReason == null)
+                log?.ObserveApplicationRule(StabilizedContext, category, RuleDensity);
 
-            // Build both recommendations from the same stabilized context before
-            // independently applying each component through its existing gates.
             RefreshPreferenceEstimates();
-            var effective = EffectiveRecommendation;
             bool contextChanged = !previousContext.Equals(StabilizedContext);
             bool detailsChanged = !ReferenceEquals(previousOptimization, OptimizationResult);
-            bool explanationChanged = false;
-            foreach (var category in Categories)
-            {
-                var state = State(category);
-                bool policyChanged = !state.recommendation.Equals(category == DensityCategory.Environment ?
-                    previousEnvironmentRule : previousTrailRule);
-                explanationChanged |= ApplyRecommendation(category, effective.For(category), now, fatigueChanged,
-                    contextChanged, policyChanged || detailsChanged || previousTarget.For(category) != effective.For(category));
-            }
-            if (explanationChanged)
-                DecisionExplanation = $"Environment {environment.recommendation} → {effective.environment} · {environment.decisionReason}\n" +
-                    $"Trail {trail.recommendation} → {effective.trail} · {trail.decisionReason}";
+            if (ApplyRecommendation(category, RecommendedDensity, now, fatigueChanged,
+                contextChanged, ruleChanged || detailsChanged))
+                DecisionExplanation = $"Information density {state.recommendation} → {RecommendedDensity} · {state.decisionReason}";
         }
 
         bool ApplyRecommendation(DensityCategory category, int target, float now, bool fatigueChanged,
             bool contextChanged, bool recommendationChanged)
         {
-            var state = State(category);
-            bool overridden = OverrideRemaining(category, now) > 0;
+            bool scopeEnded = expireManualOverrideOnContextChange && ContextStable && state.manualSelection.HasValue &&
+                OverrideRemaining(now) > 0 && !state.overrideContext.Equals(StabilizedContext);
+            if (scopeEnded) state.overrideUntil = now;
+            bool overridden = OverrideRemaining(now) > 0;
             bool justExpired = state.wasOverridden && !overridden;
+            if (justExpired) OverrideExpirationReason = scopeEnded ? "Stabilized context changed" : "Timer elapsed";
             state.wasOverridden = overridden;
             state.overrideExpired |= justExpired;
             bool different = state.applied != target;
             bool cooldown = !fatigueChanged && now < state.nextDecision;
             string reason = !different ? (ContextStable ? "Already at recommendation" : "Context stabilizing") :
-                overridden ? "Manual override" : cooldown ? "Automatic cooldown" : "Recommendation applied";
-            bool applied = different && !overridden && !cooldown;
-            string source = mode == HikingExperimentMode.Adaptive && ApplicationFallback == null &&
-                state.preferenceEstimate.EffectiveWeight > 0
-                ? "personalized_automatic" : "rule_based_automatic";
+                overridden ? "Manual override" : !ContextStable ? "Context stabilizing" :
+                cooldown ? "Automatic cooldown" : "Recommendation applied";
+            bool applied = different && !overridden && !cooldown && ContextStable;
+            string source = target != RuleDensity ? "personalized_automatic" :
+                mode == HikingExperimentMode.Adaptive && state.preferenceEstimate.EffectiveWeight > 0 &&
+                ApplicationFallback == null ? "evidence_aligned_with_rule" : "rule_based_automatic";
             string trigger = fatigueChanged ? "confirmed_fatigue" : state.overrideExpired ? "override_expiration" :
                 contextChanged ? "context_transition" : state.evidenceChanged ? "finalized_observation" :
                 mode == HikingExperimentMode.Adaptive && ApplicationFallback != null ? "rule_based_fallback" : "policy_evaluation";
@@ -548,6 +509,8 @@ namespace AdaptiveAR.Spatial
             if (applied)
             {
                 Apply(category, target, source, reason, trigger, now);
+                if (source == "personalized_automatic")
+                    ShowParticipantFeedback("Personalized density · " + target + "/5", now);
                 state.nextDecision = now + timing.automaticCooldown;
             }
             bool decisionChanged = recommendationChanged || reason != state.decisionReason || justExpired || state.evidenceChanged;

@@ -37,11 +37,11 @@ namespace AdaptiveAR.Spatial
             const float DetailHeight = 146f;
             readonly InformationDensityController density;
             readonly RectTransform adaptiveContent, history;
-            readonly InspectorControl environment, trail, older, newer, observationButton;
+            readonly InspectorControl older, newer, observationButton;
             readonly Text automaticMessage, pending, latest, summary, current, estimateStatus, detail;
-            DensityCategory selected;
+            const DensityCategory selected = DensityCategory.Trail;
             string session, expandedId, displayedId, pendingCategory;
-            int index, previousCount, previousEnvironmentCount = -1, previousTrailCount = -1;
+            int index, previousCount;
             PreferenceEstimate displayedEstimate;
             bool summaryDirty = true, rowDirty = true;
 
@@ -55,8 +55,6 @@ namespace AdaptiveAR.Spatial
                 automaticMessage = Wrapped(Root, "Preference learning is disabled in Automatic Mode. Information density is determined by the context-aware rule-based policy.", 30f, 72f);
 
                 adaptiveContent = Box(Root, "Adaptive diagnostics", 0f, 1f, 0f, AdaptiveHeight);
-                environment = new InspectorControl(adaptiveContent, "Select Environment", 0f, .5f, 25f, 24f);
-                trail = new InspectorControl(adaptiveContent, "Select Trail", .5f, 1f, 25f, 24f);
                 current = Wrapped(adaptiveContent, "", 52f, 29f);
                 current.color = Ink;
                 pending = Label(adaptiveContent, "", 81f, 16f, 12, Secondary);
@@ -83,21 +81,11 @@ namespace AdaptiveAR.Spatial
 
                 var liveSession = density.AdaptivePreferenceSessionId;
                 if (session != liveSession) Reset(liveSession);
-                int environmentCount = density.AdaptiveObservations(DensityCategory.Environment).Count;
-                int trailCount = density.AdaptiveObservations(DensityCategory.Trail).Count;
-                if (environmentCount != previousEnvironmentCount || trailCount != previousTrailCount || summaryDirty)
-                {
-                    environment.Show($"Environment  {environmentCount}", selected == DensityCategory.Environment, EnvironmentAccent);
-                    trail.Show($"Trail  {trailCount}", selected == DensityCategory.Trail, TrailAccent);
-                    previousEnvironmentCount = environmentCount;
-                    previousTrailCount = trailCount;
-                }
-
                 string category = session == null ? null : density.log?.PendingAdaptiveCorrectionCategory(session);
                 if (pendingCategory != category)
                 {
                     pendingCategory = category;
-                    pending.text = category == null ? "" : $"Correction group pending · {category}";
+                    pending.text = category == null ? "" : "Correction group pending";
                 }
 
                 var observations = density.AdaptiveObservations(selected);
@@ -105,7 +93,7 @@ namespace AdaptiveAR.Spatial
                 bool estimateChanged = !ReferenceEquals(displayedEstimate, estimate);
                 if (summaryDirty || estimateChanged)
                 {
-                    ShowSummary(estimate, environmentCount + trailCount, observations.Count);
+                    ShowSummary(estimate, observations.Count, observations.Count);
                     displayedEstimate = estimate;
                     summaryDirty = false;
                 }
@@ -115,7 +103,7 @@ namespace AdaptiveAR.Spatial
                 {
                     if (index >= previousCount - 1) index = count - 1;
                     previousCount = count;
-                    latest.text = count == 0 ? "" : $"Latest accepted · {selected} · r {Signed(observations[count - 1].Residual)}";
+                    latest.text = count == 0 ? "" : $"Latest accepted · r {Signed(observations[count - 1].Residual)}";
                     rowDirty = true;
                 }
 
@@ -213,9 +201,7 @@ namespace AdaptiveAR.Spatial
             internal bool Click(Vector2 point)
             {
                 if (!adaptiveContent.gameObject.activeInHierarchy) return false;
-                if (environment.Contains(point)) Select(DensityCategory.Environment);
-                else if (trail.Contains(point)) Select(DensityCategory.Trail);
-                else if (older.Contains(point) && index > 0) { index--; expandedId = null; }
+                if (older.Contains(point) && index > 0) { index--; expandedId = null; }
                 else if (newer.Contains(point) && index < previousCount - 1) { index++; expandedId = null; }
                 else if (observationButton.Contains(point) && displayedId != null)
                     expandedId = expandedId == displayedId ? null : displayedId;
@@ -224,9 +210,8 @@ namespace AdaptiveAR.Spatial
                 return true;
             }
 
-            void Select(DensityCategory category)
+            void ResetSelection()
             {
-                selected = category;
                 index = int.MaxValue;
                 previousCount = -1;
                 expandedId = displayedId = null;
@@ -239,7 +224,7 @@ namespace AdaptiveAR.Spatial
                 displayedEstimate = null;
                 pendingCategory = null;
                 pending.text = latest.text = detail.text = "";
-                Select(DensityCategory.Environment);
+                ResetSelection();
             }
 
             static string EmptyMessage(int total, int stored) => total == 0

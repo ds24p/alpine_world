@@ -7,182 +7,123 @@ namespace AdaptiveAR.SpatialValidation
 {
     public static class PersonalizedApplicationChecks
     {
+        static readonly AdaptiveContextSnapshot Moving =
+            new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.Moving, 2);
+        static readonly AdaptiveContextSnapshot Standing =
+            new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.StandingStill, 2);
         static readonly DensityCategory Environment = DensityCategory.Environment;
         static readonly DensityCategory Trail = DensityCategory.Trail;
-        static readonly AdaptiveContextSnapshot Rated = new AdaptiveContextSnapshot(TrailContext.Junction, PhysicalActivity.Moving, 3);
-        static readonly AdaptiveContextSnapshot Tired = new AdaptiveContextSnapshot(TrailContext.Junction, PhysicalActivity.Moving, 4);
-
-        static bool Pair(DensityLevels value, int environment, int trail) =>
-            value.environment == environment && value.trail == trail;
-        static bool Near(double a, double b) => Math.Abs(a - b) < 1e-6;
 
         public static void Run(Action<string, bool> check)
         {
-            foreach (var mode in new[] { HikingExperimentMode.Automatic, HikingExperimentMode.Adaptive })
-                InSession(mode, (d, log) => CheckMode(check, d, log, mode));
-            InSession(HikingExperimentMode.Adaptive, (d, log) => CheckCooldown(check, d, log));
-            InSession(HikingExperimentMode.Adaptive, (d, log) => CheckFeedback(check, d, log));
-            InSession(HikingExperimentMode.Adaptive, (d, log) =>
+            WithSession(HikingExperimentMode.Adaptive, (density, log) => CheckAdaptive(check, density, log));
+            WithSession(HikingExperimentMode.Adaptive, (density, log) => CheckContextScopedOverride(check, density, log));
+            WithSession(HikingExperimentMode.Adaptive, (density, log) =>
+                check("A fresh session clears preference, override, recommendation state, and applied level",
+                    density.AppliedDensity == 2 && density.OverrideRemaining(59) == 0 &&
+                    density.PreferenceEstimateFor(Trail).StoredCount == 0 && density.OptimizationResult == null));
+            WithSession(HikingExperimentMode.Automatic, (density, log) =>
             {
-                d.EvaluateContext(Rated, 10);
-                d.EvaluateContext(Rated, 14);
-                d.ManualStep(Environment, -1, 15, "wheel");
-                var stopped = new AdaptiveContextSnapshot(TrailContext.Junction, PhysicalActivity.StandingStill, 3);
-                d.EvaluateContext(stopped, 16);
-                d.EvaluateContext(stopped, 18.1f);
-                check("4D unoverridden Trail adapts while Environment remains pinned",
-                    d.Applied.environment == 1 && d.PendingRecommendationFor(Environment) == d.EffectiveRecommendation.environment &&
-                    d.Applied.trail == 5 && d.OverrideRemaining(Environment, 18.1f) > 40);
-            });
-            InSession(HikingExperimentMode.Adaptive, (d, log) =>
-            {
-                d.EvaluateContext(Rated, 10);
-                d.EvaluateContext(Rated, 14);
-                check("4D I fresh session has no evidence, override or pending density",
-                    Pair(d.Applied, 2, 4) && d.PreferenceEstimateFor(Environment).StoredCount == 0 &&
-                    d.PreferenceEstimateFor(Trail).StoredCount == 0 && d.OverrideRemaining(Environment, 14) == 0 &&
-                    d.OverrideRemaining(Trail, 14) == 0 && !d.PendingRecommendationFor(Environment).HasValue);
+                density.EvaluateContext(Standing, 10);
+                density.EvaluateContext(Moving, 14);
+                density.EvaluateContext(Moving, 15);
+                check("Automatic follows the stabilized scalar rule", density.AppliedDensity == 3);
+                check("Automatic ignores wheel and direct correction and has no learner or optimizer",
+                    !density.ProcessScroll(1, 16, Environment) && !density.ManualStep(Trail, 1, 16, "wheel") &&
+                    density.PreferenceEstimateFor(Trail).StoredCount == 0 && density.OptimizationResult == null &&
+                    log.LastDensityInteraction == null);
             });
         }
 
-        static void CheckMode(Action<string, bool> check, InformationDensityController d, HikingResearchLog log, HikingExperimentMode mode)
+        static void CheckAdaptive(Action<string, bool> check, InformationDensityController density, HikingResearchLog log)
         {
-            bool adaptive = mode == HikingExperimentMode.Adaptive;
-            d.EvaluateContext(Rated, 10);
-            d.EvaluateContext(Rated, 14);
-            check($"4D A {mode} cold start", Pair(d.Candidates, 2, 4) && Pair(d.Applied, 2, 4) &&
-                Pair(d.EffectiveRecommendation, 2, 4) && d.PreferenceEstimateFor(Environment).StoredCount == 0);
-
-            if (!adaptive)
-            {
-                check("4D Automatic rejects gaze, HUD and direct corrections",
-                    !d.ProcessScroll(1, 15, Environment) && !d.ProcessScroll(-1, 15.3f, Trail, "hud-wheel") &&
-                    !d.ManualStep(Environment, 1, 15.6f, "test") && Pair(d.Applied, 2, 4) &&
-                    log.LastDensityInteraction == null && log.LastCorrectionObservation == null &&
-                    !d.ManualSelectionFor(Environment, 16).HasValue && !d.ManualSelectionFor(Trail, 16).HasValue &&
-                    d.OverrideRemaining(Environment, 16) == 0 && d.OverrideRemaining(Trail, 16) == 0 &&
-                    d.PreferenceEstimateFor(Environment).StoredCount == 0 && d.OptimizationResult == null);
-                d.EvaluateContext(Tired, 16);
-                check("4D Automatic applies the rule after confirmed fatigue",
-                    Pair(d.Candidates, 1, 4) && Pair(d.Applied, 1, 4) && Pair(d.EffectiveRecommendation, 1, 4));
-                return;
-            }
-
-            d.ProcessScroll(1, 15, Environment);
-            d.ProcessScroll(1, 15.3f, Environment);
-            d.EvaluateContext(Rated, 16);
-            var e = d.PreferenceEstimateFor(Environment);
-            check($"4D B {mode} raw correction, grouping and renewal",
-                log.LastCorrectionObservation.preferenceResidual == 2 && log.LastCorrectionObservation.correctionCount == 2 &&
-                Pair(d.Applied, 4, 4) && Near(d.OverrideRemaining(Environment, 16), 44.3) &&
-                !d.ManualSelectionFor(Trail, 16).HasValue && d.ManualSelectionFor(Environment, 16) == 4 &&
-                Near(e.EstimatedResidual, adaptive ? 1 : 0) && Near(e.Target, adaptive ? 3 : 2) &&
-                d.PendingRecommendationFor(Environment) == (adaptive ? 3 : 2));
-            d.EvaluateContext(Rated, 60.2f);
-            check($"4D B {mode} renewal keeps the selection active through the original expiry", d.Applied.environment == 4);
-            d.EvaluateContext(Rated, 60.4f);
-            check($"4D B {mode} expiry applies the correct source", Pair(d.Applied, adaptive ? 3 : 2, 4) &&
-                !d.PendingRecommendationFor(Environment).HasValue && e.StoredCount == (adaptive ? 1 : 0));
-
-            d.EvaluateContext(Tired, 61);
-            e = d.PreferenceEstimateFor(Environment);
-            check($"4D D {mode} fatigue generalizes and bypasses cooldown",
-                d.Candidates.environment == 1 && d.Applied.environment == (adaptive ? 2 : 1) &&
-                (!adaptive || (Near(e.Contributions[0].similarity, .925) &&
-                    Near(e.Contributions[0].weight, .855625) && Near(e.EstimatedResidual, .9221960255978443) &&
-                    Near(e.Target, 1.9221960255978443))));
-
-            d.ManualStep(Environment, 1, 62, "wheel");
-            d.ManualStep(Trail, -1, 63, "hud-wheel");
-            d.ManualStep(Trail, -1, 63.3f, "hud-wheel");
-            d.EvaluateContext(Tired, 64);
-            check($"4D C {mode} Trail-only correction stays independent",
-                log.LastCorrectionObservation.densityCategory == "Trail" && log.LastCorrectionObservation.preferenceResidual == -2 &&
-                d.PreferenceEstimateFor(Environment).StoredCount == (adaptive ? 2 : 0) &&
-                Near(d.PreferenceEstimateFor(Trail).EstimatedResidual, adaptive ? -1 : 0) &&
-                d.EffectiveRecommendation.trail == (adaptive ? 3 : 4));
-            var stationary = new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.StandingStill, 5);
-            d.EvaluateContext(stationary, 66);
-            d.EvaluateContext(stationary, 68.1f);
-            var latest = d.EffectiveRecommendation;
-            check($"4D E {mode} context changes retain both manual selections",
-                d.StabilizedContext.Equals(stationary) && d.ManualSelectionFor(Environment, 68.1f).HasValue &&
-                d.ManualSelectionFor(Trail, 68.1f) == 2 && d.Applied.trail == 2 && d.Applied.environment == (adaptive ? 3 : 2) && latest.environment == 2);
-            d.EvaluateContext(stationary, 107.1f);
-            check($"4D H {mode} Environment expires independently to the latest recommendation",
-                d.Applied.environment == latest.environment && d.Applied.trail == 2 && d.OverrideRemaining(Trail, 107.1f) > 0);
-            d.EvaluateContext(stationary, 108.4f);
-            check($"4D H {mode} Trail expires to the latest recommendation",
-                Pair(d.Applied, latest.environment, latest.trail) && !d.PendingRecommendationFor(Trail).HasValue);
+            density.EvaluateContext(Moving, 10);
+            density.EvaluateContext(Moving, 11);
+            check("A single burst applies only one shared step",
+                density.ProcessScroll(1, 12, Environment) && !density.ProcessScroll(1, 12.1f, Trail) &&
+                density.AppliedDensity == 4 && density.LevelFor(Environment) == density.LevelFor(Trail));
+            check("A new burst through the other target changes the shared level",
+                density.ProcessScroll(1, 12.4f, Trail) && density.AppliedDensity == 5);
+            density.EvaluateContext(Moving, 13.1f);
+            var observation = log.LastCorrectionObservation;
+            check("Compatible gestures form one residual observation",
+                observation != null && observation.correctionCount == 2 && observation.previousDensity == 3 &&
+                observation.newDensity == 5 && observation.preferenceResidual == 2 &&
+                density.PreferenceEstimateFor(Trail).StoredCount == 1);
+            check("Finalization uses event time for the shared override and stores both timestamps",
+                observation != null && DateTimeOffset.TryParse(observation.gestureTimestamp, out var gesture) &&
+                DateTimeOffset.TryParse(observation.finalizedTimestamp, out var finalized) &&
+                finalized >= gesture && observation.timestamp == observation.finalizedTimestamp &&
+                Math.Abs(observation.manualOverrideRemainingSeconds - 44.3f) < .001f);
+            check("Residual and optimizer use one stream and return five candidates",
+                density.PreferenceEstimateFor(Trail).EstimatedResidual == 1 &&
+                density.OptimizationResult.Ranking.Count == 5 && density.RecommendedDensity == 4);
+            density.EvaluateContext(Standing, 14);
+            density.EvaluateContext(Standing, 16.1f);
+            check("Stable context changes its Q while one override holds both presentation mappings",
+                density.RuleDensity == 4 && density.AppliedDensity == 5 && density.PendingRecommendation == 4 &&
+                density.BudgetFor(Environment) == 5 && density.BudgetFor(Trail) == 4);
+            density.EvaluateContext(Standing, 58);
+            check("Expiry applies Q and records evidence without personalized attribution",
+                density.AppliedDensity == 4 && density.OverrideRemaining(58) == 0 && !density.PendingRecommendation.HasValue &&
+                density.AppliedSource == "evidence_aligned_with_rule");
         }
 
-        static void CheckCooldown(Action<string, bool> check, InformationDensityController d, HikingResearchLog log)
+        static void CheckContextScopedOverride(Action<string, bool> check, InformationDensityController density,
+            HikingResearchLog log)
         {
-            d.EvaluateContext(Rated, 10);
-            d.EvaluateContext(Rated, 14);
-            d.EvaluateContext(Tired, 15);
-            d.manualOverrideSeconds = .3f;
-            d.ManualStep(Environment, 1, 15.1f, "wheel");
-            d.ManualStep(Environment, 1, 15.2f, "wheel");
-            d.EvaluateContext(Tired, 15.9f);
-            check("4D preference update respects an existing automatic cooldown", d.Applied.environment == 3 &&
-                d.EffectiveRecommendation.environment == 2 && d.PendingRecommendationFor(Environment) == 2 &&
-                d.CooldownRemaining(Environment, 15.9f) > 0);
+            check("Context-scoped override is opt-in and the baseline timer remains 45 seconds",
+                !density.expireManualOverrideOnContextChange && density.manualOverrideSeconds == 45);
+            density.expireManualOverrideOnContextChange = true;
+            density.manualOverrideSeconds = 12;
+            density.EvaluateContext(Standing, 10);
+            density.ManualStep(Environment, 1, 10.5f, "wheel");
+            density.EvaluateContext(Moving, 10.8f);
+            density.EvaluateContext(Standing, 10.9f);
+            check("A raw activity fluctuation leaves the override and applied level intact",
+                density.OverrideRemaining(10.9f) > 11 && density.AppliedDensity == 5 &&
+                density.OverrideExpirationReason == null);
+            check("The correction closed with its original stabilized context and rule",
+                log.LastCorrectionObservation?.stabilizedPhysicalActivity == nameof(PhysicalActivity.StandingStill) &&
+                log.LastCorrectionObservation.preferenceResidual == 1);
 
-            int transitions = 0;
-            d.CategoryChanged += (category, _, __) => { if (category == Environment) transitions++; };
-            var stationary = new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.StandingStill, 4);
-            d.EvaluateContext(stationary, 15.95f);
-            d.EvaluateContext(stationary, 17.97f);
-            check("4D latest compatible recommendation replaces stale pending values", d.EffectiveRecommendation.environment == 3 &&
-                !d.PendingRecommendationFor(Environment).HasValue);
-            d.EvaluateContext(stationary, 18.1f);
-            check("4D no redundant applied transitions or automatic feedback",
-                transitions == 0 && d.PreferenceEstimateFor(Environment).StoredCount == 1 && d.Applied.environment == 3);
+            density.EvaluateContext(Moving, 11.9f);
+            density.EvaluateContext(Moving, 12.5f);
+            check("A stabilized change expires the scoped override while cooldown still gates application",
+                density.OverrideRemaining(12.5f) == 0 && density.AppliedDensity == 5 &&
+                density.PendingRecommendation == 3 && density.OverrideExpirationReason == "Stabilized context changed");
+            density.EvaluateContext(Moving, 13.1f);
+            check("The first eligible decision applies the new context's recommendation",
+                density.AppliedDensity == 3 && !density.PendingRecommendation.HasValue);
+
+            density.ManualStep(Trail, 1, 14f, "wheel");
+            density.EvaluateContext(new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.Moving, 4), 14.2f);
+            check("A confirmed fatigue change expires the previous context's override",
+                density.OverrideRemaining(14.2f) == 0 && density.RuleDensity == 2 &&
+                density.OverrideExpirationReason == "Stabilized context changed");
         }
 
-        static void CheckFeedback(Action<string, bool> check, InformationDensityController d, HikingResearchLog log)
+        static void WithSession(HikingExperimentMode mode, Action<InformationDensityController, HikingResearchLog> test)
         {
-            var calm = new AdaptiveContextSnapshot(TrailContext.NonJunction, PhysicalActivity.Moving, 3);
-            d.EvaluateContext(calm, 10);
-            d.EvaluateContext(calm, 14);
-            d.ManualStep(Environment, 1, 15, "wheel");
-            d.ManualStep(Environment, 1, 15.3f, "wheel");
-            d.EvaluateContext(calm, 16);
-            d.ManualStep(Environment, -1, 17, "wheel");
-            d.ManualStep(Environment, -1, 17.3f, "wheel");
-            d.EvaluateContext(calm, 18);
-            check("4D F explicit zero residual changes estimation", log.LastCorrectionObservation.preferenceResidual == 0 &&
-                d.PreferenceEstimateFor(Environment).StoredCount == 2 && Near(d.PreferenceEstimateFor(Environment).EstimatedResidual, 2d/3));
-            d.ManualStep(Environment, -1, 19, "wheel");
-            d.ManualStep(Environment, -1, 19.3f, "wheel");
-            d.EvaluateContext(calm, 20);
-            check("4D G conflicting residuals cancel without reducing evidence", d.PreferenceEstimateFor(Environment).StoredCount == 3 &&
-                Near(d.PreferenceEstimateFor(Environment).EstimatedResidual, 0) && Near(d.PreferenceEstimateFor(Environment).EvidenceStrength, .75));
-            d.preferenceLearning.regularization = 0;
-            d.EvaluateContext(calm, 21);
-            check("4D invalid learning fallback preserves the active override", d.ApplicationFallback == "Invalid learning configuration" &&
-                d.PendingRecommendationFor(Environment) == 3 && d.Applied.environment == 1 && d.OverrideRemaining(Environment, 21) > 0);
-        }
-
-        static void InSession(HikingExperimentMode mode, Action<InformationDensityController, HikingResearchLog> test)
-        {
-            var fixture = new GameObject("Temporary personalized application verification");
+            var fixture = new GameObject("Unified density application verification");
             fixture.SetActive(false);
             try
             {
                 var density = fixture.AddComponent<InformationDensityController>();
                 var log = fixture.AddComponent<HikingResearchLog>();
-                density.mode = mode;
+                log.loggingEnabled = false;
                 density.log = log;
                 log.density = density;
-                log.loggingEnabled = false;
+                density.mode = mode;
                 fixture.SetActive(true);
                 density.enabled = false;
                 log.Begin();
                 test(density, log);
             }
-            finally { UnityEngine.Object.Destroy(fixture); }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(fixture);
+            }
         }
     }
 }

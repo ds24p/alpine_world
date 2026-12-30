@@ -16,6 +16,8 @@ namespace AdaptiveAR.Spatial
         public bool ReturnGuidanceAvailable{get;private set;}public Vector3 ReturnPoint{get;private set;}
         public bool OnUnvalidatedPath { get; private set; }
         public event Action StateChanged;
+        string recoveryEdgeId, recoveryDestinationId;
+        bool recoveryConnected;
         float next,pendingSince,departed;bool pending;RectTransform panel;Text text;
         void Start(){panel=MinimalARWidgets.Panel("Off-trail safety warning",Camera.main.transform,new Vector2(650,100),new Color(.25f,.015f,.02f,.88f),out _);text=MinimalARWidgets.Text("Off trail",panel,new Vector2(620,90),Vector2.zero,28,Color.white,TextAnchor.MiddleCenter);panel.gameObject.SetActive(false);}
         void Update(){if(Time.unscaledTime<next)return;next=Time.unscaledTime+pollSeconds;Evaluate(Time.unscaledTime);}
@@ -35,7 +37,7 @@ namespace AdaptiveAR.Spatial
                     if (separation <= returnMargin && Mathf.Abs(q.y-player.y) < 2f) nearUnvalidatedPath = true;
                     continue;
                 }
-                if(separation<best){best=separation;nearest=e;point=q;}
+                if(Mathf.Abs(q.y-player.y)<2f&&separation<best){best=separation;nearest=e;point=q;}
             }
             CorridorDistance=best;NearestPoint=point;NearestEdge=nearest?.id;
             OnUnvalidatedPath = best > departureMargin && nearUnvalidatedPath;
@@ -45,8 +47,14 @@ namespace AdaptiveAR.Spatial
             ReturnGuidanceAvailable=false;
             if(IsOffTrail&&!OnUnvalidatedPath&&nearest!=null){
                 // A network connection is verified, but a straight bearing is never described as a walkable route.
-                bool connected=navigation.Router.Find(nearest.from,navigation.destinationId)!=null||navigation.Router.Find(nearest.to,navigation.destinationId)!=null;
-                if(connected){ReturnPoint=point;ReturnGuidanceAvailable=true;}
+                if (recoveryEdgeId != nearest.id || recoveryDestinationId != navigation.destinationId)
+                {
+                    recoveryEdgeId = nearest.id;
+                    recoveryDestinationId = navigation.destinationId;
+                    recoveryConnected = navigation.Router.Find(nearest.from, recoveryDestinationId) != null ||
+                        navigation.Router.Find(nearest.to, recoveryDestinationId) != null;
+                }
+                if(recoveryConnected){ReturnPoint=point;ReturnGuidanceAvailable=true;}
             }
             UpdateWarning();
         }

@@ -27,10 +27,21 @@ namespace AdaptiveAR.Spatial
         public readonly Dictionary<string,HikingRouteNode> nodes;
         public readonly Dictionary<string,HikingRouteEdge> edges;
         readonly Dictionary<string,List<HikingRouteEdge>> incident;
+        readonly Dictionary<string,int> physicalDegree;
         public HikingRouter(HikingRoutingSource source)
         {
             nodes=source.Nodes.ToDictionary(n=>n.id);edges=source.Edges.ToDictionary(e=>e.id);incident=nodes.Keys.ToDictionary(n=>n,n=>new List<HikingRouteEdge>());
-            foreach(var e in edges.Values.OrderBy(e=>e.id,StringComparer.Ordinal))if(e.usable&&nodes.ContainsKey(e.from)&&nodes.ContainsKey(e.to)&&e.points.Count>=2&&e.Length>0){incident[e.from].Add(e);incident[e.to].Add(e);}
+            physicalDegree = nodes.Keys.ToDictionary(id => id, _ => 0);
+            foreach (var edge in edges.Values.OrderBy(edge => edge.id, StringComparer.Ordinal))
+            {
+                if (!nodes.ContainsKey(edge.from) || !nodes.ContainsKey(edge.to) || edge.points.Count < 2 || edge.Length <= 0)
+                    continue;
+                physicalDegree[edge.from]++;
+                physicalDegree[edge.to]++;
+                if (!edge.usable) continue;
+                incident[edge.from].Add(edge);
+                incident[edge.to].Add(edge);
+            }
         }
         public IEnumerable<HikingRouteEdge> Incident(string node)=>incident.TryGetValue(node,out var list)?list:Enumerable.Empty<HikingRouteEdge>();
         public HikingRoute Find(string start,string destination,HashSet<string> banned=null,int maxDifficulty=2)
@@ -47,6 +58,48 @@ namespace AdaptiveAR.Spatial
             while(step!=start){if(!prev.TryGetValue(step,out var e))return null;route.edges.Add(e.id);step=e.Other(step);route.nodes.Add(step);}
             route.nodes.Reverse();route.edges.Reverse();Measure(route);return route;
         }
+        public bool IsDecisionJunction(string node) =>
+            incident.TryGetValue(node, out var links) && links.Count >= 2 && physicalDegree[node] >= 3;
+
+        public bool TryGetNextDecision(HikingRoute route, int edgeIndex, float segmentRemaining,
+            out string junction, out string outgoing, out float distance)
+        {
+            junction = outgoing = null;
+            distance = Mathf.Max(0, segmentRemaining);
+            for (int i = edgeIndex + 1; i < route.edges.Count; i++)
+            {
+                if (IsDecisionJunction(route.nodes[i]))
+                {
+                    junction = route.nodes[i];
+                    outgoing = route.edges[i];
+                    return true;
+                }
+                distance += edges[route.edges[i]].Length;
+            }
+            distance = float.PositiveInfinity;
+            return false;
+        }
+
+        public HikingRoute FindFromTrail(HikingRouteEdge edge, float arc, string destination, out float distance)
+        {
+            distance = float.PositiveInfinity;
+            if (edge == null || !edge.usable) return null;
+            float length = edge.Length;
+            arc = Mathf.Clamp(arc, 0, length);
+            var towardFrom = Find(edge.from, destination, new HashSet<string> { edge.to });
+            var towardTo = Find(edge.to, destination, new HashSet<string> { edge.from });
+            float viaFrom = towardFrom == null ? float.PositiveInfinity : towardFrom.distance + arc;
+            float viaTo = towardTo == null ? float.PositiveInfinity : towardTo.distance + length - arc;
+            bool forward = viaTo <= viaFrom;
+            var route = forward ? towardTo : towardFrom;
+            if (route == null) return null;
+            distance = forward ? viaTo : viaFrom;
+            route.nodes.Insert(0, forward ? edge.from : edge.to);
+            route.edges.Insert(0, edge.id);
+            Measure(route);
+            return route;
+        }
+
         public HikingRoute Via(string junction,string firstEdge,string destination)
         {
             if(!edges.TryGetValue(firstEdge,out var edge)||!edge.usable)return null;string next=edge.Other(junction);if(next==null)return null;

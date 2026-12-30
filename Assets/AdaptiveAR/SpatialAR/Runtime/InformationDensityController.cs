@@ -40,6 +40,7 @@ namespace AdaptiveAR.Spatial
         public int At(int level) => level switch { 1 => level1, 2 => level2, 3 => level3, 4 => level4, _ => level5 };
     }
 
+    [DefaultExecutionOrder(175)]
     public sealed class InformationDensityController : MonoBehaviour
     {
         public DestinationNavigation navigation;
@@ -138,48 +139,30 @@ namespace AdaptiveAR.Spatial
             state.candidate = state.recommendation.level;
         }
 
-        void Update()
+        void Update() => TickPolicy();
+
+        // Wheel input uses the targets resolved after this frame's annotation layout.
+        void LateUpdate()
         {
-            if (!navigation || !navigation.Started || navigation.ModalOpen)
+            if (!AllowsManualDensity || !input)
             {
                 SelectedCategory = null;
                 ResetGesture();
+                log?.EndCorrectionIfCategoryChanged(null);
                 return;
             }
 
             float now = Time.unscaledTime;
-            TickPolicy();
-            if (!AllowsManualDensity)
+            if (now - lastGestureInput >= gestureQuietSeconds) ResetGesture();
+            var target = input.ResolveDensityTarget();
+            log?.EndCorrectionIfCategoryChanged(target.HasValue ? DensityCategory.Trail : (DensityCategory?)null);
+            SelectedCategory = target;
+            if (!target.HasValue)
             {
-                SelectedCategory = null;
                 ResetGesture();
                 return;
             }
-            if (now - lastGestureInput >= gestureQuietSeconds) ResetGesture();
-            bool suppressGameplayInput = input && input.SuppressGameplayInput();
-            bool hud = input && input.HudInteractionActive;
-            bool transition = input && input.HudTransitionThisFrame;
-            var target = hud
-                ? (input.PointerHudTarget() == UnifiedInformationPresenter.HudPanel.Navigation ? (DensityCategory?)DensityCategory.Trail : null)
-                : Application.isFocused && input ? input.ResolveDensityTarget() : null;
-            if (transition || hud && !target.HasValue) ResetGesture();
-            log?.EndCorrectionIfCategoryChanged(target.HasValue ? DensityCategory.Trail : (DensityCategory?)null);
-            SelectedCategory = now - lastGestureInput < gestureQuietSeconds ? burstCategory : target;
-            float scroll = Mouse.current == null || hud && input.PointerOverInspector
-                ? 0f : NormalizeWheel(Mouse.current.scroll.ReadValue().y);
-            if (!transition && Mathf.Abs(scroll) >= WheelNoise)
-            {
-                if (hud)
-                    ProcessScroll(scroll, now, target, "hud-wheel");
-                else if (!suppressGameplayInput && Application.isFocused && Cursor.lockState == CursorLockMode.Locked)
-                    ProcessScroll(scroll, now, target);
-                else
-                {
-                    ResetGesture();
-                    log?.RecordDensityInteraction(null, 0, 0, false, "wheel", "Gameplay focus or cursor unavailable");
-                }
-            }
-
+            if (Mouse.current != null) ProcessScroll(NormalizeWheel(Mouse.current.scroll.ReadValue().y), now, target);
         }
 
         void OnDisable()

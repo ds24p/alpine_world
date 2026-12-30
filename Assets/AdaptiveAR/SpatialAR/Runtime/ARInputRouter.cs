@@ -4,13 +4,14 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 namespace AdaptiveAR.Spatial
 {
-    [DefaultExecutionOrder(200)] public sealed class ARInputRouter : MonoBehaviour, IHikingInputGate
+    [DefaultExecutionOrder(200)] public sealed class ARInputRouter : MonoBehaviour, IHikingInputGate, IHikingPointerInput
     {
         public HikingFirstPersonController motor;
         public HeadDirectedTargeting targeting;
         public RouteDetailCard details;
         public DestinationNavigation navigation;
         public EnvironmentalGazeTargeting environment;
+        [SerializeField, Min(.1f)] float crosshairSizeScale = 1.3f;
         readonly Image[] reticleStrokes = new Image[4];
         GameObject gazeReticle;
         AdaptationInspector inspector;
@@ -24,6 +25,27 @@ namespace AdaptiveAR.Spatial
         public bool HudInteractionActive { get; private set; }
         public bool HudTransitionThisFrame => hudTransitionFrame == Time.frameCount;
         UnifiedInformationPresenter Presenter => environment ? environment.information : null;
+        Camera PointerCamera => targeting && targeting.presentation ? targeting.presentation.viewer : Presenter ? Presenter.viewer : null;
+
+        public bool TryGetGameplayViewport(out Rect viewport)
+        {
+            var camera = PointerCamera;
+            viewport = camera ? camera.pixelRect : default;
+            return camera && viewport.width > 0f && viewport.height > 0f && Application.isFocused &&
+                (!navigation || navigation.Started && !navigation.ModalOpen && !navigation.ComparisonOpen) &&
+                motor && motor.isActiveAndEnabled && !(details && details.IsOpen) &&
+                !HudInteractionActive && !HudTransitionThisFrame && Cursor.lockState == CursorLockMode.Locked;
+        }
+
+        public bool TryGetPointerRay(Camera camera, out Ray ray)
+        {
+            ray = default;
+            if (!camera || !TryGetGameplayViewport(out var viewport)) return false;
+            Vector2 point = motor.PointerScreenPosition(viewport);
+            if (IsPointerOverHud(point)) return false;
+            ray = camera.ScreenPointToRay(point);
+            return true;
+        }
 
         public bool SuppressGameplayInput()
         {
@@ -43,6 +65,9 @@ namespace AdaptiveAR.Spatial
                 HudInteractionActive = true;
                 hudTransitionFrame = Time.frameCount;
                 motor.ReleaseCursor();
+                var camera = PointerCamera;
+                if (camera && Mouse.current != null)
+                    Mouse.current.WarpCursorPosition(motor.PointerScreenPosition(camera.pixelRect));
             }
             return HudInteractionActive || HudTransitionThisFrame;
         }
@@ -52,16 +77,41 @@ namespace AdaptiveAR.Spatial
             HudInteractionActive = false;
             hudTransitionFrame = Time.frameCount;
             if (Presenter) Presenter.ShowHudHover(UnifiedInformationPresenter.HudPanel.None);
-            if (captureCursor) motor.CaptureCursor();
+            if (captureCursor)
+            {
+                var camera = PointerCamera;
+                if (camera && Mouse.current != null)
+                    motor.SyncPointerToScreen(Mouse.current.position.ReadValue(), camera.pixelRect);
+                motor.CaptureCursor();
+            }
         }
 
         internal UnifiedInformationPresenter.HudPanel PointerHudTarget()
         {
-            if (!HudInteractionActive || HudTransitionThisFrame || !Presenter || Mouse.current == null ||
-                inspectorPointerFrame == Time.frameCount || PointerOverInspector)
+            if (!Presenter || !Application.isFocused || HudTransitionThisFrame || !navigation ||
+                !navigation.Started || navigation.ModalOpen || navigation.ComparisonOpen || details && details.IsOpen)
                 return UnifiedInformationPresenter.HudPanel.None;
-            return Presenter.HudPanelAt(Mouse.current.position.ReadValue());
+            if (HudInteractionActive)
+                return Mouse.current != null && inspectorPointerFrame != Time.frameCount && !PointerOverInspector
+                    ? Presenter.HudPanelAt(Mouse.current.position.ReadValue())
+                    : UnifiedInformationPresenter.HudPanel.None;
+            return TryGetGameplayViewport(out var viewport)
+                ? Presenter.HudPanelAt(motor.PointerScreenPosition(viewport))
+                : UnifiedInformationPresenter.HudPanel.None;
         }
+
+        public bool IsPointerOverHud(Vector2 point) =>
+            Presenter && Presenter.HudPanelAt(point) != UnifiedInformationPresenter.HudPanel.None;
+
+        bool OpenHudTarget(UnifiedInformationPresenter.HudPanel target) => target switch
+        {
+            UnifiedInformationPresenter.HudPanel.Navigation => Presenter.InspectNavigation(),
+            UnifiedInformationPresenter.HudPanel.Weather => Presenter.InspectWeather(),
+            _ => false
+        };
+
+        bool HudDetailRequested(Keyboard keys) => keys?.eKey.wasPressedThisFrame == true ||
+            Mouse.current?.leftButton.wasPressedThisFrame == true;
 
         internal bool PointerOverInspector => inspector != null && Mouse.current != null &&
             inspector.Contains(Mouse.current.position.ReadValue());
@@ -89,7 +139,10 @@ namespace AdaptiveAR.Spatial
 
         void OnApplicationFocus(bool focused)
         {
-            if (!focused && HudInteractionActive) EndHudInteraction(false);
+            if (focused) return;
+            altWasHeld = Keyboard.current != null && Keyboard.current.leftAltKey.isPressed;
+            if (HudInteractionActive) EndHudInteraction(false);
+            if (gazeReticle) gazeReticle.SetActive(false);
         }
 
         void LateUpdate()
@@ -106,14 +159,13 @@ namespace AdaptiveAR.Spatial
                 statusPanel.Refresh(density, Time.unscaledTime);
             }
             else statusPanel?.Hide();
-            if(keys==null||navigation&&navigation.ModalOpen)return;
+            var hudTarget = PointerHudTarget();
+            if (Presenter) Presenter.ShowHudHover(hudTarget);
+            if(!Application.isFocused||keys==null||navigation&&navigation.ModalOpen)return;
             if (HudInteractionActive)
             {
-                var target = PointerHudTarget();
-                Presenter.ShowHudHover(target);
-                if (target == UnifiedInformationPresenter.HudPanel.Weather && Mouse.current.leftButton.wasPressedThisFrame ||
-                    !HudTransitionThisFrame && keys.hKey.wasPressedThisFrame)
-                    Presenter.InspectWeather();
+                if (inspectorPointerFrame != Time.frameCount && HudDetailRequested(keys) && OpenHudTarget(hudTarget)) return;
+                if (!HudTransitionThisFrame && keys.hKey.wasPressedThisFrame) Presenter.InspectWeather();
                 return;
             }
             if (suppressGameplayInput)
@@ -123,20 +175,26 @@ namespace AdaptiveAR.Spatial
             }
             if(details.EnvironmentId!=null){if(keys.rightArrowKey.wasPressedThisFrame)details.PageEnvironment(1);if(keys.leftArrowKey.wasPressedThisFrame)details.PageEnvironment(-1);}
             if(environment&&navigation.Started&&!navigation.ComparisonOpen&&keys.hKey.wasPressedThisFrame){environment.information.InspectWeather();return;}
-            if(navigation&&navigation.ComparisonOpen){if(keys.digit1Key.wasPressedThisFrame){navigation.ContinueSelected();return;}if(keys.digit2Key.wasPressedThisFrame){navigation.ViewAlternative();return;}if(keys.digit3Key.wasPressedThisFrame){navigation.AcceptAlternative();return;}}
+            if(navigation&&navigation.ComparisonOpen){if(keys.digit1Key.wasPressedThisFrame){navigation.ContinueSelected();return;}if(keys.digit2Key.wasPressedThisFrame){navigation.ViewAlternative();return;}if(keys.digit3Key.wasPressedThisFrame){navigation.AcceptAlternative();return;}if(keys.escapeKey.wasPressedThisFrame)HandleEscape();return;}
             if(navigation&&keys.rKey.wasPressedThisFrame&&details.IsOpen&&details.Selected!=null){string edge=details.Selected.edgeId;details.Close();navigation.ChooseBranch(edge);return;}
             if(navigation&&keys.vKey.wasPressedThisFrame){navigation.RequestComparison();return;}
             if(keys.escapeKey.wasPressedThisFrame){HandleEscape();return;}
+            if (Mouse.current?.leftButton.wasPressedThisFrame == true && OpenHudTarget(hudTarget)) return;
             if(keys.eKey.wasPressedThisFrame&&Cursor.lockState==CursorLockMode.Locked){if(details.IsOpen){details.Recenter();if(details.EnvironmentId!=null)navigation.log.RecordOnDemand("ENVIRONMENT_DETAIL_RECENTER",details.EnvironmentId,details.EnvironmentCategory.ToString(),null);else if(navigation)navigation.DetailRecentered();}else SelectTarget();}
         }
         // Hold one explicit fallback key when a category has no visible annotation.
         public DensityCategory? ResolveDensityTarget()
         {
-            if (!density || !density.AllowsManualDensity || HudInteractionActive || HudTransitionThisFrame ||
-                !navigation || !navigation.Started ||
-                navigation.ModalOpen || Cursor.lockState != CursorLockMode.Locked)
-                return null;
+            if (!density || !density.AllowsManualDensity || !navigation) return null;
             var keyboard = Keyboard.current;
+            var hud = PointerHudTarget();
+            if (hud != UnifiedInformationPresenter.HudPanel.None)
+            {
+                if (HudDetailRequested(keyboard) || keyboard?.hKey.wasPressedThisFrame == true) return null;
+                return hud == UnifiedInformationPresenter.HudPanel.Navigation ? DensityCategory.Trail : DensityCategory.Environment;
+            }
+            if (!TryGetGameplayViewport(out _) || keyboard?.hKey.wasPressedThisFrame == true ||
+                keyboard?.eKey.wasPressedThisFrame == true) return null;
             bool selectEnvironment = keyboard != null && keyboard.zKey.isPressed;
             bool selectTrail = keyboard != null && keyboard.xKey.isPressed;
             if (selectEnvironment && selectTrail) return null;
@@ -155,9 +213,7 @@ namespace AdaptiveAR.Spatial
 
         void UpdateGazeReticle()
         {
-            bool visible = !HudInteractionActive && navigation && navigation.Started && !navigation.ModalOpen &&
-                !navigation.ComparisonOpen && Application.isFocused && Cursor.lockState == CursorLockMode.Locked;
-            if (!visible)
+            if (!TryGetGameplayViewport(out var viewport))
             {
                 if (gazeReticle) gazeReticle.SetActive(false);
                 return;
@@ -184,15 +240,18 @@ namespace AdaptiveAR.Spatial
                 }
             }
 
-            bool hasTarget = !details.IsOpen && ResolveGazeAnnotation().HasValue;
-            float length = hasTarget ? 6f : 4f;
-            float offset = 2f + length * .5f;
+            bool hasTarget = IsPointerOverHud(motor.PointerScreenPosition(viewport)) || ResolveGazeAnnotation().HasValue;
+            Vector2 point = motor.PointerScreenPosition(viewport);
+            Vector2 normalized = new Vector2(point.x / Mathf.Max(1, Screen.width), point.y / Mathf.Max(1, Screen.height));
+            float length = (hasTarget ? 6f : 4f) * crosshairSizeScale;
+            float offset = 2f * crosshairSizeScale + length * .5f;
             Color color = hasTarget ? new Color(.32f, 1f, .87f, .95f) : new Color(1f, 1f, 1f, .65f);
             for (int i = 0; i < reticleStrokes.Length; i++)
             {
                 bool horizontal = i < 2;
                 float position = i % 2 == 0 ? -offset : offset;
                 var stroke = reticleStrokes[i];
+                stroke.rectTransform.anchorMin = stroke.rectTransform.anchorMax = normalized;
                 stroke.rectTransform.sizeDelta = horizontal ? new Vector2(length, 2f) : new Vector2(2f, length);
                 stroke.rectTransform.anchoredPosition = horizontal ? new Vector2(position, 0f) : new Vector2(0f, position);
                 stroke.color = color;
@@ -215,7 +274,7 @@ namespace AdaptiveAR.Spatial
             inspector?.Close();
             statusPanel?.Hide();
         }
-        public bool SelectTarget(){if(targeting.Target!=null){details.Open(targeting.Target.data);return true;}return environment&&environment.SelectTarget();}
+        public bool SelectTarget(){if(!TryGetGameplayViewport(out _))return false;if(OpenHudTarget(PointerHudTarget()))return true;if(targeting&&targeting.Target!=null){details.Open(targeting.Target.data);return true;}return environment&&environment.SelectTarget();}
         public void HandleEscape(){if(navigation&&navigation.ComparisonOpen)navigation.ContinueSelected();else if(details.IsOpen)details.Close();else motor.ReleaseCursor();}
     }
 }

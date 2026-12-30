@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 namespace AdaptiveAR.Spatial
 {
@@ -19,9 +20,16 @@ namespace AdaptiveAR.Spatial
         public int ExitCount { get; private set; }
         public event Action Entered,Updated,Exited;
         float next;
+        DestinationNavigation navigation;
+        void Awake() => navigation = GetComponent<DestinationNavigation>();
         void Update(){if(Time.unscaledTime<next)return;next=Time.unscaledTime+pollInterval;Evaluate();}
         public void Evaluate()
         {
+            if (navigation && navigation.Started && !restrictToPreferredJunction)
+            {
+                EvaluateRouteDecision();
+                return;
+            }
             if(!source||!walker)return;
             if(Current!=null)
             {
@@ -41,6 +49,69 @@ namespace AdaptiveAR.Spatial
             }
             if(best==null)return;Current=best;IncomingEdgeId=incoming;TrailDistance=LastEnterDistance=bestDistance;EnterCount++;Entered?.Invoke();
         }
+        void EvaluateRouteDecision()
+        {
+            string junction = navigation.NextJunctionId;
+            string incoming = navigation.NextJunctionIncomingEdgeId;
+            float distance = navigation.DistanceToNextJunction;
+            bool same = Current != null && Current.id == junction && IncomingEdgeId == incoming;
+            if (same && distance <= exitDistance)
+            {
+                TrailDistance = distance;
+                Updated?.Invoke();
+                return;
+            }
+
+            if (Current != null)
+            {
+                Current = null;
+                IncomingEdgeId = null;
+                ExitCount++;
+                Exited?.Invoke();
+            }
+            if (junction == null || distance > activationDistance) return;
+            Current = BuildRouteDecision(navigation.Router, junction);
+            if (Current == null) return;
+            IncomingEdgeId = incoming;
+            TrailDistance = LastEnterDistance = distance;
+            EnterCount++;
+            Entered?.Invoke();
+        }
+
+        public JunctionAnnotationData BuildRouteDecision(HikingRouter router, string id)
+        {
+            if (!router.IsDecisionJunction(id)) return null;
+            var node = router.nodes[id];
+            var authored = source ? source.Junctions.FirstOrDefault(data => data.id == id) : null;
+            var result = new JunctionAnnotationData
+            {
+                id = id,
+                name = node.name,
+                position = node.position,
+                semanticTags = authored?.semanticTags ?? Array.Empty<string>(),
+                semanticContextIds = authored?.semanticContextIds ?? Array.Empty<string>()
+            };
+            foreach (var edge in router.Incident(id))
+            {
+                var metadata = authored?.branches.Find(branch => branch.edgeId == edge.id);
+                bool outward = edge.from == id;
+                result.branches.Add(new RouteAnnotationData
+                {
+                    edgeId = edge.id,
+                    title = metadata?.title ?? "Trail branch",
+                    destinationId = metadata?.destinationId,
+                    difficulty = edge.difficulty == 0 ? "Easy" : edge.difficulty == 1 ? "Moderate" : "Difficult",
+                    distanceMeters = edge.Length,
+                    ascentMeters = edge.Ascent(id),
+                    metricScope = "This trail segment",
+                    provenance = "Validated routing edge " + edge.id,
+                    semanticTags = metadata?.semanticTags ?? Array.Empty<string>(),
+                    outwardPolyline = outward ? new List<Vector3>(edge.points) : edge.points.AsEnumerable().Reverse().ToList()
+                });
+            }
+            return result;
+        }
+
         void Nearest(JunctionAnnotationData junction,out float arc,out float lateral,out string edge)
         {
             arc=float.PositiveInfinity;lateral=float.PositiveInfinity;edge=null;

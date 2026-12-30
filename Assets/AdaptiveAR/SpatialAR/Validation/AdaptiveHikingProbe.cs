@@ -367,7 +367,7 @@ namespace AdaptiveAR.SpatialValidation
                     exposure.environmentRendered <= Math.Min(environment, exposure.environmentEligible) &&
                     exposure.trailRendered <= Math.Min(trail - 1, exposure.trailEligible) &&
                     exposure.annotations.Any(e => e.id.StartsWith("weather:") && e.disposition == "Visible" &&
-                        e.fields.SequenceEqual(new[]{"temperatureCelsius", "condition"})));
+                        e.fields.Contains("temperatureCelsius") && e.fields.Contains("condition")));
             }
 
             var correctionLog = nav.log;
@@ -442,12 +442,16 @@ namespace AdaptiveAR.SpatialValidation
             presenter.RefreshPresentation();
             Check("Authored five-hour outlook is still visible on demand", presenter.GetComponent<WeatherOutlookView>().VisibleHours == 5);
             card.Close();
+            density.SetDeveloperLevel(3);
+            presenter.RefreshPresentation();
+            var junctionWeather = presenter.Exposures.First(e => e.id.StartsWith("weather:")).text;
             nav.SubmitFatigue(5);
             HikingScenarioTester.RunScenario("Calm walking", 3);
+            density.SetDeveloperLevel(3);
             presenter.RefreshPresentation();
-            Check("Weather stays fixed after fatigue and junction context change",
+            Check("Weather values stay fixed at the same density after fatigue and junction context change",
                 presenter.Exposures.Any(e => e.id.StartsWith("weather:") && e.disposition == "Visible" &&
-                    e.fields.SequenceEqual(new[]{"temperatureCelsius","condition"})));
+                    e.fields.Contains("windKilometresPerHour") && e.text == junctionWeather));
             nav.motor.CaptureCursor();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
             yield return null;
@@ -473,6 +477,7 @@ namespace AdaptiveAR.SpatialValidation
                 ScreenCapture.CaptureScreenshot(name);
             }
 
+            Check("Vegetation and actual terrain are classified separately", VerifyTerrainOcclusion(view));
             var required = view.Labels.FirstOrDefault(label => label.visible && view.IsEssential(label));
             Check("A required route label is available for the final-quad obstruction check", required != null);
             if (required != null)
@@ -484,13 +489,16 @@ namespace AdaptiveAR.SpatialValidation
                 obstacle.transform.position = Vector3.Lerp(edge, cameraView.transform.position, .12f);
                 obstacle.AddComponent<BoxCollider>().size = Vector3.one * .12f;
                 Physics.SyncTransforms();
-                Check("Final-quad ray samples detect a foreground obstruction",
-                    view.PanelOccluded(required.panel, view.placement.surfaceMask, view.placement.ignoredPlayer));
+                Vector3 ray = edge - cameraView.transform.position;
+                Check("Foreground vegetation proxy intersects the panel ray without rejecting the quad",
+                    Physics.RaycastAll(cameraView.transform.position, ray.normalized, ray.magnitude)
+                        .Any(hit => hit.collider.gameObject == obstacle) &&
+                    !view.PanelOccluded(required.panel, view.placement.surfaceMask));
                 // The fixture is added after a capture, so wait for the next presentation pass.
                 yield return null;
                 yield return new WaitForEndOfFrame();
                 Check($"Required label remains visible and the final quad clears the obstruction (visible {required.visible}, depth {cameraView.WorldToViewportPoint(required.panel.position).z:F2})",
-                    required.visible && !view.PanelOccluded(required.panel, view.placement.surfaceMask, view.placement.ignoredPlayer));
+                    required.visible && !view.PanelOccluded(required.panel, view.placement.surfaceMask));
                 Destroy(obstacle);
                 yield return null;
             }
@@ -559,6 +567,171 @@ namespace AdaptiveAR.SpatialValidation
             HikingScenarioTester.Place(nav, incoming, incoming.to == junction ? incoming.Length - distance : distance);
         }
 #endif
+
+        public static void VerifyPointerInput(Action<string, bool> check)
+        {
+            var centered = new Vector2(.5f, .5f);
+            var view = new Vector2(940, 710);
+            Vector2 demand(Vector2 position) => HikingFirstPersonController.EdgeDemand(position, .15f);
+
+            var moved = HikingFirstPersonController.AdvancePointer(centered, new Vector2(94, -71), view, 1f);
+            check("Central mouse movement changes the pointer without camera demand",
+                Vector2.Distance(moved, new Vector2(.6f, .4f)) < .0001f && demand(moved) == Vector2.zero);
+            check("Left and right edges steer in opposite directions",
+                demand(new Vector2(0f, .5f)) == Vector2.left && demand(new Vector2(1f, .5f)) == Vector2.right);
+            check("Top and bottom edges steer in opposite directions",
+                demand(new Vector2(.5f, 1f)) == Vector2.up && demand(new Vector2(.5f, 0f)) == Vector2.down);
+            check("Corners allow simultaneous full horizontal and vertical demand",
+                demand(Vector2.one) == Vector2.one && demand(Vector2.zero) == -Vector2.one);
+            check("Edge demand increases smoothly with penetration",
+                demand(new Vector2(.86f, .5f)).x > 0f &&
+                demand(new Vector2(.86f, .5f)).x < demand(new Vector2(.95f, .5f)).x);
+            check("Returning to the middle stops camera demand",
+                demand(centered) == Vector2.zero);
+            check("Pointer is clamped to the viewport",
+                HikingFirstPersonController.AdvancePointer(centered, new Vector2(2000, -2000), view, 1f) == Vector2.right);
+            foreach (var size in new[] { view, new Vector2(1280, 720), new Vector2(1920, 1080) })
+            {
+                var point = HikingFirstPersonController.AdvancePointer(centered, size * .25f, size, 1f);
+                check($"Proportional pointer motion at {size.x}×{size.y}", point == new Vector2(.75f, .75f));
+            }
+
+            var rate = Vector2.Scale(demand(new Vector2(.95f, .92f)), new Vector2(90f, 65f));
+            Vector2 integrate(int updates)
+            {
+                var sum = Vector2.zero;
+                for (int i = 0; i < updates; i++) sum += rate / updates;
+                return sum;
+            }
+            check("Angular motion is frame-rate independent",
+                Vector2.Distance(integrate(30), integrate(144)) < .001f);
+            check("Pitch reaches but never crosses either limit",
+                HikingFirstPersonController.ClampedPitch(-84f, 10f, 85f) == -85f &&
+                HikingFirstPersonController.ClampedPitch(84f, -10f, 85f) == 85f);
+        }
+
+        public static bool VerifyTerrainOcclusion(SpatialAnnotationPresenter presentation)
+        {
+            var originalViewer = presentation.viewer;
+            var fixture = new GameObject("Temporary visibility regression");
+            var terrain = new TerrainData { heightmapResolution = 33, size = new Vector3(8, 2, 8) };
+            try
+            {
+                Vector3 origin = new Vector3(-100, 1000, -100);
+                var camera = fixture.AddComponent<Camera>();
+                camera.enabled = false;
+                camera.transform.position = origin + new Vector3(4, 6, 4);
+                presentation.viewer = camera;
+                Vector3 target = origin + new Vector3(4, -2, 4);
+                bool unobstructed = !presentation.TerrainOccludes(target, .04f, Physics.DefaultRaycastLayers);
+
+                var blockers = new GameObject("Temporary trunk and foliage proxies");
+                blockers.transform.SetParent(fixture.transform);
+                blockers.transform.position = origin + new Vector3(4, 3, 4);
+                blockers.AddComponent<BoxCollider>().size = Vector3.one * .5f;
+                blockers.AddComponent<SphereCollider>().radius = .8f;
+                Physics.SyncTransforms();
+                bool vegetationIgnored = Physics.Raycast(camera.transform.position, Vector3.down, 8f) &&
+                    !presentation.TerrainOccludes(target, .04f, Physics.DefaultRaycastLayers);
+
+                var ground = new GameObject("Temporary solid terrain blocker");
+                ground.transform.SetParent(fixture.transform);
+                ground.transform.position = origin;
+                ground.AddComponent<TerrainCollider>().terrainData = terrain;
+                Physics.SyncTransforms();
+                bool terrainBlocks = presentation.TerrainOccludes(target, .04f, Physics.DefaultRaycastLayers);
+                bool nearerTargetVisible = !presentation.TerrainOccludes(origin + new Vector3(4, 1, 4),
+                    .04f, Physics.DefaultRaycastLayers);
+                return unobstructed && vegetationIgnored && terrainBlocks && nearerTargetVisible;
+            }
+            finally
+            {
+                presentation.viewer = originalViewer;
+                DestroyImmediate(fixture);
+                DestroyImmediate(terrain);
+            }
+        }
+
+        public static string VerifyRouteGraph(DestinationNavigation navigation)
+        {
+            var router = navigation.Router;
+            var reachable = new System.Collections.Generic.HashSet<string>();
+            var pending = new System.Collections.Generic.Queue<string>();
+            pending.Enqueue("hut-d");
+            while (pending.Count != 0)
+            {
+                string node = pending.Dequeue();
+                if (!reachable.Add(node)) continue;
+                foreach (var edge in router.Incident(node)) pending.Enqueue(edge.Other(node));
+            }
+
+            int decisions = 0, pairs = 0, routes = 0, positions = 0, unreachable = 0;
+            foreach (string node in reachable.Where(router.IsDecisionJunction))
+            {
+                decisions++;
+                var junction = navigation.context.BuildRouteDecision(router, node);
+                var incident = router.Incident(node).ToArray();
+                Require(junction.branches.Count == incident.Length, "Completed branches: " + node);
+                foreach (var incoming in incident)
+                foreach (var outgoing in incident)
+                {
+                    if (incoming.Other(node) == outgoing.Other(node)) continue;
+                    pairs++;
+                    var route = new HikingRoute();
+                    route.nodes.AddRange(new[] { incoming.Other(node), node, outgoing.Other(node) });
+                    route.edges.AddRange(new[] { incoming.id, outgoing.id });
+                    Require(router.Validate(route), "Fork transition: " + node);
+                    Require(router.TryGetNextDecision(route, 0, 9f, out var next, out var branch, out float distance) &&
+                        next == node && branch == outgoing.id && distance == 9f, "Ordered outgoing edge: " + node);
+                    var annotation = junction.branches.Single(b => b.edgeId == outgoing.id);
+                    Require(Vector3.Distance(annotation.outwardPolyline[0], router.nodes[node].position) < .15f &&
+                        Vector3.Distance(annotation.outwardPolyline.Last(), router.nodes[outgoing.Other(node)].position) < .15f,
+                        "Outward geometry: " + outgoing.id);
+                }
+            }
+
+            foreach (string destination in new[] { "hut-d", "lake-f", "summit-e" })
+            {
+                foreach (string origin in router.nodes.Keys)
+                {
+                    var route = router.Find(origin, destination);
+                    Require(reachable.Contains(origin) ? router.Validate(route) : route == null, "Destination connectivity: " + origin);
+                    if (route == null) continue;
+                    routes++;
+                    for (int i = 0; i < route.edges.Count; i++)
+                    {
+                        int expected = i + 1;
+                        while (expected < route.edges.Count && !router.IsDecisionJunction(route.nodes[expected])) expected++;
+                        bool found = router.TryGetNextDecision(route, i, 2f, out var junction, out var branch, out float distance);
+                        Require(found == (expected < route.edges.Count) && (!found ||
+                            junction == route.nodes[expected] && branch == route.edges[expected] && distance >= 2f),
+                            "Route progress: " + route.edges[i]);
+                    }
+                }
+
+                foreach (var edge in router.edges.Values)
+                foreach (float fraction in new[] { .02f, .50f, .98f })
+                {
+                    var route = router.FindFromTrail(edge, edge.Length * fraction, destination, out float distance);
+                    if (!edge.usable || !reachable.Contains(edge.from))
+                    {
+                        unreachable++;
+                        Require(route == null, "Rejected disconnected or unvalidated trail: " + edge.id);
+                        continue;
+                    }
+                    positions++;
+                    Require(router.Validate(route) && route.edges[0] == edge.id && route.nodes.Last() == destination &&
+                        distance >= 0f && distance <= route.distance + .01f, "Projected route: " + edge.id);
+                }
+            }
+            return $"{decisions} decision junctions, {pairs} ordered transitions, {routes} routes, " +
+                $"{positions} projected starts, {unreachable} invalid or unreachable starts rejected";
+        }
+
+        static void Require(bool passed, string check)
+        {
+            if (!passed) throw new InvalidOperationException(check);
+        }
 
         void Check(string name,bool passed){report.AppendLine((passed?"PASS ":"FAIL ")+name);if(!passed)failures++;if(contextChecksOnly)Debug.Log((passed?"PASS ":"FAIL ")+name);else File.WriteAllText(folder+"Progress.txt",report.ToString());}
         void Place(float distance){PlaceAt(TrailPolyline.Sample(plan.incoming,distance,out _));}

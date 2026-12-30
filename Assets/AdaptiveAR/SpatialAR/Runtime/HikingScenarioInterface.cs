@@ -20,9 +20,9 @@ namespace AdaptiveAR.Spatial
         }
         public int SelectedFatigue{get;private set;}
         public bool QuestionnaireVisible=>root&&root.activeSelf;
-        public const string StudyDisclosure="Study simulation: weather and landmarks are not real-world observations.\nHeights are relative to this environment, not sea level.\nAim with the center of your view. Press E for details or H for weather.";
-        const string HudInstructions="Hold Left Alt for the HUD cursor and click weather to inspect it.";
-        const string DensityInstructions="Aim at an Environment or Trail annotation and scroll the mouse wheel.\nHold Z or X while scrolling to adjust the same shared level. With Left Alt, scroll over the navigation HUD.";
+        public const string StudyDisclosure="Study simulation: weather and landmarks are not real-world observations.\nHeights are relative to this environment, not sea level.\nMove the crosshair with the mouse. Move it toward an edge to turn. Press E for details or H for weather.";
+        const string HudInstructions="Point at Navigation or Weather and click or press E for details. Hold Left Alt to use the system cursor.";
+        const string DensityInstructions="Point at a visible annotation or either top HUD panel and scroll.\nHold Z or X while scrolling to adjust the same shared level. Hold Left Alt to interact with the HUD.";
         GameObject root,eventRoot;Text heading,destination,introduction,fatigueQuestion;Button begin,postpone;readonly Button[] fatigueButtons=new Button[5];bool lastModal,lastStarted;
         RectTransform setupPanel;
         readonly Button[] hikeButtons = new Button[3];

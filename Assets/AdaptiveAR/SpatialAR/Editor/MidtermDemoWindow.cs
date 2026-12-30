@@ -60,7 +60,7 @@ namespace AdaptiveAR.SpatialEditor
                 }
             }
             if (GUILayout.Button("Show Game View · maximize")) ShowGameView();
-            GUILayout.Label("WASD · Adaptive only: aim + scroll · hold Z or X to adjust shared density\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
+            GUILayout.Label("WASD · Move the crosshair with the mouse; move it toward an edge to turn\nAdaptive only: point + scroll, or hold Z or X while scrolling\nE details · H weather · Esc closes details/releases cursor\nClick Game View before walking. F8 starts a fresh demo session.", EditorStyles.wordWrappedLabel);
             GUILayout.Label("Developer-only controls. Existing navigation, movement and event logging are used.", EditorStyles.miniLabel);
         }
 

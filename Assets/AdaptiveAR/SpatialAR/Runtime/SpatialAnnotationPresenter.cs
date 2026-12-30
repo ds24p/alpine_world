@@ -41,8 +41,7 @@ namespace AdaptiveAR.Spatial
         Transform worldRoot;
 
         public bool IsEssential(SpatialRouteLabel label) =>
-            !navigation || string.IsNullOrEmpty(navigation.RecommendedEdgeId) ||
-            label.data.edgeId == navigation.RecommendedEdgeId;
+            !navigation || label.data.edgeId == navigation.RecommendedEdgeId;
 
         void OnDensityChanged(DensityCategory category, int previous, int next)
         {
@@ -56,7 +55,8 @@ namespace AdaptiveAR.Spatial
         void Enter()
         {
             if(!worldRoot){worldRoot=new GameObject("World anchored route annotations").transform;worldRoot.SetParent(transform,false);}
-            var routes=context.Outgoing().ToList();
+            var routes=context.Outgoing().Where(branch => !navigation ||
+                navigation.Router.edges.TryGetValue(branch.edgeId, out var edge) && edge.usable).ToList();
             for(int i=0;i<routes.Count;i++)
             {
                 if(i==pool.Count)pool.Add(Create());
@@ -104,6 +104,7 @@ namespace AdaptiveAR.Spatial
             v.secondary=MinimalARWidgets.Text("Density-specific route details",v.panel,new Vector2(390,120),new Vector2(0,-10),30,new Color(.91f,.96f,.95f));
             var shadow=v.title.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(.015f,.03f,.035f,.7f);shadow.effectDistance=new Vector2(1,-1.2f);
             v.hint=MinimalARWidgets.Text("Target hint",v.panel,new Vector2(390,22),new Vector2(0,-29),24,accent,TextAnchor.MiddleRight);
+            MinimalARWidgets.ApplyAnnotationOverlay(v.panel);
             v.arrow=Line("Actual outgoing trail direction",v.root.transform,.026f);
             v.leader=Line("Anchor leader",v.root.transform,.008f);v.leader.enabled=false;
             CreatedLabelCount++;return v;
@@ -111,7 +112,7 @@ namespace AdaptiveAR.Spatial
         LineRenderer Line(string name,Transform parent,float width)
         {
             var r=new GameObject(name).AddComponent<LineRenderer>();r.transform.SetParent(parent,false);
-            r.sharedMaterial=lineMaterial;r.useWorldSpace=true;r.widthMultiplier=width;r.numCapVertices=2;r.numCornerVertices=2;
+            r.sharedMaterial=MinimalARWidgets.AnnotationOverlay ? MinimalARWidgets.AnnotationOverlay : lineMaterial;r.useWorldSpace=true;r.widthMultiplier=width;r.numCapVertices=2;r.numCornerVertices=2;
             r.startColor=r.endColor=accent;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;return r;
         }
         void Leave(){foreach(var v in pool)if(v.root)v.root.SetActive(false);if(details)details.Close();}
@@ -125,10 +126,10 @@ namespace AdaptiveAR.Spatial
                 Vector3 viewport=viewer.WorldToViewportPoint(v.anchor);float distance=Vector3.Distance(viewer.transform.position,v.anchor);
                 bool visible=!(navigation&&navigation.OffTrail)&&viewport.z>0&&viewport.x>.015f&&viewport.x<.985f&&viewport.y>.015f&&viewport.y<.985f&&distance>=minimumVisibilityDistance&&distance<=maximumVisibilityDistance;
                 v.suppressionReason=distance<minimumVisibilityDistance||distance>maximumVisibilityDistance?"Distance":"OutsideView";
-                if(visible&&terrainOcclusion&&!IsEssential(v))
+                if(visible&&terrainOcclusion)
                 {
-                    int count=Physics.RaycastNonAlloc(viewer.transform.position,(v.anchor-viewer.transform.position).normalized,hits,distance-.12f,placement.surfaceMask,QueryTriggerInteraction.Ignore);
-                    for(int i=0;i<count;i++){if(placement.ignoredPlayer&&hits[i].transform.IsChildOf(placement.ignoredPlayer))continue;v.suppressionReason="Occluded";visible=false;break;}
+                    visible = !TerrainOccludes(v.anchor, .12f, placement.surfaceMask);
+                    if (!visible) v.suppressionReason = "Occluded";
                     if (!visible) v.lastOccluded = Time.unscaledTime;
                     else if (Time.unscaledTime - v.lastOccluded < .12f)
                     {
@@ -183,7 +184,11 @@ namespace AdaptiveAR.Spatial
                 {
                     label.usingRequiredOverlay = true;
                     label.worldPlacementClearSince = float.PositiveInfinity;
-                    PlaceRequiredOverlay(label);
+                    if (!PlaceRequiredOverlay(label))
+                    {
+                        Hide(label, label.suppressionReason);
+                        continue;
+                    }
                 }
                 else if (essential && label.usingRequiredOverlay)
                 {
@@ -237,8 +242,9 @@ namespace AdaptiveAR.Spatial
                 Rect bounds = ScreenRect(label.panel);
                 if (!FitsScreen(bounds) || placedPanels.Any(r => r.Overlaps(bounds))) continue;
                 if (OverlapsProjectedSign(bounds)) { label.suppressionReason = "Occluded"; continue; }
-                if (density && density.presentation && density.presentation.ProjectedTrailCorridors.Any(r => r.Overlaps(bounds))) continue;
-                if (terrainOcclusion && PanelOccluded(label.panel, placement.surfaceMask, placement.ignoredPlayer))
+                if (density && density.presentation && (density.presentation.OverlapsProtectedPanel(bounds) ||
+                    density.presentation.ProjectedTrailCorridors.Any(r => r.Overlaps(bounds)))) continue;
+                if (terrainOcclusion && PanelOccluded(label.panel, placement.surfaceMask))
                 {
                     label.suppressionReason = "Occluded";
                     continue;
@@ -276,8 +282,9 @@ namespace AdaptiveAR.Spatial
             ClampProjection(label);
             Rect bounds = ScreenRect(label.panel);
             return FitsScreen(bounds) && !OverlapsProjectedSign(bounds) &&
+                (!density || !density.presentation || !density.presentation.OverlapsProtectedPanel(bounds)) &&
                 !placedPanels.Any(r => r.Overlaps(bounds)) &&
-                !PanelOccluded(label.panel, placement.surfaceMask, placement.ignoredPlayer);
+                !PanelOccluded(label.panel, placement.surfaceMask);
         }
 
         void RefreshProjectedSigns()
@@ -308,7 +315,25 @@ namespace AdaptiveAR.Spatial
             }
         }
 
-        public bool PanelOccluded(RectTransform panel, int mask, Transform ignore)
+        public bool TerrainOccludes(Vector3 point, float endTolerance, int mask)
+        {
+            Vector3 origin = viewer.transform.position;
+            Vector3 delta = point - origin;
+            float distance = delta.magnitude - endTolerance;
+            if (distance <= 0f) return false;
+
+            int count = Physics.RaycastNonAlloc(origin, delta.normalized, hits, distance, mask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+                if (hits[i].collider is TerrainCollider) return true;
+
+            // Vegetation can fill the ray buffer ahead of a terrain hit.
+            if (count < hits.Length) return false;
+            foreach (var hit in Physics.RaycastAll(origin, delta.normalized, distance, mask, QueryTriggerInteraction.Ignore))
+                if (hit.collider is TerrainCollider) return true;
+            return false;
+        }
+
+        public bool PanelOccluded(RectTransform panel, int mask)
         {
             Rect rect = panel.rect;
             foreach (float x in panelSamples)
@@ -316,11 +341,7 @@ namespace AdaptiveAR.Spatial
             {
                 Vector3 point = panel.TransformPoint(new Vector3(Mathf.Lerp(rect.xMin, rect.xMax, x),
                     Mathf.Lerp(rect.yMin, rect.yMax, y), 0f));
-                Vector3 delta = point - viewer.transform.position;
-                int count = Physics.RaycastNonAlloc(viewer.transform.position, delta.normalized, hits,
-                    Mathf.Max(0, delta.magnitude - .04f), mask, QueryTriggerInteraction.Ignore);
-                for (int i = 0; i < count; i++)
-                    if (!ignore || !hits[i].transform.IsChildOf(ignore)) return true;
+                if (TerrainOccludes(point, .04f, mask)) return true;
             }
             return false;
         }

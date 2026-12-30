@@ -10,6 +10,12 @@ namespace AdaptiveAR.Exploration
         bool SuppressGameplayInput();
     }
 
+    public interface IHikingPointerInput
+    {
+        bool TryGetGameplayViewport(out Rect viewport);
+        bool IsPointerOverHud(Vector2 screenPosition);
+    }
+
     /// <summary>Render-pipeline and environment independent, free walking with native capsule collision.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(CharacterController))]
     public sealed class HikingFirstPersonController : MonoBehaviour
@@ -19,6 +25,15 @@ namespace AdaptiveAR.Exploration
         [Min(.1f)] public float walkingSpeed = 2f;
         [Min(.1f)] public float acceleration = 10f;
         [Min(.001f)] public float mouseSensitivity = .1f;
+        [Header("Mouse-directed AR pointer")]
+        [Min(.01f)] public float pointerSensitivity = 1f;
+        [Range(.01f, .49f)] public float edgeZoneFraction = .15f;
+        [Min(0f)] public float edgeYawDegreesPerSecond = 90f;
+        [Min(0f)] public float edgePitchDegreesPerSecond = 65f;
+        public Vector2 PointerViewportPosition { get; private set; } = new Vector2(.5f, .5f);
+        bool edgeRotationArmed;
+        const float PointerInsetPixels = 8f;
+
         public float gravity = -20f;
         [Range(30, 89)] public float pitchLimit = 85;
         public LayerMask groundMask = Physics.DefaultRaycastLayers;
@@ -81,7 +96,7 @@ namespace AdaptiveAR.Exploration
             planarVelocity = Vector3.zero;
             verticalSpeed = 0;
             movementHeldSeconds = 0f;
-            waitForMovementRelease = false;
+            waitForMovementRelease = true;
             ignoreLookThroughFrame = -1;
             ResetActivity("Motor enabled");
             if (lockCursorOnEnable) CaptureCursor();
@@ -98,7 +113,7 @@ namespace AdaptiveAR.Exploration
 
         void OnApplicationFocus(bool focused)
         {
-            if (!focused) { planarVelocity = Vector3.zero; ResetActivity("Focus lost"); ReleaseCursor(); }
+            if (!focused) { waitForMovementRelease = true; planarVelocity = Vector3.zero; ResetActivity("Focus lost"); ReleaseCursor(); }
         }
 
         void Update()
@@ -113,13 +128,13 @@ namespace AdaptiveAR.Exploration
             float dt = Mathf.Min(Time.deltaTime, .05f);
             bool hasInputOwner = cursorInputOwner && cursorInputOwner.isActiveAndEnabled;
             bool suspended = hasInputOwner && cursorInputOwner is IHikingInputGate gate && gate.SuppressGameplayInput();
-            if (!suspended)
+            if (!suspended && Application.isFocused)
             {
                 if (!hasInputOwner && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ReleaseCursor();
                 else if (Cursor.lockState != CursorLockMode.Locked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) CaptureCursor();
             }
 
-            bool captured = !suspended && Cursor.lockState == CursorLockMode.Locked;
+            bool captured = !suspended && Application.isFocused && Cursor.lockState == CursorLockMode.Locked;
             Vector2 requested = suspended || captured ? Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1) : Vector2.zero;
             if (suspended)
             {
@@ -141,12 +156,23 @@ namespace AdaptiveAR.Exploration
             float speedMultiplier = Mathf.SmoothStep(1f, Mathf.Max(1f, maximumMovementMultiplier), ramp);
             if (captured && Time.frameCount > ignoreLookThroughFrame)
             {
-                Vector2 delta = look.ReadValue<Vector2>() * mouseSensitivity;
-                // Mouse delta is measured in pixels per input update, not degrees per second.
-                if (look.activeControl?.device is Gamepad) delta *= 100f * dt;
-                pitch = Mathf.Clamp(pitch - delta.y, -pitchLimit, pitchLimit);
-                cameraRoot.localRotation = Quaternion.Euler(pitch, 0, 0);
-                transform.Rotate(Vector3.up, delta.x, Space.World);
+                if (hasInputOwner && cursorInputOwner is IHikingPointerInput pointer)
+                {
+                    if (pointer.TryGetGameplayViewport(out var viewport))
+                    {
+                        if (look.activeControl?.device is Gamepad)
+                            RotateView(look.ReadValue<Vector2>() * (mouseSensitivity * 100f * Time.deltaTime));
+                        else
+                            UpdatePointer(pointer, viewport, Time.deltaTime);
+                    }
+                    else edgeRotationArmed = false;
+                }
+                else
+                {
+                    Vector2 delta = look.ReadValue<Vector2>() * mouseSensitivity;
+                    if (look.activeControl?.device is Gamepad) delta *= 100f * dt;
+                    RotateView(delta);
+                }
             }
 
             ProbeGround();
@@ -193,9 +219,78 @@ namespace AdaptiveAR.Exploration
             }
         }
 
-        public void CaptureCursor() { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+        void UpdatePointer(IHikingPointerInput pointer, Rect viewport, float dt)
+        {
+            Vector2 mouseDelta = Mouse.current?.delta.ReadValue() ?? Vector2.zero;
+            if (mouseDelta.sqrMagnitude > 0f)
+            {
+                PointerViewportPosition = AdvancePointer(PointerViewportPosition, mouseDelta, PointerUsableRect(viewport).size, pointerSensitivity);
+                edgeRotationArmed = true;
+            }
+            if (edgeRotationArmed && !pointer.IsPointerOverHud(PointerScreenPosition(viewport)))
+                RotateView(Vector2.Scale(EdgeDemand(PointerViewportPosition, edgeZoneFraction),
+                    new Vector2(edgeYawDegreesPerSecond, edgePitchDegreesPerSecond)) * dt);
+        }
+
+        void RotateView(Vector2 degrees)
+        {
+            pitch = ClampedPitch(pitch, degrees.y, pitchLimit);
+            cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            transform.Rotate(Vector3.up, degrees.x, Space.World);
+        }
+
+        public static float ClampedPitch(float current, float verticalDegrees, float limit) =>
+            Mathf.Clamp(current - verticalDegrees, -limit, limit);
+
+        public static Vector2 AdvancePointer(Vector2 current, Vector2 pixels, Vector2 viewportSize, float sensitivity) =>
+            new Vector2(Mathf.Clamp01(current.x + pixels.x * sensitivity / Mathf.Max(1f, viewportSize.x)),
+                        Mathf.Clamp01(current.y + pixels.y * sensitivity / Mathf.Max(1f, viewportSize.y)));
+
+        public static Vector2 EdgeDemand(Vector2 pointer, float zone) =>
+            new Vector2(AxisDemand(pointer.x, zone), AxisDemand(pointer.y, zone));
+
+        static float AxisDemand(float position, float zone)
+        {
+            zone = Mathf.Clamp(zone, .01f, .49f);
+            float signed = position - .5f;
+            float depth = Mathf.Clamp01((Mathf.Abs(signed) - (.5f - zone)) / zone);
+            return Mathf.Sign(signed) * Mathf.SmoothStep(0f, 1f, depth);
+        }
+
+        static Rect PointerUsableRect(Rect viewport)
+        {
+            float x = Mathf.Min(PointerInsetPixels, viewport.width * .25f);
+            float y = Mathf.Min(PointerInsetPixels, viewport.height * .25f);
+            return Rect.MinMaxRect(viewport.xMin + x, viewport.yMin + y, viewport.xMax - x, viewport.yMax - y);
+        }
+
+        public Vector2 PointerScreenPosition(Rect viewport)
+        {
+            Rect usable = PointerUsableRect(viewport);
+            return usable.min + Vector2.Scale(usable.size, PointerViewportPosition);
+        }
+
+        public void SyncPointerToScreen(Vector2 position, Rect viewport)
+        {
+            Rect usable = PointerUsableRect(viewport);
+            PointerViewportPosition = new Vector2(Mathf.InverseLerp(usable.xMin, usable.xMax, position.x),
+                Mathf.InverseLerp(usable.yMin, usable.yMax, position.y));
+            edgeRotationArmed = false;
+        }
+
+        public void CaptureCursor()
+        {
+            if (Cursor.lockState != CursorLockMode.Locked)
+            {
+                ignoreLookThroughFrame = Time.frameCount + 1;
+                edgeRotationArmed = false;
+            }
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
         public void ReleaseCursor()
         {
+            edgeRotationArmed = false;
             movementHeldSeconds = 0f;
             planarVelocity = Vector3.zero;
             Cursor.lockState = CursorLockMode.None;

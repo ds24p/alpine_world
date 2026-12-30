@@ -9,6 +9,26 @@ namespace AdaptiveAR.Spatial
         public static Color WeatherSurface(float alpha) => new Color(.075f, .08f, .085f, alpha);
 
         static Sprite rounded;static Font font;
+        static Material annotationOverlay;
+
+        internal static Material AnnotationOverlay
+        {
+            get
+            {
+                if (annotationOverlay) return annotationOverlay;
+                var shader = Resources.Load<Shader>("SpatialAnnotationOverlay");
+                if (!shader || !shader.isSupported) return null;
+                annotationOverlay = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                return annotationOverlay;
+            }
+        }
+
+        internal static void ApplyAnnotationOverlay(RectTransform panel)
+        {
+            var material = AnnotationOverlay;
+            if (!material) return;
+            foreach (var graphic in panel.GetComponentsInChildren<Graphic>(true)) graphic.material = material;
+        }
         public static Sprite Rounded
         {
             get

@@ -118,6 +118,12 @@ namespace AdaptiveAR.Spatial
         void Leave(){foreach(var v in pool)if(v.root)v.root.SetActive(false);if(details)details.Close();}
         void LateUpdate()
         {
+            if (navigation && navigation.Completed)
+            {
+                foreach (var label in pool)
+                    if (label.root && label.root.activeSelf) label.root.SetActive(false);
+                return;
+            }
             if(!viewer||context.Current==null)return;
             arranged.Clear();
             foreach(var v in pool)

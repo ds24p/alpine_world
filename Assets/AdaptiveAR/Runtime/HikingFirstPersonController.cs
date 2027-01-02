@@ -31,6 +31,7 @@ namespace AdaptiveAR.Exploration
         [Min(0f)] public float edgeYawDegreesPerSecond = 90f;
         [Min(0f)] public float edgePitchDegreesPerSecond = 65f;
         public Vector2 PointerViewportPosition { get; private set; } = new Vector2(.5f, .5f);
+        public bool CenteredMouseLook { get; private set; }
         bool edgeRotationArmed;
         const float PointerInsetPixels = 8f;
 
@@ -116,6 +117,11 @@ namespace AdaptiveAR.Exploration
             if (!focused) { waitForMovementRelease = true; planarVelocity = Vector3.zero; ResetActivity("Focus lost"); ReleaseCursor(); }
         }
 
+        void OnApplicationPause(bool paused)
+        {
+            if (paused) OnApplicationFocus(false);
+        }
+
         void Update()
         {
             if (!body.enabled || !instance)
@@ -127,7 +133,8 @@ namespace AdaptiveAR.Exploration
             }
             float dt = Mathf.Min(Time.deltaTime, .05f);
             bool hasInputOwner = cursorInputOwner && cursorInputOwner.isActiveAndEnabled;
-            bool suspended = hasInputOwner && cursorInputOwner is IHikingInputGate gate && gate.SuppressGameplayInput();
+            bool suspended = (hasInputOwner && cursorInputOwner is IHikingInputGate gate && gate.SuppressGameplayInput()) ||
+                Time.timeScale <= 0f;
             if (!suspended && Application.isFocused)
             {
                 if (!hasInputOwner && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ReleaseCursor();
@@ -154,20 +161,30 @@ namespace AdaptiveAR.Exploration
                 movementHeldSeconds += dt;
             float ramp = Mathf.Clamp01((movementHeldSeconds - movementAccelerationDelay) / Mathf.Max(.01f, movementRampDuration));
             float speedMultiplier = Mathf.SmoothStep(1f, Mathf.Max(1f, maximumMovementMultiplier), ramp);
+            var pointer = hasInputOwner ? cursorInputOwner as IHikingPointerInput : null;
+            Rect viewport = default;
+            bool pointerAvailable = captured && pointer != null && pointer.TryGetGameplayViewport(out viewport);
+            var keyboard = Keyboard.current;
+            SetCenteredMouseLook(pointerAvailable && keyboard != null &&
+                (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed));
+            if (pointer != null && !pointerAvailable)
+            {
+                edgeRotationArmed = false;
+                IgnoreLookThrough(Time.frameCount + 1);
+            }
+
             if (captured && Time.frameCount > ignoreLookThroughFrame)
             {
-                if (hasInputOwner && cursorInputOwner is IHikingPointerInput pointer)
+                if (pointerAvailable)
                 {
-                    if (pointer.TryGetGameplayViewport(out var viewport))
-                    {
-                        if (look.activeControl?.device is Gamepad)
-                            RotateView(look.ReadValue<Vector2>() * (mouseSensitivity * 100f * Time.deltaTime));
-                        else
-                            UpdatePointer(pointer, viewport, Time.deltaTime);
-                    }
-                    else edgeRotationArmed = false;
+                    if (CenteredMouseLook)
+                        RotateView((Mouse.current?.delta.ReadValue() ?? Vector2.zero) * mouseSensitivity);
+                    else if (look.activeControl?.device is Gamepad)
+                        RotateView(look.ReadValue<Vector2>() * (mouseSensitivity * 100f * Time.deltaTime));
+                    else
+                        UpdatePointer(pointer, viewport, Time.deltaTime);
                 }
-                else
+                else if (pointer == null)
                 {
                     Vector2 delta = look.ReadValue<Vector2>() * mouseSensitivity;
                     if (look.activeControl?.device is Gamepad) delta *= 100f * dt;
@@ -200,6 +217,17 @@ namespace AdaptiveAR.Exploration
             if ((flags & CollisionFlags.Above) != 0 && verticalSpeed > 0) verticalSpeed = 0;
             if ((flags & CollisionFlags.Below) != 0) { Grounded = true; verticalSpeed = -2f; }
         }
+
+        void SetCenteredMouseLook(bool centered)
+        {
+            if (CenteredMouseLook == centered) return;
+            CenteredMouseLook = centered;
+            PointerViewportPosition = new Vector2(.5f, .5f);
+            edgeRotationArmed = false;
+            IgnoreLookThrough(Time.frameCount);
+        }
+
+        void IgnoreLookThrough(int frame) => ignoreLookThroughFrame = Mathf.Max(ignoreLookThroughFrame, frame);
 
         void ProbeGround()
         {
@@ -290,6 +318,7 @@ namespace AdaptiveAR.Exploration
         }
         public void ReleaseCursor()
         {
+            SetCenteredMouseLook(false);
             edgeRotationArmed = false;
             movementHeldSeconds = 0f;
             planarVelocity = Vector3.zero;

@@ -37,17 +37,21 @@ namespace AdaptiveAR.SpatialEditor
             EditorGUILayout.HelpBox("Automatic follows context. Adaptive allows corrections and learns from them. The check-in asks for perceived fatigue.", MessageType.Info);
             var scenario = AssetDatabase.LoadAssetAtPath<MidtermDemoScenario>(AssetPath);
             EditorGUILayout.ObjectField("Scenario", scenario, typeof(MidtermDemoScenario), false);
+            var nav = UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();
+            var router = nav ? nav.Router : null;
+            string DisplayName(string id, string fallback) =>
+                router != null && router.nodes.TryGetValue(id, out var node) ? node.name : fallback;
             int selected = SessionState.GetString("MidtermDemo.Destination", "hut-d") == "hut-d" ? 0 : 1;
             int next = EditorGUILayout.Popup("Destination", selected, new[] {
-                "Woodland hut site · validated 128 m demo", "Viewpoint 10 · optional longer destination" });
+                DisplayName("hut-d", "Short destination") + " · validated 128 m demo",
+                DisplayName("view-10", "Viewpoint") + " · optional longer destination" });
             if (next != selected) SessionState.SetString("MidtermDemo.Destination", next == 0 ? "hut-d" : "view-10");
             GUILayout.Label("Destination selection applies on restart.", EditorStyles.miniLabel);
-            if (scenario) GUILayout.Label("Junction: " + scenario.junctionId);
+            if (scenario) GUILayout.Label("Start near " + DisplayName(scenario.junctionId, "a trail junction"));
             using (new EditorGUI.DisabledScope(!SafeProject || !scenario || EditorApplication.isCompiling))
             {
                 if (GUILayout.Button("Start / restart demo · F8", GUILayout.Height(32))) Restart();
             }
-            var nav = UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();
             if (EditorApplication.isPlaying && nav)
             {
                 var density = nav.GetComponent<InformationDensityController>();
@@ -134,7 +138,6 @@ namespace AdaptiveAR.SpatialEditor
             var nav = UnityEngine.Object.FindFirstObjectByType<DestinationNavigation>();
             nav.log.DeveloperEventScope = true;
             nav.destinationId = SessionState.GetString("MidtermDemo.Destination", scenario.destinationId);
-            nav.checkInEnabled = false;
             nav.context.preferredJunctionId = scenario.junctionId;
             nav.context.preferredIncomingEdgeId = scenario.incomingEdgeId;
             nav.context.restrictToPreferredJunction = true;

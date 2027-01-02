@@ -2,6 +2,8 @@
 
 Reviewed scene: `Assets/Alpine/Expansion/Generated/World4km 4/ExpandedAlpineWorld.unity`. See `Review.md` for the final measurements and rendered views.
 
+The current hiking study uses the canonical Phase B scene described in the [Alpine README](../README.md#place-names-in-the-current-study). The recipe used by that scene carries the current labels. The expansion review and its screenshots retain their original labels.
+
 This system is separate from the validated hiking slice and the 2 km Phase A generator. Its scope is terrain morphology, planned destinations, ecological regions, drainage candidates and feasibility corridors. It does not create trees, rock objects, buildings, animals, water surfaces, signs, a player controller, or a completed hiking network.
 
 ## Editor workflow

@@ -19,7 +19,7 @@ namespace AdaptiveAR.SpatialEditor
         public static void Inspect()
         {
             var existing=UnityEngine.Object.FindFirstObjectByType<AlpineJunctionAdapter>();var temp=new GameObject("Temporary routing inspection");
-            try{var source=temp.AddComponent<AlpineRoutingAdapter>();source.graph=existing.graph;source.network=existing.network;source.Refresh();var router=new HikingRouter(source);var context=existing.GetComponent<JunctionContextDetector>();var destination=source.Nodes.FirstOrDefault(n=>n.name=="Woodland hut site");if(destination==null)throw new InvalidOperationException("Preferred destination not present");
+            try{var source=temp.AddComponent<AlpineRoutingAdapter>();source.graph=existing.graph;source.network=existing.network;source.Refresh();var router=new HikingRouter(source);var context=existing.GetComponent<JunctionContextDetector>();var destination=source.Nodes.FirstOrDefault(n=>n.id=="hut-d");if(destination==null)throw new InvalidOperationException("Preferred destination not present");
                 var start=source.Nodes.First(n=>n.id==source.network.startNodeId);var visited=source.Nodes.Where(n=>router.Find(start.id,n.id)!=null).ToList();var routes=router.Alternatives(context.preferredJunctionId,context.preferredIncomingEdgeId,destination.id);
                 var lines=new List<string>{"Read-only graph feasibility inspection","Nodes: "+source.Nodes.Count+"; edges: "+source.Edges.Count+"; usable completed edges: "+source.Edges.Count(e=>e.usable),"Reachable from "+start.name+": "+visited.Count+" / "+source.Nodes.Count,"Destination: "+destination.id+" / "+destination.name,"J01 valid simple forced-first-edge routes to destination: "+routes.Count,"Routes forbid returning through J01; source graph remains unchanged. Length is measured 3D polyline distance; ascent is directional, minutes use existing 5 km/h + 600 m/hour ascent approximation; maximum edge difficulty is not safety certification."};
                 foreach(var r in routes)lines.Add(r.edges[0]+" : "+r.distance.ToString("F1")+" m, "+r.Minutes+" min, +"+r.ascent.ToString("F1")+" m, max difficulty "+r.difficulty+"; path="+string.Join(",",r.edges));
@@ -42,7 +42,9 @@ namespace AdaptiveAR.SpatialEditor
             var router=new HikingRouter(source);var route=router.Find(nav.context.preferredJunctionId,nav.destinationId);bool found=false;
             // Choose an actual completed route sample away from every junction, not a fictional checkpoint location.
             foreach(var id in route.edges){var edge=router.edges[id];for(float arc=70;arc<edge.Length-70;arc+=20){Vector3 p=TrailPolyline.Sample(edge.points,arc,out _);if(source.Nodes.Where(n=>n.kind=="Junction").All(n=>Vector3.Distance(n.position,p)>75)){nav.checkInPosition=p;found=true;break;}}if(found)break;}
-            nav.checkInEnabled=found;File.WriteAllText(Root+"Checkpoint.txt",found?"Real completed trail checkpoint: "+nav.checkInPosition+"; excludes junctions by >75m at authoring; runtime guards also apply.":"No automatically suitable checkpoint; configure checkInPosition manually and enable.");
+            File.WriteAllText(Root+"Checkpoint.txt", found
+                ? "Completed trail sample for developer fixtures: " + nav.checkInPosition
+                : "No automatically suitable calm-trail sample for developer fixtures.");
             foreach(var c in root.GetComponents<Component>())EditorUtility.SetDirty(c);EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
             if(nav.motor.walkingSpeed!=8)throw new InvalidOperationException("Walking speed must remain 8");
         }

@@ -58,6 +58,8 @@ namespace Alpine.PhaseB.Editor
                     GC.Collect();
                 }
                 foreach(var t in world.tiles){Terrain Find(int x,int z)=>world.tiles.Find(a=>a.x==x&&a.z==z)?.terrain;t.terrain.SetNeighbors(Find(t.x-1,t.z),Find(t.x,t.z+1),Find(t.x+1,t.z),Find(t.x,t.z-1));}
+                foreach (var paintedTile in TrailAlphamapFeather.Apply(world.tiles.Select(tile => tile.terrain)))
+                    EditorUtility.SetDirty(paintedTile);
                 File.WriteAllText(Output+"/SettingsAfterTerrain.json",JsonUtility.ToJson(settings,true));
                 NavigationFurniture.Build(net,Output);Player(net);Physics.SyncTransforms();
                 EditorUtility.SetDirty(net);EditorUtility.SetDirty(world);EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());AssetDatabase.SaveAssets();

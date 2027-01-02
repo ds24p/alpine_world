@@ -21,7 +21,86 @@ The study uses one Information Density level from 1 to 5. Environment uses a bud
 - The rule is `Q = clamp(3 + J + A + F, 1, 5)`. Junction contributes −1, standing contributes +1, and fatigue 4 and 5 contribute −1 and −2. Moving, non-junction, and fatigue 1–3 are neutral. Unset fatigue is neutral in the rule and remains distinguishable from a rating.
 - The canonical scene's Information Density Controller stores the production calibration as `phase5g3-c-production`. Similarity weights are 0.15 Trail Context, 0.70 Physical Activity, and 0.15 Perceived Fatigue. Similarity exponent 2 supplies squared observation weights. The weighted residual is regularized with λ = 0.25 and added to Q to obtain the clamped target T. The optimizer scores five levels with 0.10 contextual relevance and 0.90 preference alignment, using squared distance divided by 16 for both terms.
 - To correct density in Adaptive Mode, move the crosshair over a visible annotation, Navigation panel, or Weather panel and scroll, or hold either Z or X while scrolling. Move the crosshair toward a screen edge to turn the camera. Point at either HUD panel and click or press E for details. Hold Left Alt to use the panels or scroll the Inspector with the system cursor. F7 opens the inspector with rules, observations, ranked candidates, application history, and separate Environment and Trail exposure counts. The editor's F8 demo shortcut opens a fresh demo session.
+- Confirm an initial fatigue rating before starting. Periodic fatigue check-ins become due every 90 seconds of active hike time, including standing and moving. Questionnaires, other blocking views, pauses, and loss of focus stop the countdown. A due check-in waits for junction decisions and safety or route recovery to clear. **Later** keeps the last confirmed rating and starts a 30-second countdown. **Continue hike** confirms the selected rating and starts a new 90-second countdown.
 - The current validation entry points are **Adaptive AR → Run Phase 4A–B Checks**, **Run Phase 4C Checks**, and **Run Phase 4D Checks**. They exercise residuals, the unified rule matrix and optimizer, and the shared correction/application flow, respectively.
+
+### Place names in the current study
+
+The short, medium, and long routes end at **Pinewood Hut**, **Silver Tarn**, and **Adlerhorn**. The F8 demo starts near a trail junction and offers Pinewood Hut or Pinewood Lookout. The names describe a fictional Alpine region. Peaks use German-inspired names, while lakes, huts, and viewpoints use English names. These labels carry no claim of real-world geography or of a rendered hut, shelter, or wildlife asset at the named site.
+
+The canonical scene uses the same display names in the world landmark metadata, routing graph, and both faces of each trail sign. Route and research records retain their original node, edge, and landmark IDs. The current names below can be used to interpret earlier recordings and reports.
+
+| Stable ID | Earlier display name | Current display name |
+| --- | --- | --- |
+| `lake-a` | Lake A — heritage valley | Willow Lake |
+| `lake-b` | Lake B — heritage east | Mirror Lake |
+| `lake-c` | Lake C — heritage cirque | Raven Tarn |
+| `lake-d` | Lake D — woodland ribbon | Ribbon Lake |
+| `lake-e` | Lake E — eastern lake district | Eastvale Lake |
+| `lake-f` | Lake F — high tarn | Silver Tarn |
+| `hut-a` | Hut A site | Meadow Hut |
+| `hut-b` | Hut B site | Larch Hut |
+| `hut-c` | Hut C site | Stonepath Hut |
+| `hut-d` | Woodland hut site | Pinewood Hut |
+| `hut-e` | East valley hut site | Eastvale Hut |
+| `hut-f` | Northern refuge site | High Ridge Refuge |
+| `summit-d` | Western Schist Peak | Schieferhorn |
+| `summit-e` | Northwest Horn | Adlerhorn |
+| `summit-f` | Northern Crown | Nordkronspitze |
+| `summit-g` | Eastern Limestone Peak | Kalksteinspitze |
+| `junction-01` | J01 | Pinewood Crossing |
+| `view-01` | Viewpoint 1 | Lower Ridge Lookout |
+| `view-02` | Viewpoint 2 | Vale Lookout |
+| `view-03` | Viewpoint 3 | Stone Ridge Lookout |
+| `view-04` | Viewpoint 4 | Crown Ridge Lookout |
+| `view-05` | Viewpoint 5 | West Ridge Lookout |
+| `view-06` | Viewpoint 6 | North Ridge Lookout |
+| `view-07` | Viewpoint 7 | Tarn Ridge Lookout |
+| `view-08` | Viewpoint 8 | East Ridge Lookout |
+| `view-09` | Viewpoint 9 | Eagle's Rest |
+| `view-10` | Viewpoint 10 | Pinewood Lookout |
+
+Other numbered junctions and generated merge nodes use **Trail junction** at decision points and **Trail connection** at waypoints. These are shared descriptions rather than proper names. Kesselgratspitze, Falkenschartenhorn, Silberkammspitze, and Nebelgratspitze keep their existing names. Numbered encounter areas and cascade candidates remain planning records and are excluded from participant landmarks.
+
+The former Hut D reference points to the same `hut-d` object as Woodland hut site, so its current name is Pinewood Hut. There is no Lake G or second Hut D in the canonical scene. Use the table above when updating external demo slides, narration, or route handouts that describe the current scene. Keep archived screenshots, recorded sessions, and evaluation reports under their original names.
+
+### Arrival and destination landmarks
+
+Pinewood Hut has a closed timber shelter, Silver Tarn has a lakeside bench, and Adlerhorn has a summit cross. Their name signs mark the existing destinations. The validated trail and arrival points control hike completion.
+
+On arrival, the green confirmation shows **Destination reached!** and the destination name for six seconds by default. A compact **Hike complete** status then remains. Route guidance and fatigue prompts stop. Movement, viewing, landmark details, weather, and the F7 inspector remain available. Arrival records one completion event and the existing research session stays open until it ends normally or F8 starts a fresh session.
+
+### Silver Tarn water surface
+
+Silver Tarn (`lake-f`) uses a bounded, visual-only HDRP/Lit mesh at the existing simulated water level, Unity Y = 355.3945. The mesh follows the connected basin footprint sampled from the unchanged terrain. Its 139 × 99 m bounds include a short fringe under the shoreline so the terrain defines the visible edge. The bench and arrival marker sit about 9 m above the surface.
+
+The surface uses the existing water normal texture with a 6 m repeat, 0.12 normal strength, and slow UV drift. It receives the existing HDRP sky reflections, lighting and fog. The opaque material does not use a planar reflection, refraction, underwater rendering or shallow-water simulation. The canonical HDRP asset still has its Water System disabled.
+
+The surface has no collider. The existing Silver Tarn landmark, annotation anchor, bench, sign, approach, and arrival behavior are unchanged. The other lake landmarks still use their existing terrain basins and metadata.
+
+### Distant horizon
+
+The former blue band beyond the playable terrain came from the visual atmosphere skirt against the flat lower part of the sky. The canonical scene now uses that same renderer with a terrain-edge blend, two distant ridge layers, and a muted gradient. The skirt is decorative mesh geometry outside the playable tiles. It has no collider and casts no shadows.
+
+The horizon uses the existing HDRP material, physically based sky, and fog profile. The camera far clip is 6 km and the fog mean free path is 12 km. The horizon change preserved the lake basins, shorelines, and Environment annotations. The distant ridges carry no landmark annotation or hiking destination.
+
+The backdrop is deliberately low detail. Its silhouettes are intended for views from the playable world and can look simplified when inspected from an editor fly-through. The distant shapes have no geographic or survey significance.
+
+### Vegetation rendering and antialiasing
+
+The canonical HDRP scene uses SMAA High with the PC quality preset at full render scale. The Phase 5G.12B comparisons used the same camera paths and controller inputs before and after the vegetation changes. The established TAA comparison softened foliage edges but smeared Navigation and Weather text during camera rotation. Those camera-attached world-space canvases enter HDRP's temporal history. The Adaptation Status Panel uses a Screen Space Overlay canvas and stays sharp. Keeping SMAA High preserves the readability of both the spatial and screen-facing interfaces.
+
+The `Pine_A_Color` texture uses mipmaps, trilinear filtering and alpha coverage preservation. Its coverage reference is 0.337, matching the active HDRP/Lit material cutoff. Texture resolution, compression and the other foliage import settings retain their existing values.
+
+Baked tree batches retain the current mesh inside a 2 m band on either side of the nominal 55 m and 160 m LOD boundaries. This reduces repeated swaps when the camera moves near either threshold. Each batch still renders one LOD. Single transitions remain visible in some lighting and views, and thin foliage can still shimmer in motion. The renderer uses the existing meshes and placements.
+
+### Trail surface blending
+
+The canonical scene uses two 1024 × 1024 control textures per 1 km terrain tile. The original dirt/gravel transition was 0.60 m wide against a control-map sample spacing of about 0.98 m. That spacing and the contrast with neighboring terrain made oblique trail edges visibly stepped.
+
+Phase B now feathers the existing mixed dirt/gravel shoulder after painting. The pass samples four adjacent control texels, applies 60% of the difference from their mean, and caps the adjustment to 0.14. Core protection tapers the adjustment between trail weights of 0.70 and 0.94. Samples without trail paint, strong cores, and basin-floor samples are protected. The pass preserves the dirt-to-gravel ratio and the relative weights of the background layers, subject to control-texture quantization. It reads through shared tile boundaries and guards the 50% trail-weight threshold against rounding in the two trail channels.
+
+The canonical migration updated the alphamaps of 15 tiles. All 16 heightmaps, route corridors, route distances, destinations and scenery placements were preserved. The control-map resolution and material palette remain the same. Fine stair-stepping can still show at grazing angles. Painted unvalidated paths remain subject to the existing warnings and route eligibility rules.
 
 ### Calibration and evaluation periods
 
@@ -72,6 +151,20 @@ Checks were performed in the live Unity Editor, including scene reload and Play 
 - Temporarily removing a segment's samples triggered the missing-segment failure, then restoration passed. Overview and sign images were rendered and inspected; reverse-side text bleed was corrected. No Unity console errors or warnings remained at completion.
 
 Repeatability is established within this Unity version/platform. Cross-version floating-point or Terrain serialization identity is not promised. Manually explore the scene to assess walking speed, sign placement, and visual readability for the research study.
+
+## Canonical 4 km mountain refinement
+
+The canonical `Full-20261203-133013/AlpineHikingWorld` scene uses the shared HDRP terrain palette in `LandscapeMaterials`. Scree and bedrock use a 20 m repeat and normal strengths of 0.38 and 0.46 respectively. These settings reduce the scale and shading contrast of stretched features with stock TerrainLit. The grass, soil, basin and trail layers retain their approved paint and textures.
+
+A local height correction removes an abrupt rise in the two outermost north-edge height samples. The correction affects columns 722–1024 on tile `[2,3]` and columns 0–591 on tile `[3,3]`, at heightmap rows 1023–1024. The overlap uses the same world coordinates on both tiles. It corrects 1,438 samples. The maximum lowering is 114.30 m and is confined to the boundary spike. All alphamaps, interior height samples, shared-edge heights and route profiles were verified against the previous terrain.
+
+The visual-only mountain ranges use a mipmapped color atlas baked from world-space rock and cliff texture samples. The HDRP Lit runtime material uses one base-color texture. The mesh retains its three ridges and 10,944 triangles. The edge of the backdrop apron follows the corrected terrain rim, and duplicate UV seam vertices preserve the original surface continuity. Existing fog remains in use.
+
+## Canonical lake surfaces
+
+The canonical scene has six authored lake basins. Silver Tarn retains its original water surface and provides the shared HDRP Lit material and ripple component for Willow Lake, Mirror Lake, Raven Tarn, Ribbon Lake and Eastvale Lake. Each of the five surfaces is a separate mesh fitted to its connected basin at the authored water level. A narrow mesh overlap beneath the dry bank lets the terrain define the visible edge. All five use the same six-metre UV repeat as Silver Tarn.
+
+The five meshes are stored in the canonical scene's `LakeSurfaces` folder. The surface objects have no colliders. Their installation preserves terrain heights, alphamaps, routes, scenery and existing lake annotation anchors.
 
 ## Next phases
 

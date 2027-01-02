@@ -41,7 +41,7 @@ namespace AdaptiveAR.AlpineAdapter
                     bool namedDestination=other!=null&&(other.IsDestination||landmark!=null);
                     string meaningfulName=destination?.displayName;
                     if(string.IsNullOrWhiteSpace(meaningfulName)&&namedDestination)meaningfulName=landmark?.name??other.displayName;
-                    var data=new RouteAnnotationData{edgeId=edge.id,destinationId=destination?.id??(namedDestination?otherId:null),title=string.IsNullOrWhiteSpace(meaningfulName)?"Unnamed trail":meaningfulName,difficulty=edge.difficulty.ToString(),outwardPolyline=reverse?edge.points.AsEnumerable().Reverse().ToList():new List<Vector3>(edge.points),provenance="Existing TrailGraph edge "+edge.id};
+                    var data=new RouteAnnotationData{edgeId=edge.id,destinationId=destination?.id??(namedDestination?otherId:null),title=string.IsNullOrWhiteSpace(meaningfulName)?"Trail continuation":meaningfulName,difficulty=edge.difficulty.ToString(),outwardPolyline=reverse?edge.points.AsEnumerable().Reverse().ToList():new List<Vector3>(edge.points),provenance="Existing TrailGraph edge "+edge.id};
                     if(board!=null){data.hasDestinationMetrics=true;data.distanceMeters=board.distance;data.ascentMeters=board.ascent;data.walkingMinutes=board.minutes;data.difficulty=board.difficulty.ToString();data.metricScope="To destination";data.provenance+="; existing NavigationBoard "+board.id;}
                     else {data.distanceMeters=edge.Length;data.ascentMeters=edge.Ascent(reverse);data.walkingMinutes=TrailGraph.WalkingMinutes(data.distanceMeters,data.ascentMeters);data.metricScope="This trail segment";}
                     if(network)data.requiresReview=network.segments.Any(s=>s.id==edge.id&&!s.complete);

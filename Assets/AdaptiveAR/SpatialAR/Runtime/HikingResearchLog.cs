@@ -11,6 +11,7 @@ namespace AdaptiveAR.Spatial
         public PresentedInformationSnapshot presentedInformation;
         public string targetedLandmarkId,targetCategory,dataProvenance,accessType;
         public string trailContext, physicalActivity; public bool hasPerceivedFatigue;
+        public bool hasPreviousFatigue;public int previousFatigue;
         public int fatigue,previousDensity,density;public bool overridesAutomatic;public float remainingMeters;public string[] routeEdges;
         public float nearestCorridorDistance,offTrailDurationSeconds;public bool offTrailWarningDisplayed;
         public string stabilizedTrailContext, stabilizedPhysicalActivity, policyVersion, policyConfiguration;
@@ -52,6 +53,7 @@ namespace AdaptiveAR.Spatial
         public bool DeveloperEventScope{get;set;}
         readonly List<HikingResearchEvent> pendingDensity=new List<HikingResearchEvent>();
         StreamWriter writer;bool ended;
+        public bool SessionActive => SessionId != null && !ended;
         float sessionStartedAt;
         internal DensityDecisionHistory DecisionHistory { get; } = new DensityDecisionHistory();
         bool HistoryActive => SessionId != null && SessionId == DecisionHistory.SessionId;
@@ -60,9 +62,9 @@ namespace AdaptiveAR.Spatial
         float HistoryTime => Time.unscaledTime - sessionStartedAt;
 
         public void Begin(){if(SessionId!=null)return;SessionId=Guid.NewGuid().ToString("N");sessionStartedAt=Time.unscaledTime;DecisionHistory.Reset(SessionId);density?.SetPreferenceSession(SessionId);if(loggingEnabled)try{string directory=Path.Combine(Application.persistentDataPath,relativeDirectory);Directory.CreateDirectory(directory);FilePath=Path.Combine(directory,SessionId+".jsonl");writer=new StreamWriter(FilePath,false);writer.AutoFlush=true;}catch(Exception e){Debug.LogError("Local research log unavailable: "+e.Message,this);}Record("SESSION_START");}
-        public void Record(string type,string reason=null,string edge=null,int previous=0,bool correction=false)
+        public void Record(string type,string reason=null,string edge=null,int previous=0,bool correction=false, int? previousFatigue=null)
         {
-            if(SessionId==null)return;var e=Build(type,reason,edge,previous,correction);e.presentedInformation=density&&density.presentation?density.presentation.CaptureSnapshot():null;Write(e);
+            if(SessionId==null)return;var e=Build(type,reason,edge,previous,correction);e.hasPreviousFatigue=previousFatigue.HasValue;e.previousFatigue=previousFatigue??0;e.presentedInformation=density&&density.presentation?density.presentation.CaptureSnapshot():null;Write(e);
             if (HistoryActive && navigation && (type == "INITIAL_SELF_REPORT" || type == "UPDATED_SELF_REPORT"))
                 DecisionHistory.Add(HistoryTime, "Confirmed fatigue", navigation.CurrentContext, reason: reason);
         }
